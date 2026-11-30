@@ -196,9 +196,16 @@ public class NPCDialogueManager : MonoBehaviour
 
                 foreach (char c in line)
                 {
+
                     _ScreenDialogueText.text += c;
                     yield return new WaitForSeconds(TypeSpeed);
+
+                    if (Input.GetKeyDown(KeyCode.H))
+                    {
+                        continue;
+                    }
                 }
+
                 yield return new WaitForSeconds(_LineDelay);
             }
 
