@@ -10,10 +10,10 @@ public class PlayerBlockUI : MonoBehaviour {
         public GameObject full;
         public GameObject empty;
 
-        public void SetActive(bool active)
+        public void SetActive(bool active, bool filled)
         {
             empty.SetActive(active);
-            full.SetActive(false);
+            full.SetActive(filled);
         }
 
         public void Fill(bool fill)
@@ -58,6 +58,7 @@ public class PlayerBlockUI : MonoBehaviour {
         placePanel = uiTransform.Find("Place").gameObject;
         playerPanel = uiTransform.Find("Player Panel").gameObject;
         recoverPanel = uiTransform.Find("Player Panel/Recover").gameObject;
+        recoverPanel.GetComponent<Image>().CrossFadeAlpha(0f, 0f, true);
         _BlockTilePanel = uiTransform.Find("Player Panel/Block Tile Panel").gameObject;
 
         blockUIUp = uiTransform.Find("Arrow Panel/Up").gameObject.transform as RectTransform;
@@ -77,7 +78,7 @@ public class PlayerBlockUI : MonoBehaviour {
             fullTransform.localPosition = new Vector3((i * _TileSize) + (_PixelSpacing * i), 0f, 0f);
             emptyTransform.localPosition = new Vector3((i * _TileSize) + (_PixelSpacing * i), 0f, 0f);
             if (i < _ActiveTileCount)
-                _BlockTileList[i].SetActive(true);
+                _BlockTileList[i].SetActive(true, false);
         }
 
         Vector3 localPos = _BlockTilePanel.transform.localPosition;
@@ -113,9 +114,9 @@ public class PlayerBlockUI : MonoBehaviour {
             for (int i = 0; i < _BlockTileList.Length; i++)
             {
                 if (i < _ActiveTileCount)
-                    _BlockTileList[i].SetActive(true);
+                    _BlockTileList[i].SetActive(true, _BlockTileList[i].full.activeSelf);
                 else
-                    _BlockTileList[i].SetActive(false);
+                    _BlockTileList[i].SetActive(false, false);
             }
             Vector3 localPos = _BlockTilePanel.transform.localPosition;
             _BlockTilePanel.transform.localPosition = new Vector3(-((_ActiveTileCount - 1f) * _TileSize * 0.5f) - (_PixelSpacing * 0.5f * (_ActiveTileCount - 1f)), localPos.y, localPos.z);
@@ -141,14 +142,18 @@ public class PlayerBlockUI : MonoBehaviour {
     {
         Image recoverImage = recoverPanel.GetComponent<Image>();
         recoverImage.color = Color.white;
+        recoverImage.CrossFadeAlpha(1f, 0.1f, true);
         yield return new WaitForSeconds(2f);
+        recoverImage.CrossFadeAlpha(0f, _RecoverFadeTime, true);
+        yield return null;
+        /*
         for (float fadeFraction = 0; fadeFraction < 1; fadeFraction += Time.deltaTime / _RecoverFadeTime)
         {
             Color newColor = recoverImage.color;
             newColor.a = Mathf.Lerp(1f, 0f, fadeFraction);
             recoverImage.color = newColor;
             yield return null;
-        }
+        }*/
     }
 
     public void SetColour(Color color)

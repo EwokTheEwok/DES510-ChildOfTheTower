@@ -29,11 +29,11 @@ public class BlockController2 : MonoBehaviour
 
     [Header("Block")]
     GameObject _BlockContainer;
-    public int _BlockLimit = 5;
-    public float _BlockSize = 2f;
-    public float _BlockRayScale = 0.95f;
-    public Ease _BlockEasing = Ease.InOutSine;
-    public float _TweenDuration = 0.25f;
+    [SerializeField] int _BlockLimit = 5;
+    [SerializeField] float _BlockSize = 2f;
+    [SerializeField] float _BlockRayScale = 0.95f;
+    [SerializeField] Ease _BlockEasing = Ease.InOutSine;
+    [SerializeField] float _TweenDuration = 0.25f;
     Tween _TweenObject;
     readonly List<GameObject> _BlockList = new();
     GameObject _Block;
@@ -64,7 +64,6 @@ public class BlockController2 : MonoBehaviour
     [Header("States")]
     bool _Active = false;
     bool _Playing = true;
-    bool _RetrievingAnimation = false;
     bool _IsMovingBlock = false;
     bool _InputSwapAxis = false;
     bool _InputMoveVertical = false;
@@ -388,7 +387,6 @@ public class BlockController2 : MonoBehaviour
         {
             if (_Active)
             {
-                _RetrievingAnimation = true;
                 UndoAnimationEvent?.Invoke(BlockDirection(), false);
                 _PlayerMovement.CanControl(false);
             }
@@ -407,9 +405,8 @@ public class BlockController2 : MonoBehaviour
         else if (context.canceled)
         {
             _InputUndo = false;
-            if (_Active || _RetrievingAnimation)
+            if (_Active)
             {
-                _RetrievingAnimation = false;
                 UndoAnimationEvent?.Invoke(BlockDirection(), true);
                 _PlayerMovement.CanControl(true);
             }
@@ -637,5 +634,11 @@ public class BlockController2 : MonoBehaviour
         if (blockViewPos.x > playerViewPos.x)
             return 1;
         return 0;
+    }
+
+    public void SetBlockLimit(int _limit)
+    {
+        _BlockLimit = _limit;
+        _PlayerBlockUI.SetLimit(_limit);
     }
 }
