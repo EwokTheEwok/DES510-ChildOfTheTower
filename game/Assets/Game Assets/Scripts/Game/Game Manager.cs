@@ -210,9 +210,9 @@ public class GameManager : MonoBehaviour
         yield return null;
     }
 
-    private void CheckpointActivate(GameObject checkpointObject, ShadowFlag shadowFlag, WorldFlag worldFlag)
+    private void CheckpointActivate(GameObject checkpointObject, CheckpointData data)
     {
-        switch (shadowFlag)
+        switch (data.ShadowFlag)
         {
             case ShadowFlag.Start:
                 _Moving = true;
@@ -224,7 +224,7 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
-        switch (worldFlag)
+        switch (data.WorldFlag)
         {
             case WorldFlag.Rain:
                 _Raining = true;
@@ -240,6 +240,7 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
+        _Player.GetComponent<BlockController2>().SetBlockLimit(data.BlockLimit);
         _CurrentCheckpoint = checkpointObject;
         GameEvent?.Invoke(GameEventTypes.Checkpoint);
         Debug.Log("Checkpoint: " + _CheckpointList.IndexOf(_CurrentCheckpoint) + " Activated");
