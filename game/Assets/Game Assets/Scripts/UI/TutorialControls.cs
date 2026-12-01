@@ -8,6 +8,7 @@ public class TutorialControls : MonoBehaviour
     [SerializeField] private GameObject TutorialBox;
     [SerializeField] private UnityEngine.UI.Image TutorialImage1;
     [SerializeField] private UnityEngine.UI.Image TutorialImage2;
+    [SerializeField] private UnityEngine.UI.Image TutorialBackground;
     [SerializeField] private TMP_Text TutorialText1;
     [SerializeField] private TMP_Text TutorialText2;
 
@@ -35,6 +36,7 @@ public class TutorialControls : MonoBehaviour
         TutorialText2.CrossFadeAlpha(0.0f, 0.05f, false);
         TutorialImage1.CrossFadeAlpha(0.0f, 0.05f, false);
         TutorialImage2.CrossFadeAlpha(0.0f, 0.05f, false);
+        TutorialBackground.CrossFadeAlpha(0.0f, 0.05f, false);
 
     }
 
@@ -63,6 +65,7 @@ public class TutorialControls : MonoBehaviour
         TutorialText2.CrossFadeAlpha(1.0f, 0.5f, false);
         TutorialImage1.CrossFadeAlpha(1.0f, 0.5f, false);
         TutorialImage2.CrossFadeAlpha(1.0f, 0.5f, false);
+        TutorialBackground.CrossFadeAlpha(1.0f, 0.05f, false);
 
 
         foreach (string line in UI1Text)
@@ -102,6 +105,7 @@ public class TutorialControls : MonoBehaviour
         TutorialText2.CrossFadeAlpha(0.0f, 0.3f, false);
         TutorialImage1.CrossFadeAlpha(0.0f, 0.3f, false);
         TutorialImage2.CrossFadeAlpha(0.0f, 0.3f, false);
+        TutorialBackground.CrossFadeAlpha(0.0f, 0.05f, false);
 
 
         //ControlBox.SetActive(false);
