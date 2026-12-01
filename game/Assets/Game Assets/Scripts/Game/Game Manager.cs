@@ -5,6 +5,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using static ak.wwise;
 
 public enum GameEventTypes
 {
@@ -65,8 +66,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject _Blocks = null;
 
 
-    [Header("UI")]
-    [SerializeField] GameObject _UI;
+    [Header("Core System Names")]
+    [SerializeField] string _UIName = "UI";
+    [SerializeField] string _SoundName = "Sound";
+    GameObject _UI;
 
 
     [Header("Events")]
@@ -100,6 +103,10 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        if (transform.parent == null)
+            Debug.LogWarning("No 'Core' system container object");
+        _UI = transform.parent.Find(_UIName).gameObject;
 
         List<GameObject> playerList = GameObject.FindGameObjectsWithTag("Player").ToList();
         foreach (GameObject player in playerList)

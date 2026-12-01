@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -38,6 +37,8 @@ public class PlayerMovement : MonoBehaviour
     float _TotalWaitTime;
     float _GoalWaitTime;
 
+    BlockController2 _BlockController;
+
     private void Awake()
     {
         _Animator = GetComponentInChildren<Animator>();
@@ -53,9 +54,9 @@ public class PlayerMovement : MonoBehaviour
         _PlayerActionMap = _PlayerInput.actions.FindActionMap("Player");
         _PlayerActionMap.Enable();
 
-        BlockController2 blockController2 = GetComponent<BlockController2>();
-        blockController2.PlaceAnimationEvent.AddListener(OnPlaceBrick);
-        blockController2.UndoAnimationEvent.AddListener(UndoBlock);
+        _BlockController = GetComponent<BlockController2>();
+        _BlockController.PlaceAnimationEvent.AddListener(OnPlaceBrick);
+        _BlockController.UndoAnimationEvent.AddListener(UndoBlock);
     }
 
     private void Update()
@@ -68,6 +69,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (_Playing)
         {
+            _Animator.SetBool("Retrieving", _BlockController.GetRetrieveState());
+
             if (_CanControl)
                 _WorldMoveDir = Quaternion.AngleAxis(_Camera.transform.eulerAngles.y, new Vector3(0f, 1f, 0f)) * new Vector3(_MoveDir.x, 0f, _MoveDir.y);
 
@@ -104,6 +107,7 @@ public class PlayerMovement : MonoBehaviour
             _Animator.SetBool("Falling", false);
             if (_AirDistance > _MinFalldistance)
             {
+                ResetAnimationTriggers();
                 _Animator.SetTrigger("Landed");
             }
 
@@ -146,6 +150,7 @@ public class PlayerMovement : MonoBehaviour
         if (context.started && (_CharControl.isGrounded || _FallingTimer <= _FallingJumpTime) && !_HasJumped && _Playing && _CanControl)
         {
             _HasJumped = true;
+            ResetAnimationTriggers();
             _Animator.SetTrigger("Jumping");
             _Velocity.y = _JumpSpeed;
         }
@@ -154,17 +159,19 @@ public class PlayerMovement : MonoBehaviour
     public void OnPlaceBrick(int direction)
     {
         _Animator.SetFloat("brickPlaceX", direction);
+        ResetAnimationTriggers();
         _Animator.SetTrigger("Placing");
 
     }
 
     public void UndoBlock(int direction, bool ended)
     {
-        _Animator.SetFloat("brickRetreive", direction);
-        if (!ended)
-            _Animator.SetTrigger("Retreive");
-        else
-            _Animator.SetTrigger("Retreived");
+        _Animator.SetFloat("brickRetrieve", direction);
+        if (ended)
+        {
+            ResetAnimationTriggers();
+            _Animator.SetTrigger("Retrieved");
+        }
     }
 
     void PlayIdle2()
@@ -176,6 +183,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (_TotalWaitTime > _GoalWaitTime)
             {
+                ResetAnimationTriggers();
                 _Animator.SetTrigger("Play Idle 2");
                 _TotalWaitTime = 0f;
                 UpdateIdleWaitTime();
@@ -209,5 +217,14 @@ public class PlayerMovement : MonoBehaviour
             _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
             _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
         }
+    }
+
+    public void ResetAnimationTriggers()
+    {
+        _Animator.ResetTrigger("Retrieved");
+        _Animator.ResetTrigger("Jumping");
+        _Animator.ResetTrigger("Placing");
+        _Animator.ResetTrigger("Play Idle 2");
+        _Animator.ResetTrigger("Landed");
     }
 }
