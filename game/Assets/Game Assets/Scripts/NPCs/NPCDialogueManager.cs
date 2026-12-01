@@ -59,6 +59,7 @@ public class NPCDialogueManager : MonoBehaviour
     public float _LineDelay = 2f;
     public float _EndDelay = 7f;
     public float TypeSpeed = 0.05f;
+    public float SkipSpeed = 0.02f;
     private IEnumerator _DialogueCoroutine;
     float _Height;
     [SerializeField] float _PeterHeight = 0f;
@@ -198,11 +199,16 @@ public class NPCDialogueManager : MonoBehaviour
                 {
 
                     _ScreenDialogueText.text += c;
-                    yield return new WaitForSeconds(TypeSpeed);
 
-                    if (Input.GetKeyDown(KeyCode.H))
+                    if (Input.GetKeyDown(KeyCode.KeypadEnter))
                     {
-                        continue;
+                        Debug.Log("skipping?");
+                        yield return new WaitForSeconds(SkipSpeed);
+                    }
+                    else
+                    {
+                        Debug.Log("skipping?");
+                        yield return new WaitForSeconds(TypeSpeed);
                     }
                 }
 
