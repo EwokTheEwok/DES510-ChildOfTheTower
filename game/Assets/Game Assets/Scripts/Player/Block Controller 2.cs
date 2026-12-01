@@ -387,7 +387,6 @@ public class BlockController2 : MonoBehaviour
         {
             if (_Active)
             {
-                UndoAnimationEvent?.Invoke(BlockDirection(), false);
                 _PlayerMovement.CanControl(false);
             }
             _InputUndo = true;
@@ -407,8 +406,7 @@ public class BlockController2 : MonoBehaviour
             _InputUndo = false;
             if (_Active)
             {
-                UndoAnimationEvent?.Invoke(BlockDirection(), true);
-                _PlayerMovement.CanControl(true);
+                _PlayerMovement.CanControl(true);   
             }
         }
     }
@@ -452,6 +450,12 @@ public class BlockController2 : MonoBehaviour
             //_CinemachineCamera.Target.TrackingTarget = transform;
         }
     }
+
+    public bool GetRetrieveState()
+    {
+        return _Active && _InputUndo;
+    }
+
 
     public void OnSwapAxisBlock(InputAction.CallbackContext context)
     {
