@@ -74,7 +74,8 @@ namespace AK
         static const AkUniqueID PLAY_LVL2 = 3682715550U;
         static const AkUniqueID PLAY_LVL3 = 3682715551U;
         static const AkUniqueID PLAY_MARG_IDLE = 3903059178U;
-        static const AkUniqueID PLAY_MARGARET = 2321812079U;
+        static const AkUniqueID PLAY_MARGARET_INITIAL = 3580697254U;
+        static const AkUniqueID PLAY_MARGARET_RANDOM = 4077510075U;
         static const AkUniqueID PLAY_PETER = 3201150064U;
         static const AkUniqueID PLAY_PETER_IDLE = 3365647529U;
         static const AkUniqueID PLAY_SHADOWS = 3234418437U;
@@ -182,6 +183,18 @@ namespace AK
                 static const AkUniqueID NONE = 748895195U;
             } // namespace STATE
         } // namespace MUSICSTATE_LEVEL1
+
+        namespace VOSTATE_MARG
+        {
+            static const AkUniqueID GROUP = 311465789U;
+
+            namespace STATE
+            {
+                static const AkUniqueID INITIAL = 3322079823U;
+                static const AkUniqueID NONE = 748895195U;
+                static const AkUniqueID RANDOM = 3048058352U;
+            } // namespace STATE
+        } // namespace VOSTATE_MARG
 
     } // namespace STATES
 
