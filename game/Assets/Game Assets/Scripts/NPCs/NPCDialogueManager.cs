@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -200,9 +201,9 @@ public class NPCDialogueManager : MonoBehaviour
 
                     _ScreenDialogueText.text += c;
 
-                    if (Input.GetKeyDown(KeyCode.KeypadEnter))
+                    if (Input.GetKey(KeyCode.Return))
                     {
-                        Debug.Log("skipping?");
+                        Debug.Log("skipping");
                         yield return new WaitForSeconds(SkipSpeed);
                     }
                     else
@@ -212,7 +213,18 @@ public class NPCDialogueManager : MonoBehaviour
                     }
                 }
 
-                yield return new WaitForSeconds(_LineDelay);
+                bool canSkipLine = false;
+                float lineDelayUpdate = _LineDelay / 100f;
+                for (float i = 0; i < _LineDelay;)
+                {
+                    if (!Input.GetKey(KeyCode.Return))
+                        canSkipLine = true;
+                    else if (Input.GetKey(KeyCode.Return) && canSkipLine)
+                        break;
+                    yield return new WaitForSeconds(lineDelayUpdate);
+                    i += lineDelayUpdate;
+                }
+                
             }
 
             _Canvas.SetActive(false);
