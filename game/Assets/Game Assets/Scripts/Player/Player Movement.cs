@@ -91,6 +91,8 @@ public class PlayerMovement : MonoBehaviour
             HandleAnimation();
         }
 
+
+
         if (!_CharControl.isGrounded)
         {
             _FallingTimer += deltaTime;
@@ -204,8 +206,17 @@ public class PlayerMovement : MonoBehaviour
     public void OnPause(bool value)
     {
         _Playing = !value;
-        if (!value) _PlayerActionMap.Enable();
-        else _PlayerActionMap.Disable();
+        if (_Playing)
+        {
+            _PlayerActionMap.Enable();
+            _Animator.speed = 1f;
+            _MoveDir = Vector2.zero;
+        }
+        else
+        {
+            _PlayerActionMap.Disable();
+            _Animator.speed = 0f;
+        }
     }
 
     public void CanControl(bool value)
