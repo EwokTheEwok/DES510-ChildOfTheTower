@@ -18,12 +18,22 @@
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Play_Margaret" ID="{C1FFFB56-A7A7-4365-98DC-83F0A3B6DFC9}">
+				<Event Name="Play_Margaret_Initial" ID="{C1FFFB56-A7A7-4365-98DC-83F0A3B6DFC9}">
 					<ChildrenList>
+						<Action Name="" ID="{31BC4320-E69F-4A73-B5F2-27B61DBD6333}" ShortID="342018807">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="22"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Initial" ID="{F01773D5-70B9-4D52-8D42-3D36433246DC}" WorkUnitID="{595D8B45-8386-48E6-A777-B36127D6A1DB}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
 						<Action Name="" ID="{070F474F-7A34-4362-9FEC-66B488EB58E2}" ShortID="532354672">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="RMC_Margaret" ID="{051BFC8F-339A-4420-AAC7-1695911F0A45}" WorkUnitID="{D9F3E89C-8689-4CA2-A9DD-67796BC67E98}"/>
+									<ObjectRef Name="SWC_Margaret" ID="{15430C76-DFD8-422E-BB82-927B46FCAE23}" WorkUnitID="{D9F3E89C-8689-4CA2-A9DD-67796BC67E98}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -304,6 +314,27 @@
 						</Folder>
 					</ChildrenList>
 				</Folder>
+				<Event Name="Play_Margaret_Random" ID="{60BD23FA-9F76-43A7-A6D2-EF1075223D9D}">
+					<ChildrenList>
+						<Action Name="" ID="{972E35EB-D102-4013-AA72-6DDF602E5A36}" ShortID="106507590">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="22"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Random" ID="{0771EFB0-FD90-4B6F-8466-E879D5983C41}" WorkUnitID="{595D8B45-8386-48E6-A777-B36127D6A1DB}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{A21001B9-8D20-4927-ABFE-A1DDEB96BCC3}" ShortID="699319656">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="SWC_Margaret" ID="{15430C76-DFD8-422E-BB82-927B46FCAE23}" WorkUnitID="{D9F3E89C-8689-4CA2-A9DD-67796BC67E98}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
