@@ -25,6 +25,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	1355629322	Play_TitleLoop			\Music Events\Play_TitleLoop	
 	1416460443	Amb_Rain_Stop			\AMB Events\Amb_Rain_Stop	
 	1579460802	Brick_PlacementError			\SFX Events\Brick Events\Brick_PlacementError	
+	1616038360	Play_TitleLoop_Ending			\Music Events\Play_TitleLoop_Ending	
 	1798093337	Play_WakeUp			\SFX Events\Player Events\Play_WakeUp	
 	1901158208	Brick_ContinueBigUndo			\SFX Events\Brick Events\Big Undo\Brick_ContinueBigUndo	
 	1911079010	Footstep_Material_Sand			\SFX Events\Player Events\Footstep Events\Footstep_Material_Sand	
@@ -41,6 +42,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2547633870	Play_Door			\SFX Events\Play_Door	
 	2599784423	Brick_Reverse			\SFX Events\Brick Events\Brick_Reverse	
 	2809561105	Amb_Switch_Inside			\AMB Events\Amb_Switch_Inside	
+	2899613385	Brick_TriggerSpot			\SFX Events\Brick Events\Brick_TriggerSpot	
 	2962822744	Play_Checkpoint			\SFX Events\Play_Checkpoint	
 	3201150064	Play_Peter			\VO Events\Play_Peter	
 	3212186303	Stop_Shadows			\SFX Events\Shadow Events\Stop_Shadows	
@@ -50,6 +52,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	3365647529	Play_Peter_Idle			\SFX Events\NPC Events\Play_Peter_Idle	
 	3493479751	Play_Thomas_Idle			\SFX Events\NPC Events\Play_Thomas_Idle	
 	3580697254	Play_Margaret_Initial			\VO Events\Play_Margaret_Initial	
+	3682715544	Play_Lvl4			\Music Events\Play_Lvl4	
 	3682715550	Play_Lvl2			\Music Events\Play_Lvl2	
 	3682715551	Play_Lvl3			\Music Events\Play_Lvl3	
 	3689126666	Play_Jump			\SFX Events\Player Events\Play_Jump	
@@ -142,6 +145,7 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	3739513706	RTPC_ShadowDistance			\RTPCs\RTPC_ShadowDistance	
 
 Effect plug-ins	ID	Name	Type				Notes
+	241596426	Parametric EQ (Custom)	Wwise Parametric EQ			
 	760867944	Parametric EQ (Custom)	Wwise Parametric EQ			
 	1050995769	Parametric EQ (Custom)	Wwise Parametric EQ			
 
@@ -287,9 +291,11 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	723995400	sfx_vo_brick_targeted_005	.cache\93\{9388F7BF-D62F-1D6A-B6EA-1F3E87D4F0AB}.wem		\Containers\VO\SWC_Brick_Targeted\sfx_vo_brick_targeted_005		354796
 	728243037	sfx_margaret_idle_01_002	.cache\FA\{FA13A6D1-AAE1-857D-68C3-45BD65A2208E}.wem		\Containers\SFX\NPC SFX\RMC_Marg_Idle\sfx_margaret_idle_01_002		192096
 	730654876	sfx_brickreverse_001	.cache\00\{00458767-6806-E832-DDDB-EA16F7E9B501}.wem		\Containers\SFX\Brick SFX\RMC_BrickReverse\sfx_brickreverse_001		176744
+	737221386	mx_finallevel_110bpm_002	.cache\FA\{FAA5FF94-A18B-DBB0-8D31-A0E18D05B6C8}.wem		\Containers\Interactive Music Hierarchy\MSW_Master\Lvl4Loop\mx_finallevel_110bpm_002\mx_finallevel_110bpm_002		2450085
 	740899465	sfx_footsteps_003_005	.cache\E9\{E94DDFCB-C4F0-7052-A8E3-E153797C6EEB}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\RMC_PlayerFootsteps_Stone\sfx_footsteps_003_005		18822
 	742357075	sfx_vo_thomas_004	.cache\2A\{2A23A907-C861-868C-27B5-BB665C13D325}.wem		\Containers\VO\RMC_Thomas\sfx_vo_thomas_004		599400
 	746769430	sfx_footsteps_creak_005	.cache\EF\{EF752243-5389-4277-196E-548DCAF53DC5}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\BLC_Wood\RMC_WoodCreak\sfx_footsteps_creak_005		24698
+	759723860	sfx_triggerspot_002	.cache\E6\{E6DB683D-B88F-964B-6CBB-302DAF0A84F7}.wem		\Containers\SFX\Brick SFX\TriggerSpot\sfx_triggerspot_002		288096
 	765077883	sfx_margaret_idle_02_002	.cache\49\{4950E34C-6E0C-209F-F031-EC88F60DA71A}.wem		\Containers\SFX\NPC SFX\RMC_Marg_Idle\sfx_margaret_idle_02_002		192096
 	768546859	sfx_vo_peter_022	.cache\5D\{5D18EAB5-3CF0-840D-FDF1-16DBC749D49A}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_022		434856
 	778946377	mx_lvl3loop_85to150bpm_003	.cache\F1\{F12023B4-05D9-B876-0069-6EE469751521}.wem		\Containers\Interactive Music Hierarchy\MSW_Master\Lvl3Loop\mx_lvl3loop_85to150bpm_003\mx_lvl3loop_85to150bpm_003		2591434
@@ -303,7 +309,6 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	846150039	sfx_vo_brick_targeted_002	.cache\42\{421A3DF0-A0AB-74B1-039A-062F2892D0B8}.wem		\Containers\VO\SWC_Brick_Targeted\sfx_vo_brick_targeted_002		809000
 	848626949	sfx_footsteps_brick_v2_007	.cache\18\{18B3078D-1D6D-BCC1-A6DC-21CAB1267744}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\RMC_PlayerFootsteps_BlockContainer\RMC_Footsteps_Block2\sfx_footsteps_brick_v2_007		54940
 	850230600	sfx_footsteps_003_006	.cache\5F\{5F5BC506-B261-7984-2A7E-DA9E4586627B}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\RMC_PlayerFootsteps_Stone\sfx_footsteps_003_006		18822
-	860179192	sfx_slidingdoor	.cache\94\{94B0BA15-AE8B-2B05-4B74-616091536242}.wem		\Containers\SFX\SlidingDoor\sfx_slidingdoor		221856
 	869375109	sfx_brickplace_011_002	.cache\CD\{CD160455-0402-669D-5CA9-2773C576A399}.wem		\Containers\SFX\Brick SFX\SWC_BrickSwitcher\sfx_brickplace_011_002		192096
 	875251321	sfx_footsteps_sand_003	.cache\B0\{B09AC9F9-CD5D-A732-E9BD-88551CA21402}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\RMC_PlayerFootsteps_Sand\sfx_footsteps_sand_003		24210
 	875287779	sfx_vo_peter_008	.cache\79\{79EFE6FC-0F3E-DA71-7F57-2905FFA67CC3}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_008		377580
@@ -341,6 +346,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	1030108274	sfx_uipopup_4_001	.cache\05\{056812C4-DF19-AE3D-AC8F-53645F6D4A74}.wem		\Containers\SFX\UI SFX\RMC_UI_Standard\sfx_uipopup_4_001		384096
 	1033042818	sfx_footsteps_wood_010	.cache\3E\{3ED20959-2C4E-4E29-1651-5E24EE0C5A76}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\BLC_Wood\RMC_PlayerFootsteps_Wood\sfx_footsteps_wood_010		38666
 	1034894193	sfx_vo_peter_001	.cache\6A\{6A5F2AA5-C8BD-10BF-4D44-F0133796F30D}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_001		497196
+	1034933479	sfx_swingingdoor_001	.cache\17\{173CCA4D-285E-3B95-EAF8-DEBEB9403B32}.wem		\Containers\SFX\SwingingDoor\sfx_swingingdoor_001		144096
 	1041712424	sfx_vo_peter_016	.cache\4E\{4E29D64F-F495-D415-6614-16640220BE62}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_016		410968
 	1043149765	sfx_brickplace_017_002	.cache\28\{28D3DD1B-7838-812D-D0C8-EDFB8143F8E0}.wem		\Containers\SFX\Brick SFX\SWC_BrickSwitcher\sfx_brickplace_017_002		192096
 	1046577872	sfx_vo_peter_020	.cache\64\{644210E4-F16B-E261-260B-9C08B484A342}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_020		492188

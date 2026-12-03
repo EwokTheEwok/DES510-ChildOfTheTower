@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{78925537-2F61-4D79-829C-D531D5A2A024}",
     "Language": "SFX",
-    "Hash": "{2D533672-CB14-27ED-E489-2597E5F2259D}",
+    "Hash": "{5D8A725E-0824-E365-89E1-1D5BB0412876}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SB_MusicTest",
     "ShortName": "SB_MusicTest",
     "Path": "SB_MusicTest.bnk",
@@ -1112,6 +1112,14 @@
       "CachePath": "00/{00458767-6806-E832-DDDB-EA16F7E9B501}.wem"
      },
      {
+      "Id": "737221386",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "mx_finallevel_110bpm_002.wav",
+      "CachePath": "FA/{FAA5FF94-A18B-DBB0-8D31-A0E18D05B6C8}.wem"
+     },
+     {
       "Id": "740899465",
       "Language": "SFX",
       "Streaming": "false",
@@ -1134,6 +1142,14 @@
       "Location": "Memory",
       "ShortName": "sfx_footsteps_creak_005.wav",
       "CachePath": "EF/{EF752243-5389-4277-196E-548DCAF53DC5}.wem"
+     },
+     {
+      "Id": "759723860",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "sfx_triggerspot_002.wav",
+      "CachePath": "E6/{E6DB683D-B88F-964B-6CBB-302DAF0A84F7}.wem"
      },
      {
       "Id": "765077883",
@@ -1238,14 +1254,6 @@
       "Location": "Memory",
       "ShortName": "sfx_footsteps_003_006.wav",
       "CachePath": "5F/{5F5BC506-B261-7984-2A7E-DA9E4586627B}.wem"
-     },
-     {
-      "Id": "860179192",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "sfx_slidingdoor.wav",
-      "CachePath": "94/{94B0BA15-AE8B-2B05-4B74-616091536242}.wem"
      },
      {
       "Id": "869375109",
@@ -1544,6 +1552,14 @@
       "CachePath": "6A/{6A5F2AA5-C8BD-10BF-4D44-F0133796F30D}.wem"
      },
      {
+      "Id": "1034933479",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "sfx_swingingdoor_001.wav",
+      "CachePath": "17/{173CCA4D-285E-3B95-EAF8-DEBEB9403B32}.wem"
+     },
+     {
       "Id": "1041712424",
       "Language": "SFX",
       "Streaming": "false",
@@ -1618,6 +1634,14 @@
        "Color": "13",
        "LibName": "Wwise Silence",
        "LibId": "6619138"
+      },
+      {
+       "Id": "241596426",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\SFX\\Brick SFX\\TriggerSpot\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{6D94624C-FA5B-461C-A676-2CCD4BACAEE1}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
       },
       {
        "Id": "760867944",
@@ -7695,6 +7719,28 @@
       }
      },
      {
+      "Id": "2899613385",
+      "Name": "Brick_TriggerSpot",
+      "ObjectPath": "\\Events\\SFX Events\\Brick Events\\Brick_TriggerSpot",
+      "GUID": "{8231085B-AD4D-4D34-A8F8-77F9AEE99722}",
+      "Color": "13",
+      "DurationType": "OneShot",
+      "DurationMin": "3",
+      "DurationMax": "3",
+      "MediaRefs": [
+       {
+        "Id": "759723860"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "241596426"
+        }
+       ]
+      }
+     },
+     {
       "Id": "2475923824",
       "Name": "BrickMode_Start",
       "ObjectPath": "\\Events\\SFX Events\\Brick Events\\BrickMode_Start",
@@ -7893,6 +7939,19 @@
         "MediaRefs": [
          {
           "Id": "778946377"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331495",
+         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "737221386"
          }
         ]
        }
@@ -9575,20 +9634,11 @@
       "GUID": "{FB6602F4-D02A-41CD-8876-A7B8D2655FB0}",
       "Color": "13",
       "DurationType": "OneShot",
-      "DurationMin": "2.31",
-      "DurationMax": "2.31",
+      "DurationMin": "1.5",
+      "DurationMax": "1.5",
       "MediaRefs": [
        {
-        "Id": "860179192"
-       }
-      ],
-      "AuxBusRefs": [
-       {
-        "Id": "202033071",
-        "Name": "Reverb_Tower",
-        "ObjectPath": "\\Busses\\Default Work Unit\\Reverb Aux Busses\\Reverb_Tower",
-        "GUID": "{F9E3844F-2E18-4414-894E-13324F08621F}",
-        "Color": "7"
+        "Id": "1034933479"
        }
       ]
      },
@@ -9986,6 +10036,19 @@
           "Id": "778946377"
          }
         ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331495",
+         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "737221386"
+         }
+        ]
        }
       ],
       "ActionSetState": [
@@ -10104,6 +10167,26 @@
         "Name": "Lvl3",
         "ObjectPath": "\\States\\Default Work Unit\\Level\\Lvl3",
         "GUID": "{E3F8CBF0-7A13-49BF-B957-A8DDC7832151}"
+       }
+      ]
+     },
+     {
+      "Id": "3682715544",
+      "Name": "Play_Lvl4",
+      "ObjectPath": "\\Events\\Music Events\\Play_Lvl4",
+      "GUID": "{DED742C5-4CDD-415B-8FA7-359EE6F30892}",
+      "Color": "24",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0",
+      "ActionSetState": [
+       {
+        "GroupId": "2782712965",
+        "Id": "141331495",
+        "Name": "Lvl4",
+        "ObjectPath": "\\States\\Default Work Unit\\Level\\Lvl4",
+        "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
        }
       ]
      },
@@ -10933,6 +11016,134 @@
           "Id": "778946377"
          }
         ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331495",
+         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "737221386"
+         }
+        ]
+       }
+      ],
+      "ActionSetState": [
+       {
+        "GroupId": "2782712965",
+        "Id": "3705726509",
+        "Name": "Title",
+        "ObjectPath": "\\States\\Default Work Unit\\Level\\Title",
+        "GUID": "{A01550EB-2FD7-4CEB-A4B2-319EECF206DA}"
+       }
+      ]
+     },
+     {
+      "Id": "1616038360",
+      "Name": "Play_TitleLoop_Ending",
+      "ObjectPath": "\\Events\\Music Events\\Play_TitleLoop_Ending",
+      "GUID": "{4E2D03AD-3D45-4D8A-8D4D-551C4EF057FD}",
+      "Color": "24",
+      "DurationType": "Infinite",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331490",
+         "GUID": "{863C7175-F5DA-4DC0-B5C4-53BC5F074DDB}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "797308141"
+         }
+        ],
+        "Children": [
+         {
+          "SwitchValue": {
+           "GroupType": "State",
+           "GroupId": "4257138351",
+           "Id": "1125500713",
+           "GUID": "{9505323B-7767-41A2-A7C4-50A4C81FBE95}"
+          },
+          "MediaRefs": [
+           {
+            "Id": "220746774"
+           }
+          ]
+         },
+         {
+          "SwitchValue": {
+           "GroupType": "State",
+           "GroupId": "4257138351",
+           "Id": "1257464028",
+           "GUID": "{44EEFD56-F979-4D14-B3FC-6410C4CA368A}"
+          },
+          "MediaRefs": [
+           {
+            "Id": "51018325"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331489",
+         "GUID": "{9FC27A63-68FE-47C0-BA0E-77310CA275B5}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "554800566"
+         },
+         {
+          "Id": "892562092"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "3705726509",
+         "GUID": "{A01550EB-2FD7-4CEB-A4B2-319EECF206DA}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "999715590"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331488",
+         "GUID": "{E3F8CBF0-7A13-49BF-B957-A8DDC7832151}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "778946377"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331495",
+         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "737221386"
+         }
+        ]
        }
       ],
       "ActionSetState": [
@@ -11132,6 +11343,19 @@
         "MediaRefs": [
          {
           "Id": "778946377"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331495",
+         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "737221386"
          }
         ]
        }
@@ -11561,6 +11785,6 @@
     ]
    }
   ],
-  "FileHash": "{6A0AC78C-FFD6-66CB-77E3-511DA373670E}"
+  "FileHash": "{B2C475FF-688C-C383-61D9-99ECF813AA0C}"
  }
 }
