@@ -575,6 +575,17 @@
 								</Event>
 							</ChildrenList>
 						</Folder>
+						<Event Name="Brick_TriggerSpot" ID="{8231085B-AD4D-4D34-A8F8-77F9AEE99722}">
+							<ChildrenList>
+								<Action Name="" ID="{34A00E8F-6675-4804-8964-E5519A775ABE}" ShortID="764134263">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="TriggerSpot" ID="{603C44CC-0A0B-4580-B834-516424F49DDF}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Player Events" ID="{7DC762B1-921A-4625-9FB3-E7867BAD1984}" ShortID="803210255">
@@ -1010,7 +1021,7 @@
 						<Action Name="" ID="{48812AC8-3AD9-4F22-90E2-588468D632C2}" ShortID="1049629812">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="SlidingDoor" ID="{4B3B9241-8AF4-440B-88E9-4650817E69CC}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+									<ObjectRef Name="SwingingDoor" ID="{5F5E0F1F-013E-4F46-9D97-E9D9C2EE27FE}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

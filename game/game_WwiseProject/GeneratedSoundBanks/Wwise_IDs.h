@@ -42,6 +42,7 @@ namespace AK
         static const AkUniqueID BRICK_PLACEMENTERROR = 1579460802U;
         static const AkUniqueID BRICK_REVERSE = 2599784423U;
         static const AkUniqueID BRICK_STARTBIGUNDO = 1150887483U;
+        static const AkUniqueID BRICK_TRIGGERSPOT = 2899613385U;
         static const AkUniqueID BRICKMODE_START = 2475923824U;
         static const AkUniqueID FOOTSTEP_MATERIAL_BLOCK = 73867103U;
         static const AkUniqueID FOOTSTEP_MATERIAL_SAND = 1911079010U;
@@ -73,6 +74,7 @@ namespace AK
         static const AkUniqueID PLAY_LAND = 4285282925U;
         static const AkUniqueID PLAY_LVL2 = 3682715550U;
         static const AkUniqueID PLAY_LVL3 = 3682715551U;
+        static const AkUniqueID PLAY_LVL4 = 3682715544U;
         static const AkUniqueID PLAY_MARG_IDLE = 3903059178U;
         static const AkUniqueID PLAY_MARGARET_INITIAL = 3580697254U;
         static const AkUniqueID PLAY_MARGARET_RANDOM = 4077510075U;
@@ -82,6 +84,7 @@ namespace AK
         static const AkUniqueID PLAY_THOMAS = 3273402534U;
         static const AkUniqueID PLAY_THOMAS_IDLE = 3493479751U;
         static const AkUniqueID PLAY_TITLELOOP = 1355629322U;
+        static const AkUniqueID PLAY_TITLELOOP_ENDING = 1616038360U;
         static const AkUniqueID PLAY_UI_BUTTON = 43599987U;
         static const AkUniqueID PLAY_UI_BUTTON_SCROLL = 1154567065U;
         static const AkUniqueID PLAY_UI_STANDARD = 123178096U;

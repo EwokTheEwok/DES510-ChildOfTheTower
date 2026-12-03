@@ -33,6 +33,8 @@ Transform:
   - {fileID: 7347233641465067471}
   - {fileID: 8713845125951686527}
   - {fileID: 4820128326794919040}
+  - {fileID: 2618918805192626471}
+  - {fileID: 493879071772493993}
   m_Father: {fileID: 4881849172340707980}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1438364075590893823
@@ -172,6 +174,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4881849172340707980}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4444549236342510942
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2618918805192626471}
+  - component: {fileID: 6617265402014484179}
+  m_Layer: 0
+  m_Name: Music Trigger 5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2618918805192626471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4444549236342510942}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.92610174, z: -0, w: -0.37727386}
+  m_LocalPosition: {x: 18.60439, y: 200.21007, z: -0.6792221}
+  m_LocalScale: {x: 5.262022, y: 7.109625, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6322489204502148393}
+  m_LocalEulerAnglesHint: {x: 0, y: 224.33, z: 0}
+--- !u!65 &6617265402014484179
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4444549236342510942}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5436059878256774851
 GameObject:
   m_ObjectHideFlags: 0
@@ -291,6 +346,11 @@ MonoBehaviour:
       valueGuidInternal: 
       WwiseObjectReference: {fileID: 11400000, guid: 63badaa48ccd751428e3e22897094f0d, type: 2}
     TriggerObject: {fileID: 8212740929581511204}
+  - AudioEvent:
+      idInternal: 0
+      valueGuidInternal: 
+      WwiseObjectReference: {fileID: 11400000, guid: a2463057ce05f47479f86fa995cb0726, type: 2}
+    TriggerObject: {fileID: 6617265402014484179}
   _InsideAmbience:
     idInternal: 0
     valueGuidInternal: 
@@ -508,6 +568,59 @@ MonoBehaviour:
   eventIdInternal: 0
   valueGuidInternal: 
   m_callbackDataInternal: {fileID: 0}
+--- !u!1 &5460749454939813666
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 493879071772493993}
+  - component: {fileID: 2515887863202445494}
+  m_Layer: 0
+  m_Name: Music Trigger 6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &493879071772493993
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460749454939813666}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.54532737, y: 0.31169546, z: 0.22852333, w: -0.7438018}
+  m_LocalPosition: {x: 38.48, y: 202.67, z: 14.73}
+  m_LocalScale: {x: 5.262022, y: 7.109625, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6322489204502148393}
+  m_LocalEulerAnglesHint: {x: -72.495, y: 314.527, z: 0}
+--- !u!65 &2515887863202445494
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460749454939813666}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5749088571479988966
 GameObject:
   m_ObjectHideFlags: 0
