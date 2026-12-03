@@ -334,6 +334,10 @@ PrefabInstance:
       propertyPath: _CheckpointData.WorldFlag
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 8239267272369194859, guid: 4fa73f5b636499a438faef0a903cfc7d, type: 3}
+      propertyPath: _CheckpointData.ShadowFlag
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1008,6 +1012,10 @@ PrefabInstance:
       propertyPath: _ShadowFlag
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8239267272369194859, guid: 6e5032a42bdff0848a10a9caa07ae5ab, type: 3}
+      propertyPath: _FanfarePrefab
+      value: 
+      objectReference: {fileID: 1847411749}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3782,6 +3790,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 67700ac514f5ed842a886ceac2165fda, type: 2}
+    - target: {fileID: 7168444642891319473, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
+      propertyPath: _FanfarePrefab
+      value: 
+      objectReference: {fileID: 1847411750}
     - target: {fileID: 7241742261236050048, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -4000,6 +4012,16 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: e98da34e6a089fe43b3eca477c00649e, type: 2}
+--- !u!198 &1847411749 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4049736981619096059, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
+  m_PrefabInstance: {fileID: 1847411744}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &1847411750 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1477262027710728291, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
+  m_PrefabInstance: {fileID: 1847411744}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1926194672
 GameObject:
   m_ObjectHideFlags: 0
