@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 public class PlayerCamera : MonoBehaviour
 {
     //Public
-    public float _CamRotationDuration = 0.5f;    //Smoothing
+    [SerializeField] float _CamRotationDuration = 0.5f;    //Smoothing
+    [SerializeField] float _AutoRotationDuration = 0.25f;
     int _RotationSidesOcta = 8;
     int _RotationSidesCube = 4;
     public Ease _Ease = Ease.InOutSine;          //Interpolation
@@ -176,6 +177,7 @@ public class PlayerCamera : MonoBehaviour
     void TweenCamera(float degrees)
     {
         _IsCameraRotating = true;
+        _TweenRotation = _CCamera.transform.eulerAngles.y;
         float endRotation = _TweenRotation + degrees;
         DOTween.To(
             () => _TweenRotation,
@@ -186,6 +188,49 @@ public class PlayerCamera : MonoBehaviour
             _CamRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
     }
 
+    /*
+    public void TweenCameraTarget(float angle)
+    {
+        _IsCameraRotating = true;
+        _TweenRotation = _CCamera.transform.eulerAngles.y;
+
+        float cameraDirectionAngle = _TweenRotation;
+        float targetDirectionAngle = angle;
+
+        Debug.Log("--------------------------------------");
+        Debug.Log(cameraDirectionAngle + " " + targetDirectionAngle);
+
+        float higherAngle = Mathf.Max(cameraDirectionAngle, targetDirectionAngle);
+        float lowerAngle = Mathf.Min(cameraDirectionAngle, targetDirectionAngle);
+
+        float a = Mathf.Abs(higherAngle - lowerAngle);
+        float b = 0f;
+
+        if (targetDirectionAngle > cameraDirectionAngle)
+            b = higherAngle - (higherAngle + lowerAngle);
+        else
+            b = (higherAngle + lowerAngle) - higherAngle;
+
+        Debug.Log(a + " " + b);
+
+        float angleDifference = Mathf.Min(a, b);
+        //int differenceIncrement = Mathf.FloorToInt(angleDifference / 45f);
+        float targetAngle = _TweenRotation + angleDifference;
+        //int targetIncrement = Mathf.FloorToInt(targetAngle / 45f);
+        //targetAngle = targetIncrement * 45f;
+
+        Debug.Log(angleDifference + " " + targetAngle);
+
+        DOTween.To(
+            () => _TweenRotation,
+            lambaRotation => {
+                _TweenRotation = lambaRotation;
+                _CCamera.transform.eulerAngles = new Vector3(_CCamera.transform.eulerAngles.x, _TweenRotation, _CCamera.transform.eulerAngles.z);
+            },
+            targetAngle,
+            _AutoRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
+    }
+    */
 
     public void OnCameraMove(InputAction.CallbackContext context)
     {

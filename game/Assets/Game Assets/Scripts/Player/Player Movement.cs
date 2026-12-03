@@ -133,18 +133,18 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (_Playing && _CanControl)
-        {
-            _MoveDir = context.ReadValue<Vector2>();
+        _MoveDir = context.ReadValue<Vector2>();
 
+        if (_Playing)
+        {
             _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
             _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
-
-            if (_MoveDir.magnitude > 0.0f)
-                _MoveInput = true;
-            else
-                _MoveInput = false;
         }
+
+        if (_MoveDir.magnitude > 0.0f)
+            _MoveInput = true;
+        else
+            _MoveInput = false;
     }
 
     public void OnJump(InputAction.CallbackContext context)
