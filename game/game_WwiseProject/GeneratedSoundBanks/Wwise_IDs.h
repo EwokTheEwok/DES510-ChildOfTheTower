@@ -37,11 +37,8 @@ namespace AK
         static const AkUniqueID BRICK_17 = 4289729163U;
         static const AkUniqueID BRICK_18 = 4289729156U;
         static const AkUniqueID BRICK_19 = 4289729157U;
-        static const AkUniqueID BRICK_BIGUNDOCANCEL = 739199831U;
-        static const AkUniqueID BRICK_CONTINUEBIGUNDO = 1901158208U;
         static const AkUniqueID BRICK_PLACEMENTERROR = 1579460802U;
         static const AkUniqueID BRICK_REVERSE = 2599784423U;
-        static const AkUniqueID BRICK_STARTBIGUNDO = 1150887483U;
         static const AkUniqueID BRICK_TRIGGERSPOT = 2899613385U;
         static const AkUniqueID BRICKMODE_START = 2475923824U;
         static const AkUniqueID FOOTSTEP_MATERIAL_BLOCK = 73867103U;
