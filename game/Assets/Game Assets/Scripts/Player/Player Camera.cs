@@ -6,9 +6,10 @@ using UnityEngine.InputSystem;
 public class PlayerCamera : MonoBehaviour
 {
     //Public
-    public float _CamRotationDuration = 0.5f;    //Smoothing
-    public int _RotationSidesOcta = 8;
-    public int _RotationSidesCube = 4;
+    [SerializeField] float _CamRotationDuration = 0.5f;    //Smoothing
+    [SerializeField] float _AutoRotationDuration = 0.25f;
+    int _RotationSidesOcta = 8;
+    int _RotationSidesCube = 4;
     public Ease _Ease = Ease.InOutSine;          //Interpolation
 
     //Private
@@ -19,7 +20,7 @@ public class PlayerCamera : MonoBehaviour
     float _TweenRotation = 0f;
     float _CameraMoveDir;
 
-    bool _CubeMode = false;
+    bool _RotationMode = false;
     bool _SwapToCube = false;
     float _BlockRotationY = 0f;
     float _CameraRotationY = 0f;
@@ -39,12 +40,12 @@ public class PlayerCamera : MonoBehaviour
         _TweenRotation = transform.eulerAngles.y;
         _CCamera = GetComponent<CinemachineCamera>();
         if (_RotationSidesOcta != 0)
-            _RotationDegreesOcta = 360f / (float)_RotationSidesOcta;
+            _RotationDegreesOcta = 360f / _RotationSidesOcta;
         else
             _RotationDegreesOcta = 360f / 8f;
 
         if (_RotationDegreesCube != 0)
-            _RotationDegreesCube = 360f / (float)_RotationDegreesCube;
+            _RotationDegreesCube = 360f / _RotationDegreesCube;
         else
             _RotationDegreesCube = 360f / 4f;
 
@@ -69,19 +70,17 @@ public class PlayerCamera : MonoBehaviour
 
             if (!_IsCameraRotating)
             {
-                if (_CameraMoveDir != 0f)
-                {
-                    if (!_CubeMode)
-                        TweenCamera(_CameraMoveDir * _RotationDegreesOcta);
-                    else
-                    {
-                        TweenCamera(_CameraMoveDir * _RotationDegreesCube);
-                    }
-                }
-                else if (_SwapToCube)
+                if (_SwapToCube)
                 {
                     _SwapToCube = false;
                     TweenNearest();
+                }
+                else if (_CameraMoveDir != 0f)
+                {
+                    if (!_RotationMode)
+                        TweenCamera(_CameraMoveDir * _RotationDegreesOcta);
+                    else
+                        TweenCamera(_CameraMoveDir * _RotationDegreesCube);
                 }
             }
         }
@@ -107,7 +106,6 @@ public class PlayerCamera : MonoBehaviour
 
     public void SetBlockMode(bool _active)
     {
-        Debug.Log("block");
         _BlockTargetActive = _active;
         if (_BlockTargetActive)
         {
@@ -124,7 +122,6 @@ public class PlayerCamera : MonoBehaviour
 
     public void SetInsideMode(bool _inside)
     {
-        Debug.Log("inside "+ _inside);
         _InsideTower = _inside;
         if (_InsideTower)
         {
@@ -149,7 +146,7 @@ public class PlayerCamera : MonoBehaviour
 
     public void SetCubeMode(float _blockRotationY)
     {
-        _CubeMode = true;
+        _RotationMode = true;
         _SwapToCube = true;
         _BlockRotationY = _blockRotationY;
         _CameraRotationY = _CCamera.transform.eulerAngles.y;
@@ -157,7 +154,7 @@ public class PlayerCamera : MonoBehaviour
 
     public void SetOctaMode()
     {
-        _CubeMode = false;
+        _RotationMode = false;
     }
 
     void TweenNearest()
@@ -167,7 +164,6 @@ public class PlayerCamera : MonoBehaviour
         float nearestAngle = Mathf.Round((differenceAngle / 90f) + 0.01f) * 90f;
         float endRotation = nearestAngle + _BlockRotationY;
         _TweenRotation = _CCamera.transform.eulerAngles.y;
-        //Debug.Log("(" + _BlockRotationY + " / " + _CCamera.transform.eulerAngles.y + " )/ " + differenceAngle + " / " + nearestAngle + " / " + endRotation);
         DOTween.To(
             () => _TweenRotation,
             lambaRotation => {
@@ -181,6 +177,7 @@ public class PlayerCamera : MonoBehaviour
     void TweenCamera(float degrees)
     {
         _IsCameraRotating = true;
+        _TweenRotation = _CCamera.transform.eulerAngles.y;
         float endRotation = _TweenRotation + degrees;
         DOTween.To(
             () => _TweenRotation,
@@ -191,6 +188,49 @@ public class PlayerCamera : MonoBehaviour
             _CamRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
     }
 
+    /*
+    public void TweenCameraTarget(float angle)
+    {
+        _IsCameraRotating = true;
+        _TweenRotation = _CCamera.transform.eulerAngles.y;
+
+        float cameraDirectionAngle = _TweenRotation;
+        float targetDirectionAngle = angle;
+
+        Debug.Log("--------------------------------------");
+        Debug.Log(cameraDirectionAngle + " " + targetDirectionAngle);
+
+        float higherAngle = Mathf.Max(cameraDirectionAngle, targetDirectionAngle);
+        float lowerAngle = Mathf.Min(cameraDirectionAngle, targetDirectionAngle);
+
+        float a = Mathf.Abs(higherAngle - lowerAngle);
+        float b = 0f;
+
+        if (targetDirectionAngle > cameraDirectionAngle)
+            b = higherAngle - (higherAngle + lowerAngle);
+        else
+            b = (higherAngle + lowerAngle) - higherAngle;
+
+        Debug.Log(a + " " + b);
+
+        float angleDifference = Mathf.Min(a, b);
+        //int differenceIncrement = Mathf.FloorToInt(angleDifference / 45f);
+        float targetAngle = _TweenRotation + angleDifference;
+        //int targetIncrement = Mathf.FloorToInt(targetAngle / 45f);
+        //targetAngle = targetIncrement * 45f;
+
+        Debug.Log(angleDifference + " " + targetAngle);
+
+        DOTween.To(
+            () => _TweenRotation,
+            lambaRotation => {
+                _TweenRotation = lambaRotation;
+                _CCamera.transform.eulerAngles = new Vector3(_CCamera.transform.eulerAngles.x, _TweenRotation, _CCamera.transform.eulerAngles.z);
+            },
+            targetAngle,
+            _AutoRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
+    }
+    */
 
     public void OnCameraMove(InputAction.CallbackContext context)
     {

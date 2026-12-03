@@ -5,7 +5,6 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using static ak.wwise;
 
 public enum GameEventTypes
 {

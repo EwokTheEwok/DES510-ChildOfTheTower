@@ -18,6 +18,8 @@ public class Tower : MonoBehaviour
 
     bool _Active = false;
 
+    [SerializeField] float _PlayerTowerRotation = 0f;
+
     [Header("Events")]
     [HideInInspector] public UnityEvent<bool> InsideEvent = new();
 
@@ -52,6 +54,10 @@ public class Tower : MonoBehaviour
             Shader.SetGlobalFloat("_Tower_Player_Y", _TrackingY);
         }
         Shader.SetGlobalFloat("_Tower_Transition", _TransitionValue);
+
+        Vector3 direction = _Player.transform.position - _Tower.transform.position;
+        _PlayerTowerRotation = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + 180f;
+        //Debug.Log(_PlayerTowerRotation);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -76,6 +82,8 @@ public class Tower : MonoBehaviour
             InsideEvent?.Invoke(false);
             _TweenObject.Complete();
             _TweenObject = DOTween.To(() => _TransitionValue, x => _TransitionValue = x, 1f, _TweenDuration).SetEase(Ease.InOutSine);
+
+            //GameManager.Instance.PlayerCamera.TweenCameraTarget(_PlayerTowerRotation);
         }
     }
 } 

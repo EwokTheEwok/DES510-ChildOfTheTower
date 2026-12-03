@@ -91,6 +91,8 @@ public class PlayerMovement : MonoBehaviour
             HandleAnimation();
         }
 
+
+
         if (!_CharControl.isGrounded)
         {
             _FallingTimer += deltaTime;
@@ -131,18 +133,18 @@ public class PlayerMovement : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (_Playing && _CanControl)
-        {
-            _MoveDir = context.ReadValue<Vector2>();
+        _MoveDir = context.ReadValue<Vector2>();
 
+        if (_Playing)
+        {
             _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
             _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
-
-            if (_MoveDir.magnitude > 0.0f)
-                _MoveInput = true;
-            else
-                _MoveInput = false;
         }
+
+        if (_MoveDir.magnitude > 0.0f)
+            _MoveInput = true;
+        else
+            _MoveInput = false;
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -204,8 +206,17 @@ public class PlayerMovement : MonoBehaviour
     public void OnPause(bool value)
     {
         _Playing = !value;
-        if (!value) _PlayerActionMap.Enable();
-        else _PlayerActionMap.Disable();
+        if (_Playing)
+        {
+            _PlayerActionMap.Enable();
+            _Animator.speed = 1f;
+            _MoveDir = Vector2.zero;
+        }
+        else
+        {
+            _PlayerActionMap.Disable();
+            _Animator.speed = 0f;
+        }
     }
 
     public void CanControl(bool value)
