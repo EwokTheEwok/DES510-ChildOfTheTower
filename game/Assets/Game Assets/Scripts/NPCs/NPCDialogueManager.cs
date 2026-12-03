@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.TextCore.Text;
@@ -103,16 +102,22 @@ public class NPCDialogueManager : MonoBehaviour
 
     void LoadDialogue()
     {
-        string path = "Assets/Game Assets/UI/Text Assets/Character Dialogue.txt";
-        if (string.IsNullOrEmpty(path))
-            Debug.Log("Could not load file path");
-        StreamReader reader = new (path);
+        UnityEngine.TextAsset textFile = Resources.Load<UnityEngine.TextAsset>("Text Assets/Character Dialogue");
+        string[] lines = textFile.text.Split(
+            new string[] { "\r\n", "\r", "\n" },
+            StringSplitOptions.None
+            );
+        //string path = "/Resources/Text Assets/Character Dialogue.txt";
+        //StreamReader reader = new (textFile.text);
         List<List<string>> currentDialogue = _PeterDialogue;
         int currentIndex = -1;
         string currentName = "";
-        string line = reader.ReadLine();
 
-        while (line != null)
+        int currentLine = 0;
+        string line = lines[currentLine];//reader.ReadLine();
+        currentLine++;
+
+        while (currentLine < lines.Length)
         {
             //Debug.Log(line);
 
@@ -147,7 +152,8 @@ public class NPCDialogueManager : MonoBehaviour
             {
                 currentDialogue[currentIndex].Add(line);
             }
-            line = reader.ReadLine();
+            line = lines[currentLine];
+            currentLine++;
         }
     }
 

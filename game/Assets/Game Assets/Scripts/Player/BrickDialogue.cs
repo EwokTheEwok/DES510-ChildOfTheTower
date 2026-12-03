@@ -1,8 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -57,7 +56,7 @@ public class BrickDialogue : MonoBehaviour
         _PlayerTransform = GameManager.Instance.Player.transform;
 
         _DialogueTransform = _BrickContainer.transform as RectTransform;
-        _BetweenLineDelay = Random.Range(10.0f, 17.0f);
+        _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 17.0f);
 
         LoadDialogue();
     }
@@ -71,16 +70,20 @@ public class BrickDialogue : MonoBehaviour
 
     void LoadDialogue()
     {
-        string path = "Assets/Game Assets/UI/Text Assets/Block Dialogue.txt";
-        if (string.IsNullOrEmpty(path))
-            Debug.Log("Could not load file path");
-        StreamReader reader = new(path);
+        UnityEngine.TextAsset textFile = Resources.Load<UnityEngine.TextAsset>("Text Assets/Block Dialogue");
+        string[] lines = textFile.text.Split(
+            new string[] { "\r\n", "\r", "\n" },
+            StringSplitOptions.None
+            );
         List<string> currentDialogue = _RandomDialogue;
         int currentIndex = -1;
         string currentType = "";
-        string line = reader.ReadLine();
 
-        while (line != null)
+        int currentLine = 0;
+        string line = lines[currentLine];//reader.ReadLine();
+        currentLine++;
+
+        while (currentLine < lines.Length)
         {
             //Debug.Log(line);
 
@@ -104,7 +107,8 @@ public class BrickDialogue : MonoBehaviour
             {
                 currentDialogue.Add(line);
             }
-            line = reader.ReadLine();
+            line = lines[currentLine];
+            currentLine++;
         }
     }
 
@@ -127,7 +131,7 @@ public class BrickDialogue : MonoBehaviour
     private IEnumerator RandomDialogue()
     {
         _IsRandomTalking = true;
-        _BetweenLineDelay = Random.Range(10.0f, 25.0f);
+        _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 25.0f);
         yield return new WaitForSeconds(_BetweenLineDelay);
 
         while (true)
@@ -136,7 +140,7 @@ public class BrickDialogue : MonoBehaviour
             _BrickContainer.SetActive(true);
             _BrickText.text = "";
 
-            int lineIndex = Random.Range(0, _RandomDialogue.Count);
+            int lineIndex = UnityEngine.Random.Range(0, _RandomDialogue.Count);
             BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Random);
 
             foreach (char c in _RandomDialogue[lineIndex])
@@ -148,7 +152,7 @@ public class BrickDialogue : MonoBehaviour
             yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
 
             _BrickContainer.SetActive(false);
-            _BetweenLineDelay = Random.Range(10.0f, 25.0f);
+            _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 25.0f);
             yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
         }
     }
@@ -160,7 +164,7 @@ public class BrickDialogue : MonoBehaviour
         _BrickContainer.SetActive(true);
         _BrickText.text = "";
 
-        int index = Random.Range(MinIndex, MaxIndex);
+        int index = UnityEngine.Random.Range(MinIndex, MaxIndex);
 
         BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Targeted);
 
@@ -178,7 +182,7 @@ public class BrickDialogue : MonoBehaviour
             yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
 
             _BrickContainer.SetActive(false);
-            _BetweenLineDelay = Random.Range(5.0f, 10.0f);
+            _BetweenLineDelay = UnityEngine.Random.Range(5.0f, 10.0f);
             yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
         }
 
@@ -315,7 +319,7 @@ public class BrickDialogue : MonoBehaviour
         if (_type == GameEventTypes.Restart)
         {
             StopTalking();
-            _RestartBrickCoroutine = RestartDialogue(Random.Range(4, 7));
+            _RestartBrickCoroutine = RestartDialogue(UnityEngine.Random.Range(4, 7));
             StartCoroutine(_RestartBrickCoroutine);
         }
     }
