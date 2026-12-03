@@ -15,8 +15,9 @@ public class BrickDialogue : MonoBehaviour
     private BlockController2 blockController;
 
     [SerializeField] private GameObject _BlockCanvas;
-    [SerializeField] private GameObject _BrickBox;
-    private TMP_Text _BrickText;
+    [SerializeField] private GameObject _BrickContainer;
+    //[SerializeField] private GameObject _BrickBox;
+    [SerializeField] private TMP_Text _BrickText;
 
     //[SerializeField] private string[] _RandomLines;
     //[SerializeField] private string[] _TargetedLines;
@@ -43,6 +44,7 @@ public class BrickDialogue : MonoBehaviour
     private IEnumerator _RandomDialogueCoroutine;
     private IEnumerator _TargetedBrickCoroutine;
     private IEnumerator _RestartBrickCoroutine;
+    int _CurrentDialogueIndex = -1;
 
 
     private void Start()
@@ -51,11 +53,10 @@ public class BrickDialogue : MonoBehaviour
         GameManager.Instance.Player.GetComponentInChildren<PlayerDialogueTrigger>().NPCDialogueEvent.AddListener(NPCActivated);
         GameManager.Instance.GameEvent.AddListener(OnRestart);
 
-        _BrickText = _BrickBox.transform.Find("BrickText").GetComponent<TMP_Text>();
         blockController = GameManager.Instance.Player.GetComponent<BlockController2>();
         _PlayerTransform = GameManager.Instance.Player.transform;
 
-        _DialogueTransform = _BrickBox.transform as RectTransform;
+        _DialogueTransform = _BrickContainer.transform as RectTransform;
         _BetweenLineDelay = Random.Range(10.0f, 17.0f);
 
         LoadDialogue();
@@ -131,12 +132,12 @@ public class BrickDialogue : MonoBehaviour
 
         while (true)
         {
-            
-            _BrickBox.SetActive(true);
+
+            _BrickContainer.SetActive(true);
             _BrickText.text = "";
 
             int lineIndex = Random.Range(0, _RandomDialogue.Count);
-            BlockDialogueEvent?.Invoke(_BrickBox, BlockDialogueType.Random);
+            BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Random);
 
             foreach (char c in _RandomDialogue[lineIndex])
             {
@@ -146,7 +147,7 @@ public class BrickDialogue : MonoBehaviour
 
             yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
 
-            _BrickBox.SetActive(false);
+            _BrickContainer.SetActive(false);
             _BetweenLineDelay = Random.Range(10.0f, 25.0f);
             yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
         }
@@ -156,16 +157,16 @@ public class BrickDialogue : MonoBehaviour
     {
         _IsTargetedTalking = true;
 
-        _BrickBox.SetActive(true);
+        _BrickContainer.SetActive(true);
         _BrickText.text = "";
 
         int index = Random.Range(MinIndex, MaxIndex);
 
-        BlockDialogueEvent?.Invoke(_BrickBox, BlockDialogueType.Targeted);
+        BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Targeted);
 
         while (_IsInsideTargetedCollider)
         {
-            _BrickBox.SetActive(true);
+            _BrickContainer.SetActive(true);
             _BrickText.text = "";
 
             foreach (char c in _TargetedDialogue[index])
@@ -176,7 +177,7 @@ public class BrickDialogue : MonoBehaviour
 
             yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
 
-            _BrickBox.SetActive(false);
+            _BrickContainer.SetActive(false);
             _BetweenLineDelay = Random.Range(5.0f, 10.0f);
             yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
         }
@@ -189,9 +190,9 @@ public class BrickDialogue : MonoBehaviour
     {
         _IsRestartTalking = true;
 
-        _BrickBox.SetActive(true);
+        _BrickContainer.SetActive(true);
         _BrickText.text = "";
-        BlockDialogueEvent?.Invoke(_BrickBox, BlockDialogueType.Targeted);
+        BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Targeted);
 
         foreach (char c in _TargetedDialogue[index])
         {
@@ -200,7 +201,7 @@ public class BrickDialogue : MonoBehaviour
         }
 
         yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
-        _BrickBox.SetActive(false);
+        _BrickContainer.SetActive(false);
 
         _IsRestartTalking = false;
     }
@@ -217,15 +218,23 @@ public class BrickDialogue : MonoBehaviour
         _IsTargetedTalking = false;
         _IsRestartTalking = false;
         _BrickText.text = "";
-        _BrickBox.SetActive(false);
+        _BrickContainer.SetActive(false);
     }
 
     void TargetedActivate(GameObject _obj, bool _enter, int _index)
     {
+        
         if (_enter)
         {
             _IsInsideTargetedCollider = true;
-            if (!_IsTargetedTalking || _IsRandomTalking)
+            if (_CurrentDialogueIndex != _index)
+            {
+                _CurrentDialogueIndex = _index;
+                StopTalking();
+            }
+
+
+            if (!_IsTargetedTalking)
             {
                 StopTalking();
                 switch (_index)
@@ -234,7 +243,7 @@ public class BrickDialogue : MonoBehaviour
                         _TargetedBrickCoroutine = TargetedDialogue(0, 0);
                         break;
                     case 1:
-                        _TargetedBrickCoroutine = TargetedDialogue(1, 3);
+                        _TargetedBrickCoroutine = TargetedDialogue(1, 4);
                         break;
                     case 2:
 
@@ -306,7 +315,7 @@ public class BrickDialogue : MonoBehaviour
         if (_type == GameEventTypes.Restart)
         {
             StopTalking();
-            _RestartBrickCoroutine = RestartDialogue(Random.Range(3, 6));
+            _RestartBrickCoroutine = RestartDialogue(Random.Range(4, 7));
             StartCoroutine(_RestartBrickCoroutine);
         }
     }
