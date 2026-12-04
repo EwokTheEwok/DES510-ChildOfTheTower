@@ -91,7 +91,9 @@ namespace AK
         static const AkUniqueID STATE_PLAY = 2483705881U;
         static const AkUniqueID STOP_SHADOWS = 3212186303U;
         static const AkUniqueID STOP_SHADOWS_LONGFADE = 2454766738U;
+        static const AkUniqueID STOPALL_ENDINGSCREEN = 1342742352U;
         static const AkUniqueID STOPALL_ENDOFLEVEL = 3523074511U;
+        static const AkUniqueID STOPALL_TITLE = 4286076053U;
         static const AkUniqueID TRANSITION_MAINLOOP = 282115962U;
     } // namespace EVENTS
 

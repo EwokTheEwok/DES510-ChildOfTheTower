@@ -220,7 +220,32 @@
 							<PropertyList>
 								<Property Name="ActionType" Type="int16" Value="3"/>
 								<Property Name="FadeOutCurve" Type="int16" Value="5"/>
-								<Property Name="FadeTime" Type="Real64" Value="5.5"/>
+								<Property Name="FadeTime" Type="Real64" Value="5"/>
+								<Property Name="Scope" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList/>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="StopAll_Title" ID="{9644B99D-9EA9-4357-8BB1-FD596299CB57}">
+					<ChildrenList>
+						<Action Name="" ID="{1BB86F12-749E-42FE-9A6B-52EB04B2029C}" ShortID="704700385">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="3"/>
+								<Property Name="FadeOutCurve" Type="int16" Value="5"/>
+								<Property Name="FadeTime" Type="Real64" Value="0.8"/>
+								<Property Name="Scope" Type="int16" Value="1"/>
+							</PropertyList>
+							<ReferenceList/>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="StopAll_EndingScreen" ID="{B200FE72-D0BC-4BD5-94DA-C8D5A1DA8973}">
+					<ChildrenList>
+						<Action Name="" ID="{A83ADFF6-6AAE-4834-BA14-EBDCD299CD0C}" ShortID="833107956">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="3"/>
+								<Property Name="FadeOutCurve" Type="int16" Value="5"/>
 								<Property Name="Scope" Type="int16" Value="1"/>
 							</PropertyList>
 							<ReferenceList/>
