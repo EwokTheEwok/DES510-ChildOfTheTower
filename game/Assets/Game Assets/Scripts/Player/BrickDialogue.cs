@@ -80,12 +80,14 @@ public class BrickDialogue : MonoBehaviour
         string currentType = "";
 
         int currentLine = 0;
-        string line = lines[currentLine];//reader.ReadLine();
-        currentLine++;
+        string line = "";// lines[currentLine];//reader.ReadLine();
+        //currentLine++;
 
         while (currentLine < lines.Length)
         {
             //Debug.Log(line);
+            line = lines[currentLine];
+            currentLine++;
 
             if (string.Compare(line, "Random", true) == 0)
             {
@@ -107,8 +109,7 @@ public class BrickDialogue : MonoBehaviour
             {
                 currentDialogue.Add(line);
             }
-            line = lines[currentLine];
-            currentLine++;
+
         }
     }
 
@@ -250,7 +251,10 @@ public class BrickDialogue : MonoBehaviour
                         _TargetedBrickCoroutine = TargetedDialogue(1, 4);
                         break;
                     case 2:
-
+                        _TargetedBrickCoroutine = TargetedDialogue(7, 7);
+                        break;
+                    case 3:
+                        _TargetedBrickCoroutine = TargetedDialogue(8, 8);
                         break;
                     default:
                         break;

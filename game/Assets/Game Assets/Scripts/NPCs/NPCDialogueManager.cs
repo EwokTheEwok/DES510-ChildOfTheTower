@@ -114,12 +114,13 @@ public class NPCDialogueManager : MonoBehaviour
         string currentName = "";
 
         int currentLine = 0;
-        string line = lines[currentLine];//reader.ReadLine();
-        currentLine++;
+        string line = "";
 
         while (currentLine < lines.Length)
         {
             //Debug.Log(line);
+            line = lines[currentLine];
+            currentLine++;
 
             if (string.Compare(line, "Peter", true) == 0)
             {
@@ -152,8 +153,6 @@ public class NPCDialogueManager : MonoBehaviour
             {
                 currentDialogue[currentIndex].Add(line);
             }
-            line = lines[currentLine];
-            currentLine++;
         }
     }
 
