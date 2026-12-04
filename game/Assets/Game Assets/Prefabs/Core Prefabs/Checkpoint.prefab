@@ -71,7 +71,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fa1a7bfb3d4910147b5270672c99bdcf, type: 2}
+  - {fileID: 2100000, guid: 67700ac514f5ed842a886ceac2165fda, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -150,7 +150,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bc8af54dd8345848b16616bb6a8811a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
-  _StartStopOcean: 1
+  _CheckpointData:
+    ShadowFlag: 0
+    WorldFlag: 0
+    BlockLimit: 10
   _FanfarePrefab: {fileID: 408955097999509433}
 --- !u!1 &9162928080679998075
 GameObject:
