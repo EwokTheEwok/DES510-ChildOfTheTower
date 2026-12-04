@@ -12,7 +12,7 @@ public class Tower : MonoBehaviour
     float _TransitionValue = 1f;
     readonly float _TweenDuration = 1f;
 
-    float _TrackingY;
+    float _TrackingY = 0f;
     [SerializeField] float _SmoothTime = 0.5f;
     float _Speed = 0f;
 
@@ -54,9 +54,6 @@ public class Tower : MonoBehaviour
             Shader.SetGlobalFloat("_Tower_Player_Y", _TrackingY);
         }
         Shader.SetGlobalFloat("_Tower_Transition", _TransitionValue);
-
-        Vector3 direction = _Player.transform.position - _Tower.transform.position;
-        _PlayerTowerRotation = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + 180f;
         //Debug.Log(_PlayerTowerRotation);
     }
 
@@ -83,7 +80,7 @@ public class Tower : MonoBehaviour
             _TweenObject.Complete();
             _TweenObject = DOTween.To(() => _TransitionValue, x => _TransitionValue = x, 1f, _TweenDuration).SetEase(Ease.InOutSine);
 
-            //GameManager.Instance.PlayerCamera.TweenCameraTarget(_PlayerTowerRotation);
+            GameManager.Instance.PlayerCamera.TweenCameraTarget(_Tower.transform.position);
         }
     }
 } 

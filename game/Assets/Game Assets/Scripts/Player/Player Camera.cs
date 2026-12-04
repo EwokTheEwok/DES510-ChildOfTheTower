@@ -2,12 +2,13 @@ using DG.Tweening;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class PlayerCamera : MonoBehaviour
 {
     //Public
     [SerializeField] float _CamRotationDuration = 0.5f;    //Smoothing
-    [SerializeField] float _AutoRotationDuration = 0.25f;
+    [SerializeField] float _AutoRotationDuration = 0.5f;
     int _RotationSidesOcta = 8;
     int _RotationSidesCube = 4;
     public Ease _Ease = Ease.InOutSine;          //Interpolation
@@ -18,6 +19,7 @@ public class PlayerCamera : MonoBehaviour
     float _RotationDegreesOcta = 0f;
     float _RotationDegreesCube = 0f;
     float _TweenRotation = 0f;
+    //float _CurrentEndRotation = 0f;
     float _CameraMoveDir;
 
     bool _RotationMode = false;
@@ -32,6 +34,8 @@ public class PlayerCamera : MonoBehaviour
     bool _InsideTower = false;
     bool _BlockTargetActive = false;
     GameObject _Player = null;
+
+    Tweener _Tween;
 
     void Start()
     {
@@ -69,13 +73,8 @@ public class PlayerCamera : MonoBehaviour
             }
 
             if (!_IsCameraRotating)
-            {
-                if (_SwapToCube)
-                {
-                    _SwapToCube = false;
-                    TweenNearest();
-                }
-                else if (_CameraMoveDir != 0f)
+            {   
+                if (_CameraMoveDir != 0f)
                 {
                     if (!_RotationMode)
                         TweenCamera(_CameraMoveDir * _RotationDegreesOcta);
@@ -146,10 +145,14 @@ public class PlayerCamera : MonoBehaviour
 
     public void SetCubeMode(float _blockRotationY)
     {
+        _Tween.Kill();
+        _IsCameraRotating = false;
+
         _RotationMode = true;
-        _SwapToCube = true;
         _BlockRotationY = _blockRotationY;
         _CameraRotationY = _CCamera.transform.eulerAngles.y;
+
+        TweenNearest();
     }
 
     public void SetOctaMode()
@@ -157,14 +160,19 @@ public class PlayerCamera : MonoBehaviour
         _RotationMode = false;
     }
 
+    float NearestEnd()
+    {
+        float differenceAngle = _CameraRotationY - _BlockRotationY;
+        float nearestAngle = Mathf.Round((differenceAngle / 90f) + 0.01f) * 90f;
+        return nearestAngle + _BlockRotationY;
+    }
+
     void TweenNearest()
     {
         _IsCameraRotating = true;
-        float differenceAngle = _CameraRotationY - _BlockRotationY;
-        float nearestAngle = Mathf.Round((differenceAngle / 90f) + 0.01f) * 90f;
-        float endRotation = nearestAngle + _BlockRotationY;
+        float endRotation = NearestEnd();
         _TweenRotation = _CCamera.transform.eulerAngles.y;
-        DOTween.To(
+        _Tween = DOTween.To(
             () => _TweenRotation,
             lambaRotation => {
                 _TweenRotation = lambaRotation;
@@ -179,7 +187,7 @@ public class PlayerCamera : MonoBehaviour
         _IsCameraRotating = true;
         _TweenRotation = _CCamera.transform.eulerAngles.y;
         float endRotation = _TweenRotation + degrees;
-        DOTween.To(
+        _Tween = DOTween.To(
             () => _TweenRotation,
             lambaRotation => { _TweenRotation = lambaRotation;
                                _CCamera.transform.eulerAngles = new Vector3(_CCamera.transform.eulerAngles.x, _TweenRotation, _CCamera.transform.eulerAngles.z);
@@ -188,38 +196,24 @@ public class PlayerCamera : MonoBehaviour
             _CamRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
     }
 
-    /*
-    public void TweenCameraTarget(float angle)
+    
+    public void TweenCameraTarget(Vector3 towerPosition)
     {
         _IsCameraRotating = true;
-        _TweenRotation = _CCamera.transform.eulerAngles.y;
 
-        float cameraDirectionAngle = _TweenRotation;
-        float targetDirectionAngle = angle;
-
-        Debug.Log("--------------------------------------");
-        Debug.Log(cameraDirectionAngle + " " + targetDirectionAngle);
-
-        float higherAngle = Mathf.Max(cameraDirectionAngle, targetDirectionAngle);
-        float lowerAngle = Mathf.Min(cameraDirectionAngle, targetDirectionAngle);
-
-        float a = Mathf.Abs(higherAngle - lowerAngle);
-        float b = 0f;
-
-        if (targetDirectionAngle > cameraDirectionAngle)
-            b = higherAngle - (higherAngle + lowerAngle);
+        Vector3 directionA = _Player.transform.position - towerPosition;
+        float playerTowerRotation = Mathf.Atan2(directionA.x, directionA.z) * Mathf.Rad2Deg + 180f;
+        float playerCameraRotation = _CCamera.transform.eulerAngles.y;
+        float deltaAngle = Mathf.DeltaAngle(playerCameraRotation, playerTowerRotation);
+        float endRotation = _TweenRotation + deltaAngle;
+        if (_RotationMode)
+            endRotation = Mathf.Round(endRotation / 90f) * 90f;
         else
-            b = (higherAngle + lowerAngle) - higherAngle;
+            endRotation = Mathf.Round(endRotation / 45f) * 45f;
 
-        Debug.Log(a + " " + b);
+        float deltaSegmentCount = Mathf.Abs(Mathf.Round(deltaAngle / 45f));
+        //Debug.Log(deltaAngle + " " + deltaSegmentCount);
 
-        float angleDifference = Mathf.Min(a, b);
-        //int differenceIncrement = Mathf.FloorToInt(angleDifference / 45f);
-        float targetAngle = _TweenRotation + angleDifference;
-        //int targetIncrement = Mathf.FloorToInt(targetAngle / 45f);
-        //targetAngle = targetIncrement * 45f;
-
-        Debug.Log(angleDifference + " " + targetAngle);
 
         DOTween.To(
             () => _TweenRotation,
@@ -227,10 +221,10 @@ public class PlayerCamera : MonoBehaviour
                 _TweenRotation = lambaRotation;
                 _CCamera.transform.eulerAngles = new Vector3(_CCamera.transform.eulerAngles.x, _TweenRotation, _CCamera.transform.eulerAngles.z);
             },
-            targetAngle,
-            _AutoRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
+            endRotation,
+            _AutoRotationDuration * deltaSegmentCount).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
     }
-    */
+    
 
     public void OnCameraMove(InputAction.CallbackContext context)
     {
