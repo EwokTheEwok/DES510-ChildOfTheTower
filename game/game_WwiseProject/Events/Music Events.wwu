@@ -214,37 +214,16 @@
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Play_TitleLoop_Ending" ID="{4E2D03AD-3D45-4D8A-8D4D-551C4EF057FD}">
+				<Event Name="StopAll_EndofLevel" ID="{4E2D03AD-3D45-4D8A-8D4D-551C4EF057FD}">
 					<ChildrenList>
 						<Action Name="" ID="{E0CC1ADE-EDC7-46FF-A5CB-F4AED95ABAEA}" ShortID="409484359">
 							<PropertyList>
-								<Property Name="ActionType" Type="int16" Value="2"/>
+								<Property Name="ActionType" Type="int16" Value="3"/>
 								<Property Name="FadeOutCurve" Type="int16" Value="5"/>
-								<Property Name="FadeTime" Type="Real64" Value="1"/>
+								<Property Name="FadeTime" Type="Real64" Value="5.5"/>
 								<Property Name="Scope" Type="int16" Value="1"/>
 							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="MSW_Master" ID="{BA9BC550-36F4-480B-8895-4D0BD3267772}" WorkUnitID="{6C3C909C-86D2-4B3E-93D4-FD4C2DADD8D7}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-						<Action Name="" ID="{CC44CC94-6439-4459-90DC-D7F1E14E7356}" ShortID="826967233">
-							<PropertyList>
-								<Property Name="ActionType" Type="int16" Value="22"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="Title" ID="{A01550EB-2FD7-4CEB-A4B2-319EECF206DA}" WorkUnitID="{595D8B45-8386-48E6-A777-B36127D6A1DB}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
-						<Action Name="" ID="{F1554D6C-D75F-403D-B5D9-5B955EBCDEC2}" ShortID="196784127">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="MSW_Master" ID="{BA9BC550-36F4-480B-8895-4D0BD3267772}" WorkUnitID="{6C3C909C-86D2-4B3E-93D4-FD4C2DADD8D7}"/>
-								</Reference>
-							</ReferenceList>
+							<ReferenceList/>
 						</Action>
 					</ChildrenList>
 				</Event>

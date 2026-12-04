@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{78925537-2F61-4D79-829C-D531D5A2A024}",
     "Language": "SFX",
-    "Hash": "{9216D5FF-B3A4-3A1C-F2C7-3B89AE8C6067}",
+    "Hash": "{B84A14B1-29FE-DF47-FFA5-F30A2C8D1434}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SB_MusicTest",
     "ShortName": "SB_MusicTest",
     "Path": "SB_MusicTest.bnk",
@@ -10941,121 +10941,6 @@
       ]
      },
      {
-      "Id": "1616038360",
-      "Name": "Play_TitleLoop_Ending",
-      "ObjectPath": "\\Events\\Music Events\\Play_TitleLoop_Ending",
-      "GUID": "{4E2D03AD-3D45-4D8A-8D4D-551C4EF057FD}",
-      "Color": "24",
-      "DurationType": "Infinite",
-      "SwitchContainers": [
-       {
-        "SwitchValue": {
-         "GroupType": "State",
-         "GroupId": "2782712965",
-         "Id": "141331490",
-         "GUID": "{863C7175-F5DA-4DC0-B5C4-53BC5F074DDB}"
-        },
-        "MediaRefs": [
-         {
-          "Id": "797308141"
-         }
-        ],
-        "Children": [
-         {
-          "SwitchValue": {
-           "GroupType": "State",
-           "GroupId": "4257138351",
-           "Id": "1125500713",
-           "GUID": "{9505323B-7767-41A2-A7C4-50A4C81FBE95}"
-          },
-          "MediaRefs": [
-           {
-            "Id": "220746774"
-           }
-          ]
-         },
-         {
-          "SwitchValue": {
-           "GroupType": "State",
-           "GroupId": "4257138351",
-           "Id": "1257464028",
-           "GUID": "{44EEFD56-F979-4D14-B3FC-6410C4CA368A}"
-          },
-          "MediaRefs": [
-           {
-            "Id": "51018325"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "SwitchValue": {
-         "GroupType": "State",
-         "GroupId": "2782712965",
-         "Id": "141331489",
-         "GUID": "{9FC27A63-68FE-47C0-BA0E-77310CA275B5}"
-        },
-        "MediaRefs": [
-         {
-          "Id": "554800566"
-         },
-         {
-          "Id": "892562092"
-         }
-        ]
-       },
-       {
-        "SwitchValue": {
-         "GroupType": "State",
-         "GroupId": "2782712965",
-         "Id": "3705726509",
-         "GUID": "{A01550EB-2FD7-4CEB-A4B2-319EECF206DA}"
-        },
-        "MediaRefs": [
-         {
-          "Id": "999715590"
-         }
-        ]
-       },
-       {
-        "SwitchValue": {
-         "GroupType": "State",
-         "GroupId": "2782712965",
-         "Id": "141331488",
-         "GUID": "{E3F8CBF0-7A13-49BF-B957-A8DDC7832151}"
-        },
-        "MediaRefs": [
-         {
-          "Id": "778946377"
-         }
-        ]
-       },
-       {
-        "SwitchValue": {
-         "GroupType": "State",
-         "GroupId": "2782712965",
-         "Id": "141331495",
-         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
-        },
-        "MediaRefs": [
-         {
-          "Id": "737221386"
-         }
-        ]
-       }
-      ],
-      "ActionSetState": [
-       {
-        "GroupId": "2782712965",
-        "Id": "3705726509",
-        "Name": "Title",
-        "ObjectPath": "\\States\\Default Work Unit\\Level\\Title",
-        "GUID": "{A01550EB-2FD7-4CEB-A4B2-319EECF206DA}"
-       }
-      ]
-     },
-     {
       "Id": "43599987",
       "Name": "Play_UI_Button",
       "ObjectPath": "\\Events\\SFX Events\\UI Events\\Play_UI_Button",
@@ -11306,6 +11191,17 @@
       "ObjectPath": "\\Events\\SFX Events\\Shadow Events\\Stop_Shadows_LongFade",
       "GUID": "{0564D83B-BC76-4894-9993-C1EF371BEBCA}",
       "Color": "13",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
+      "Id": "3523074511",
+      "Name": "StopAll_EndofLevel",
+      "ObjectPath": "\\Events\\Music Events\\StopAll_EndofLevel",
+      "GUID": "{4E2D03AD-3D45-4D8A-8D4D-551C4EF057FD}",
+      "Color": "24",
       "MaxAttenuation": "0",
       "DurationType": "OneShot",
       "DurationMin": "0",
@@ -11684,6 +11580,6 @@
     ]
    }
   ],
-  "FileHash": "{7F24322A-C4CD-11D8-9578-D7CA2B5C17C5}"
+  "FileHash": "{4EC6DE53-8B8C-4699-332A-E944953B4C14}"
  }
 }
