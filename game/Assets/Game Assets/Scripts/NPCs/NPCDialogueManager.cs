@@ -1,11 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.TextCore.Text;
 using UnityEngine.UI;
 
 public enum CharacterNames
@@ -70,7 +68,7 @@ public class NPCDialogueManager : MonoBehaviour
     [SerializeField] private Animator _Animator;
 
     [Header("Events")]
-    [HideInInspector] public UnityEvent<GameObject, CharacterNames> NPCDialogueEvent = new();
+    [HideInInspector] public UnityEvent<GameObject, CharacterNames, int> NPCDialogueEvent = new();
 
     void Awake()
     {
@@ -107,8 +105,6 @@ public class NPCDialogueManager : MonoBehaviour
             new string[] { "\r\n", "\r", "\n" },
             StringSplitOptions.None
             );
-        //string path = "/Resources/Text Assets/Character Dialogue.txt";
-        //StreamReader reader = new (textFile.text);
         List<List<string>> currentDialogue = _PeterDialogue;
         int currentIndex = -1;
         string currentName = "";
@@ -196,10 +192,12 @@ public class NPCDialogueManager : MonoBehaviour
             _Canvas.SetActive(true);
             _Animator.SetBool("isActive", true);
 
+            int lineIndex = 0;
             foreach (string line in currentDialogue)
             {
                 _ScreenDialogueText.text = "";
-                NPCDialogueEvent?.Invoke(_CurrentNPC, character);
+                NPCDialogueEvent?.Invoke(_CurrentNPC, character, lineIndex);
+                lineIndex++;
 
                 foreach (char c in line)
                 {

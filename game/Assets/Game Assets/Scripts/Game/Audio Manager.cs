@@ -23,6 +23,7 @@ public class AudioManager : MonoBehaviour
     [Header("NPCs")]
     [SerializeField] AK.Wwise.Event _PeterDialogue;
     [SerializeField] AK.Wwise.Event _MargDialogue;
+    [SerializeField] AK.Wwise.Event _MargHum;
     [SerializeField] AK.Wwise.Event _ThomasDialogue;
 
     [Header("Animation")]
@@ -57,6 +58,11 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AK.Wwise.Event _BlockLimit;
     [SerializeField] AK.Wwise.Event _BlockUndo;
 
+    [Header("Block Nodes")]
+    [SerializeField] AK.Wwise.Event _DoorOpen;
+    [SerializeField] AK.Wwise.Event _TriggerNode;
+    List<BlockTriggerNode> _BlockTriggerNodes = new();
+
     [Header("States")]
     [SerializeField] AK.Wwise.Event _Pause;
     [SerializeField] AK.Wwise.Event _Resume;
@@ -68,11 +74,17 @@ public class AudioManager : MonoBehaviour
         _Tower = _GameManagerInstance.Tower;
         _Player = GameManager.Instance.Player;
         _NPCAudioList = FindObjectsByType<NPCAnimationAudio>().ToList();
+        _BlockTriggerNodes = FindObjectsByType<BlockTriggerNode>().ToList();
 
         foreach (TriggeredAudio _tm in _TriggeredMusic)
         {
             AudioTrigger at = _tm.TriggerObject.gameObject.AddComponent<AudioTrigger>();
             at.ActivateEvent.AddListener(_tm.PlayAudio);
+        }
+
+        foreach (BlockTriggerNode _btn in _BlockTriggerNodes)
+        {
+            _btn.TriggerEvent.AddListener(PlayBlockTriggerAudo);
         }
 
         foreach (NPCAnimationAudio _npc in _NPCAudioList)
@@ -110,7 +122,20 @@ public class AudioManager : MonoBehaviour
             _OutsideAmbience.Post(gameObject);
     }
 
-    void PlayNPCDialogueAudio(GameObject _obj, CharacterNames _charName)
+    void PlayBlockTriggerAudo(GameObject _obj, BlockTriggerType _type)
+    {
+        _TriggerNode.Post(_obj);
+        switch (_type)
+        {
+            case BlockTriggerType.Door:
+                _DoorOpen.Post(_obj);
+                break;
+            default:
+                break;
+        }
+    }
+
+    void PlayNPCDialogueAudio(GameObject _obj, CharacterNames _charName, int _lineIndex)
     {
         switch (_charName)
         {
@@ -118,7 +143,10 @@ public class AudioManager : MonoBehaviour
                 _PeterDialogue.Post(_obj);
                 break;
             case CharacterNames.Margaret:
-                _MargDialogue.Post(_obj);
+                if (_lineIndex == 0)
+                    _MargHum.Post(_obj);
+                else
+                    _MargDialogue.Post(_obj);
                 break;
             case CharacterNames.Thomas:
                 _ThomasDialogue.Post(_obj);

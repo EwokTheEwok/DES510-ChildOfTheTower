@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HIdeOnPlay : MonoBehaviour
+public class HideOnPlay : MonoBehaviour
 {
     void Start()
     {

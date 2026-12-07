@@ -1,25 +1,25 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class MovingObjects : MonoBehaviour
 {
-    public Transform targetPosition;
-    public float moveSpeed = 5f;
-    public float rotateSpeed = 90f;
-    private bool isMoving;
+    [SerializeField] Transform _TargetTransform;
+    [SerializeField] float _MoveDuration = 2f;
+    [SerializeField] float _RotationDuration = 2f;
+    [SerializeField] MoveType _MoveType;
 
-    public void MoveBrick()
+    public void Activate()
     {
-        isMoving = true;
+        if (_MoveType == MoveType.Move)
+            transform.DOMove(_TargetTransform.position, _MoveDuration);
+        else if (_MoveType == MoveType.Rotate)
+            transform.DORotate(_TargetTransform.rotation.eulerAngles, _RotationDuration);
+
     }
+}
 
-    void Update()
-    {
-        if (!isMoving) return;
-
-        transform.position = Vector3.MoveTowards(transform.position, targetPosition.position, moveSpeed * Time.deltaTime);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, targetPosition.rotation, rotateSpeed * Time.deltaTime);
-
-        if (transform.position == targetPosition.position && transform.rotation == targetPosition.rotation)
-            isMoving = false;
-    }
+public enum MoveType
+{
+    Move,
+    Rotate
 }
