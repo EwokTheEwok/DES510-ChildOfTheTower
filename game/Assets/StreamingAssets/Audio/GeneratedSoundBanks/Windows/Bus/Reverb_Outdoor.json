@@ -1,0 +1,65 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1578973140",
+    "Type": "Bus",
+    "GUID": "{155B3A08-F768-4651-BAFB-B372D07CA325}",
+    "Language": "SFX",
+    "Hash": "{0AFF867A-2169-949E-AD43-737EB9F285BF}",
+    "ObjectPath": "Reverb_Outdoor",
+    "ShortName": "Reverb_Outdoor",
+    "Path": "Bus/Reverb_Outdoor.bnk",
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "48620415",
+       "Name": "Have_U_Ever_Been_Outside",
+       "ObjectPath": "\\Effects\\Factory Effects\\RoomVerb\\Exteriors\\Have_U_Ever_Been_Outside",
+       "GUID": "{FE29AE8D-FD86-4652-A95D-68D32F5760EC}",
+       "LibName": "Wwise RoomVerb",
+       "LibId": "7733251"
+      }
+     ]
+    },
+    "AuxBusses": [
+     {
+      "Id": "1578973140",
+      "Name": "Reverb_Outdoor",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Reverb Aux Busses\\Reverb_Outdoor",
+      "GUID": "{155B3A08-F768-4651-BAFB-B372D07CA325}",
+      "Color": "7",
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "48620415"
+        }
+       ]
+      }
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "2582501215",
+      "Name": "RTPC_MasterVolume",
+      "ObjectPath": "\\Game Parameters\\RTPCs\\Audio Settings\\RTPC_MasterVolume",
+      "GUID": "{93399D90-6A27-46BB-8BCB-98285DE5857E}",
+      "Color": "10"
+     },
+     {
+      "Id": "2644490154",
+      "Name": "RTPC_SFXVolume",
+      "ObjectPath": "\\Game Parameters\\RTPCs\\Audio Settings\\RTPC_SFXVolume",
+      "GUID": "{4D458D68-15F6-4EBC-BB89-CA95811E7B14}",
+      "Color": "10"
+     }
+    ]
+   }
+  ],
+  "FileHash": "{81912FC1-6D79-E13A-05BF-3DAC956E9B5F}"
+ }
+}
