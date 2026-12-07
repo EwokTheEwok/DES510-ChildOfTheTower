@@ -242,6 +242,9 @@ public class GameManager : MonoBehaviour
                 GameEvent?.Invoke(GameEventTypes.RainStop);
                 _RainSystem.Stop();
                 break;
+            case WorldFlag.End:
+                //End cutscene
+                break;
             default:
                 break;
         }

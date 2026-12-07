@@ -11,7 +11,8 @@ public class BrickDialogue : MonoBehaviour
     List<string> _RandomDialogue = new();
     List<string> _TargetedDialogue = new();
 
-    private BlockController2 blockController;
+    BlockController2 _BlockController;
+    SpriteRenderer _BlockSpriteRenderer;
 
     [SerializeField] private GameObject _BlockCanvas;
     [SerializeField] private GameObject _BrickContainer;
@@ -52,7 +53,9 @@ public class BrickDialogue : MonoBehaviour
         GameManager.Instance.Player.GetComponentInChildren<PlayerDialogueTrigger>().NPCDialogueEvent.AddListener(NPCActivated);
         GameManager.Instance.GameEvent.AddListener(OnRestart);
 
-        blockController = GameManager.Instance.Player.GetComponent<BlockController2>();
+        _BlockController = GameManager.Instance.Player.GetComponent<BlockController2>();
+        _BlockSpriteRenderer = GameManager.Instance.Player.transform.Find("Player Sprites").Find("Block Sprite").GetComponent<SpriteRenderer>();
+
         _PlayerTransform = GameManager.Instance.Player.transform;
 
         _DialogueTransform = _BrickContainer.transform as RectTransform;
@@ -115,10 +118,10 @@ public class BrickDialogue : MonoBehaviour
 
     private void DisplayBrickSprite()
     {
-        _BlockActive = blockController.IsBlockActive();
-        GameObject.Find("Block Sprite").GetComponent<SpriteRenderer>().enabled = !_BlockActive;
 
-        if (_BlockActive == true)
+        _BlockActive = _BlockController.IsBlockActive();
+
+        if (_BlockActive == true || !_BlockSpriteRenderer.enabled)
         {
             StopTalking();
         }

@@ -25,9 +25,11 @@ public class PlayerMovement : MonoBehaviour
     Vector3 _WorldMoveDir;
     bool _Playing = true;
     bool _CanControl = false;
+    bool _CanMove = true;
 
     //Animator
     [Header("Animations Settings")]
+    public Animator Animator { get => _Animator; }
     Animator _Animator;
     [SerializeField] float _MinTimeWait = 8.0f;
     [SerializeField] float _MaxTimeWait = 15.0f;
@@ -86,6 +88,7 @@ public class PlayerMovement : MonoBehaviour
             else
                 _Velocity = Vector3.MoveTowards(_Velocity, new Vector3(0f, _Velocity.y, 0f), _MoveDeaccel * deltaTime);
 
+
             _CharControl.Move(_Velocity * deltaTime);
 
             HandleAnimation();
@@ -121,13 +124,16 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleAnimation()
     {
-        if (_WorldMoveDir.magnitude > 0f)
+        if (_CanMove)
         {
-            _Animator.SetBool("isWalking", true);
-        }
-        else
-        {
-            _Animator.SetBool("isWalking", false);
+            if (_WorldMoveDir.magnitude > 0f)
+            {
+                _Animator.SetBool("isWalking", true);
+            }
+            else
+            {
+                _Animator.SetBool("isWalking", false);
+            }
         }
     }
 
@@ -135,7 +141,7 @@ public class PlayerMovement : MonoBehaviour
     {
         _MoveDir = context.ReadValue<Vector2>();
 
-        if (_Playing)
+        if (_Playing && _CanControl)
         {
             _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
             _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
@@ -230,6 +236,11 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void CanMove(bool value)
+    {
+        _CanMove = value;
+    }
+
     public void ResetAnimationTriggers()
     {
         _Animator.ResetTrigger("Retrieved");
@@ -237,5 +248,20 @@ public class PlayerMovement : MonoBehaviour
         _Animator.ResetTrigger("Placing");
         _Animator.ResetTrigger("Play Idle 2");
         _Animator.ResetTrigger("Landed");
+    }
+
+    public void Teleport(Vector3 _position)
+    {
+        _CharControl.enabled = false;
+        _CanMove = false;
+        transform.position = _position;
+        _CharControl.enabled = true;
+        _CanMove = true;
+    }
+
+    public void ManualJump()
+    {
+        _Velocity.y = _JumpSpeed;
+        _Animator.SetTrigger("Jumping");
     }
 }

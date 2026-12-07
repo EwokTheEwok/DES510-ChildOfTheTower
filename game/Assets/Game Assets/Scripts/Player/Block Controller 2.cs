@@ -1,6 +1,5 @@
 using DG.Tweening;
 using System.Collections.Generic;
-using System.Drawing;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
@@ -52,6 +51,8 @@ public class BlockController2 : MonoBehaviour
     Renderer _AxisPlaneRenderer;
     Vector3 _AxisBlockPosition;
     float _ArrowUIDistance;
+
+    [SerializeField] SpriteRenderer _BlockSprite;
 
     [Header("Events")]
     [HideInInspector] public UnityEvent<int, GameObject> BlockEvent = new();
@@ -216,7 +217,7 @@ public class BlockController2 : MonoBehaviour
         {
             if (!_Active && NearNodes())
             {   //place on node if block isnt active
-
+                _BlockSprite.enabled = false;
                 GameObject nearestNode = NearestNode();
 
                 if (!PlayerOverlapCheck(nearestNode))
@@ -436,6 +437,7 @@ public class BlockController2 : MonoBehaviour
         }
         else
         {
+            _BlockSprite.enabled = true;
             UndoAnimationEvent?.Invoke(BlockDirection(), true);
             _PlayerMovement.CanControl(true);
             UndoEvent?.Invoke(_Block);
