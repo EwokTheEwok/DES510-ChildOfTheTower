@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -7,10 +8,12 @@ public class TutorialControls : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image tutorialBox;
     [SerializeField] private GameObject TutorialBox;
     [SerializeField] private UnityEngine.UI.Image TutorialImage1;
+    /*
     [SerializeField] private UnityEngine.UI.Image TutorialImage2;
     [SerializeField] private UnityEngine.UI.Image TutorialBackground;
     [SerializeField] private TMP_Text TutorialText1;
     [SerializeField] private TMP_Text TutorialText2;
+    */
 
  
 
@@ -32,11 +35,13 @@ public class TutorialControls : MonoBehaviour
     private void Start()
     {
         tutorialBox.CrossFadeAlpha(0.0f, 0.05f, false);
+        TutorialImage1.CrossFadeAlpha(0.0f, 0.05f, false);
+        /*
+        TutorialImage2.CrossFadeAlpha(0.0f, 0.05f, false);
         TutorialText1.CrossFadeAlpha(0.0f, 0.05f, false);
         TutorialText2.CrossFadeAlpha(0.0f, 0.05f, false);
-        TutorialImage1.CrossFadeAlpha(0.0f, 0.05f, false);
-        TutorialImage2.CrossFadeAlpha(0.0f, 0.05f, false);
         TutorialBackground.CrossFadeAlpha(0.0f, 0.05f, false);
+        */
 
     }
 
@@ -61,10 +66,13 @@ public class TutorialControls : MonoBehaviour
         _IsActive = true;
         TutorialBox.SetActive(true);
         tutorialBox.CrossFadeAlpha(1.0f, 0.5f, false);
+        TutorialImage1.CrossFadeAlpha(1.0f, 0.5f, false);
+
+        yield return null;
+        /*
+        TutorialImage2.CrossFadeAlpha(1.0f, 0.5f, false);
         TutorialText1.CrossFadeAlpha(1.0f, 0.5f, false);
         TutorialText2.CrossFadeAlpha(1.0f, 0.5f, false);
-        TutorialImage1.CrossFadeAlpha(1.0f, 0.5f, false);
-        TutorialImage2.CrossFadeAlpha(1.0f, 0.5f, false);
         TutorialBackground.CrossFadeAlpha(1.0f, 0.05f, false);
 
 
@@ -91,21 +99,26 @@ public class TutorialControls : MonoBehaviour
             }
             yield return new WaitForSeconds(_LineDelay);
         }
+        */
 
     }
 
     private void StopTalking()
     {
         _IsActive = false;
+        /*
         TutorialText1.text = "";
         TutorialText2.text = "";
+        */
 
         tutorialBox.CrossFadeAlpha(0.0f, 0.3f, false);
+        TutorialImage1.CrossFadeAlpha(0.0f, 0.3f, false);
+        /*
         TutorialText1.CrossFadeAlpha(0.0f, 0.3f, false);
         TutorialText2.CrossFadeAlpha(0.0f, 0.3f, false);
-        TutorialImage1.CrossFadeAlpha(0.0f, 0.3f, false);
         TutorialImage2.CrossFadeAlpha(0.0f, 0.3f, false);
         TutorialBackground.CrossFadeAlpha(0.0f, 0.05f, false);
+        */
 
 
         //ControlBox.SetActive(false);
