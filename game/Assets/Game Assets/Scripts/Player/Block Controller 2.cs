@@ -71,6 +71,9 @@ public class BlockController2 : MonoBehaviour
     bool _InputMoveHorizontal = false;
     bool _InputUndo = false;
     bool _FastRecover = false;
+    bool _CanPlaceRetrieve = true;
+    float _PlaceRetrieveTimer = 0f;
+    const float _PlaceRetrieveThreshold = 0.5f;
     const float _FastRecoverDistance = 7f;
     const float _FastRecoverTime = 0.1f;
     const float _SlowRecoverTime = 0.25f;
@@ -153,7 +156,7 @@ public class BlockController2 : MonoBehaviour
                 _MissingBlockSprite.SetActive(false);
 
                 //Near a placement node
-                if (NearNodes())
+                if (NearNodes() && _CanPlaceRetrieve)
                 {
                     GameObject nearestNode = NearestNode();
                     //Guide block
@@ -168,6 +171,18 @@ public class BlockController2 : MonoBehaviour
                 {
                     _GuideBlock.SetActive(false);
                     _PlayerBlockUI.placePanel.SetActive(false);
+                }
+            }
+
+            if (!_CanPlaceRetrieve)
+            {
+                _PlaceRetrieveTimer += Time.deltaTime;
+                if (_PlaceRetrieveTimer > _PlaceRetrieveThreshold)
+                {
+                    _CanPlaceRetrieve = true;
+                    _PlaceRetrieveTimer = 0f;
+                    if (!_Active)
+                        _BlockSprite.enabled = true;
                 }
             }
         }
@@ -215,13 +230,15 @@ public class BlockController2 : MonoBehaviour
     {
         if (context.started)
         {
-            if (!_Active && NearNodes())
+            if (!_Active && NearNodes() && _CanPlaceRetrieve)
             {   //place on node if block isnt active
-                _BlockSprite.enabled = false;
+                
                 GameObject nearestNode = NearestNode();
-
                 if (!PlayerOverlapCheck(nearestNode))
                 {
+                    _PlaceRetrieveTimer = 0f;
+                    _CanPlaceRetrieve = false;
+                    _BlockSprite.enabled = false;
                     _PlayerCamera.SetBlockMode(true);
                     _Active = true;
 
@@ -384,7 +401,7 @@ public class BlockController2 : MonoBehaviour
 
     public void OnUndoBlock(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && _CanPlaceRetrieve)
         {
             if (_Active)
             {
@@ -437,7 +454,8 @@ public class BlockController2 : MonoBehaviour
         }
         else
         {
-            _BlockSprite.enabled = true;
+            _PlaceRetrieveTimer = 0f;
+            _CanPlaceRetrieve = false;
             UndoAnimationEvent?.Invoke(BlockDirection(), true);
             _PlayerMovement.CanControl(true);
             UndoEvent?.Invoke(_Block);
