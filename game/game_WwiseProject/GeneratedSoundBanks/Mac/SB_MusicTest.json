@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{78925537-2F61-4D79-829C-D531D5A2A024}",
     "Language": "SFX",
-    "Hash": "{4704DE59-B33F-6B79-F2FF-4144C525A6AC}",
+    "Hash": "{2D47C655-3D5C-60AE-27E1-2D19E55004D5}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SB_MusicTest",
     "ShortName": "SB_MusicTest",
     "Path": "SB_MusicTest.bnk",
@@ -438,6 +438,14 @@
       "Location": "Memory",
       "ShortName": "sfx_vo_marg_010.wav",
       "CachePath": "C4/{C4B15BAD-9600-9113-3788-1CD22935E6DD}.wem"
+     },
+     {
+      "Id": "292193588",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "sfx_bigbrickreverse_rumble_001.wav",
+      "CachePath": "77/{77089EBC-1453-ED3E-115F-7FE51B8F618B}.wem"
      },
      {
       "Id": "295676373",
@@ -1612,6 +1620,14 @@
        "LibId": "6619138"
       },
       {
+       "Id": "118882704",
+       "Name": "Pitch Shifter (Custom)",
+       "ObjectPath": "\\Containers\\SFX\\CutsceneAudio\\RevealCutscene\\Rumble\\[Effect Slot [1]: (Pitch Shifter)]\\Pitch Shifter (Custom)",
+       "GUID": "{083C5D70-9349-4DA1-A1C1-AFB3171E086C}",
+       "LibName": "Wwise Pitch Shifter",
+       "LibId": "8912899"
+      },
+      {
        "Id": "241596426",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Containers\\SFX\\Brick SFX\\TriggerSpot\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
@@ -1624,6 +1640,14 @@
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Containers\\SFX\\Checkpoint\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
        "GUID": "{E8E5C7DB-94FB-4FE2-B618-CFE7340575FB}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
+       "Id": "816176774",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\SFX\\CutsceneAudio\\RevealCutscene\\Rumble\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{E25D0AF6-53EC-4E04-A648-E8E6BA01EE18}",
        "LibName": "Wwise Parametric EQ",
        "LibId": "6881283"
       },
@@ -7747,6 +7771,57 @@
       ]
      },
      {
+      "Id": "756753011",
+      "Name": "Cutscene_Rumble",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Reveal\\Cutscene_Rumble",
+      "GUID": "{A75E58C8-4864-47E8-A366-93D8857AF54B}",
+      "Color": "13",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "292193588"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "118882704"
+        },
+        {
+         "Id": "816176774"
+        }
+       ]
+      }
+     },
+     {
+      "Id": "2588601491",
+      "Name": "Cutscene_Shadows",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Reveal\\Cutscene_Shadows",
+      "GUID": "{9081A81A-BF95-4BE0-A6DA-4160650F3BD7}",
+      "Color": "13",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "210645277"
+       },
+       {
+        "Id": "483199654"
+       },
+       {
+        "Id": "596249139"
+       },
+       {
+        "Id": "627671946"
+       },
+       {
+        "Id": "663990711"
+       },
+       {
+        "Id": "913654748"
+       }
+      ]
+     },
+     {
       "Id": "73867103",
       "Name": "Footstep_Material_Block",
       "ObjectPath": "\\Events\\SFX Events\\Player Events\\Footstep Events\\Footstep_Material_Block",
@@ -11689,6 +11764,6 @@
     ]
    }
   ],
-  "FileHash": "{0D1775B3-5391-B7BC-9DAC-BB836480A962}"
+  "FileHash": "{67D6E26F-1C04-2AC2-F758-546762929D0C}"
  }
 }
