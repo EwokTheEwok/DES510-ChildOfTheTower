@@ -36,6 +36,9 @@ public class PlayerBlockUI : MonoBehaviour {
     IEnumerator _FadeCoroutine;
     BlockTile[] _BlockTileList;
 
+    public float Scalar = 1f;
+    CanvasScaler _CanvasScalar;
+
     GameObject _UIObject;
 
     [HideInInspector] public GameObject blockTilePanel;
@@ -43,6 +46,9 @@ public class PlayerBlockUI : MonoBehaviour {
     [HideInInspector] public GameObject crossPanel;
     [HideInInspector] public GameObject arrowPanel;
     [HideInInspector] public GameObject placePanel;
+    [HideInInspector] public GameObject basicPanel;
+    [HideInInspector] public GameObject shiftPanel;
+    [HideInInspector] public GameObject circlePanel;
     [HideInInspector] public GameObject recoverPanel;
     [HideInInspector] public RectTransform blockUIUp;
     [HideInInspector] public RectTransform blockUIDown;
@@ -56,6 +62,9 @@ public class PlayerBlockUI : MonoBehaviour {
         arrowPanel = uiTransform.Find("Arrow Panel").gameObject;
         crossPanel = uiTransform.Find("Cross").gameObject;
         placePanel = uiTransform.Find("Place").gameObject;
+        basicPanel = uiTransform.Find("Basic Panel").gameObject;
+        shiftPanel = uiTransform.Find("Basic Panel/Shift").gameObject;
+        circlePanel = uiTransform.Find("Basic Panel/Circle").gameObject;
         playerPanel = uiTransform.Find("Player Panel").gameObject;
         recoverPanel = uiTransform.Find("Player Panel/Recover").gameObject;
         recoverPanel.GetComponent<Image>().CrossFadeAlpha(0f, 0f, true);
@@ -83,12 +92,14 @@ public class PlayerBlockUI : MonoBehaviour {
 
         Vector3 localPos = blockTilePanel.transform.localPosition;
         blockTilePanel.transform.localPosition = new Vector3(-((_ActiveTileCount - 1f) * _TileSize * 0.5f) - (_PixelSpacing * 0.5f * (_ActiveTileCount - 1f)), localPos.y, localPos.z);
+
+        _CanvasScalar = _UIObject.GetComponent<CanvasScaler>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        Scalar = _CanvasScalar.scaleFactor;
     }
 
     public void SetTile(int index, bool full)
@@ -127,7 +138,9 @@ public class PlayerBlockUI : MonoBehaviour {
     {
         crossPanel.SetActive(active);
         arrowPanel.SetActive(active);
+        shiftPanel.SetActive(active);
         blockTilePanel.SetActive(active);
+        circlePanel.SetActive(active);
     }
 
     public void StartFade()
