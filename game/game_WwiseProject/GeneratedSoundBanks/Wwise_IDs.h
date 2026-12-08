@@ -43,6 +43,7 @@ namespace AK
         static const AkUniqueID BRICKMODE_START = 2475923824U;
         static const AkUniqueID CUTSCENE_BRICKLAND = 2091048536U;
         static const AkUniqueID CUTSCENE_JUMP = 2359885264U;
+        static const AkUniqueID CUTSCENE_MUSIC = 2225448037U;
         static const AkUniqueID CUTSCENE_RETRIEVE = 3940881840U;
         static const AkUniqueID FOOTSTEP_MATERIAL_BLOCK = 73867103U;
         static const AkUniqueID FOOTSTEP_MATERIAL_SAND = 1911079010U;

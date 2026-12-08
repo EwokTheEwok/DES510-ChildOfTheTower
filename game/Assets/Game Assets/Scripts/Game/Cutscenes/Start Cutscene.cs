@@ -31,6 +31,7 @@ public class StartCutscene : MonoBehaviour
     [SerializeField] AK.Wwise.Event _PlayerJump;
     [SerializeField] AK.Wwise.Event _GrabBrick;
     [SerializeField] AK.Wwise.Event _BrickFall;
+    [SerializeField] AK.Wwise.Event _IntroMusic;
 
     IEnumerator _IntroCoroutine;
 
@@ -41,6 +42,7 @@ public class StartCutscene : MonoBehaviour
             _Active = true;
             _IntroCoroutine = PlayCutscene();
             StartCoroutine(_IntroCoroutine);
+            _IntroMusic.Post(gameObject);
         }
     }
 
