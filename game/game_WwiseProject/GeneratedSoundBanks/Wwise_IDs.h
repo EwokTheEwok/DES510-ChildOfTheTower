@@ -45,6 +45,8 @@ namespace AK
         static const AkUniqueID CUTSCENE_JUMP = 2359885264U;
         static const AkUniqueID CUTSCENE_MUSIC = 2225448037U;
         static const AkUniqueID CUTSCENE_RETRIEVE = 3940881840U;
+        static const AkUniqueID CUTSCENE_RUMBLE = 756753011U;
+        static const AkUniqueID CUTSCENE_SHADOWS = 2588601491U;
         static const AkUniqueID FOOTSTEP_MATERIAL_BLOCK = 73867103U;
         static const AkUniqueID FOOTSTEP_MATERIAL_SAND = 1911079010U;
         static const AkUniqueID FOOTSTEP_MATERIAL_STONE = 1095520635U;
@@ -228,6 +230,7 @@ namespace AK
     {
         static const AkUniqueID AMBIENCE = 85412153U;
         static const AkUniqueID AUDIOOBJECTS_BRICK = 2519613073U;
+        static const AkUniqueID CUTSCENE_AUDIO = 1958120911U;
         static const AkUniqueID MUSIC = 3991942870U;
         static const AkUniqueID REVERB_AUX_BUSSES = 433831820U;
         static const AkUniqueID SFX_DUCKING = 3093856314U;

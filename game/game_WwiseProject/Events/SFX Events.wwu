@@ -1036,6 +1036,105 @@
 								</Event>
 							</ChildrenList>
 						</Folder>
+						<Folder Name="Reveal" ID="{4CF77B3B-970A-4412-A068-0002EA18B25A}" ShortID="284131647">
+							<ChildrenList>
+								<Event Name="Cutscene_Rumble" ID="{A75E58C8-4864-47E8-A366-93D8857AF54B}">
+									<ChildrenList>
+										<Action Name="" ID="{68AD089C-0902-4BFE-B1B1-6DE493E345D1}" ShortID="514995258">
+											<PropertyList>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Rumble" ID="{6E2E57DE-E24B-4B25-9614-F301CDC9B89F}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{7F9FFE07-1E9A-48F8-93F4-FDE7FF16A610}" ShortID="895481507">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="Delay" Type="Real64" Value="2"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
+												<Property Name="Scope" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Rumble" ID="{6E2E57DE-E24B-4B25-9614-F301CDC9B89F}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_Shadows" ID="{9081A81A-BF95-4BE0-A6DA-4160650F3BD7}">
+									<ChildrenList>
+										<Action Name="" ID="{58B59897-B465-4E39-A451-D39D45A8803E}" ShortID="183495778">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="38"/>
+												<Property Name="BypassGameParameterInternalTransition" Type="bool" Value="True"/>
+												<Property Name="GameParameterValue" Type="Real64" Value="100"/>
+												<Property Name="Scope" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="RTPC_IntroShadowMute" ID="{5E405A02-26FC-4FE1-A418-F5B64B50F976}" WorkUnitID="{83F6AF07-ACF7-4E52-BB53-04F7EBD8AEAF}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{4447B561-5FD3-4BF7-9342-B262BD6C230D}" ShortID="1048699069">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="38"/>
+												<Property Name="BypassGameParameterInternalTransition" Type="bool" Value="True"/>
+												<Property Name="Delay" Type="Real64" Value="3"/>
+												<Property Name="Scope" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="RTPC_ShadowDistance" ID="{F36820F7-C0BF-4C9F-B1D9-16242535787B}" WorkUnitID="{83F6AF07-ACF7-4E52-BB53-04F7EBD8AEAF}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{5A3E6216-863A-4A09-8878-FBFF68D4ABCB}" ShortID="58951817">
+											<PropertyList>
+												<Property Name="Delay" Type="Real64" Value="3"/>
+												<Property Name="FadeInCurve" Type="int16" Value="5"/>
+												<Property Name="FadeTime" Type="Real64" Value="2.5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BLC_Shadows" ID="{672B4107-335F-42F3-B5D3-265214C71EAE}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{C1024217-68E9-46B6-BB7D-0D392C30BDAB}" ShortID="377820645">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="38"/>
+												<Property Name="BypassGameParameterInternalTransition" Type="bool" Value="True"/>
+												<Property Name="Delay" Type="Real64" Value="5"/>
+												<Property Name="Scope" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="RTPC_ShadowDistance" ID="{F36820F7-C0BF-4C9F-B1D9-16242535787B}" WorkUnitID="{83F6AF07-ACF7-4E52-BB53-04F7EBD8AEAF}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{85ED46C5-BA67-475C-AC2C-84C0A3C1DEDC}" ShortID="280980766">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="Delay" Type="Real64" Value="7.5"/>
+												<Property Name="FadeOutCurve" Type="int16" Value="5"/>
+												<Property Name="FadeTime" Type="Real64" Value="2.5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BLC_Shadows" ID="{672B4107-335F-42F3-B5D3-265214C71EAE}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

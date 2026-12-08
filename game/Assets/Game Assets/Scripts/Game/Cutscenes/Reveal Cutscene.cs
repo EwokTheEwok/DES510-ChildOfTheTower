@@ -17,6 +17,10 @@ public class RevealCutscene : MonoBehaviour
     [SerializeField] float _DollyDuration = 5f;
     [SerializeField] float _ShakeDuration = 2f;
 
+    [Header("Audio Events")]
+    [SerializeField] AK.Wwise.Event _ShakeEvent;
+    [SerializeField] AK.Wwise.Event _ShadowEvent;
+
     IEnumerator _RevealCoroutine;
 
     public void Activate()
@@ -56,6 +60,7 @@ public class RevealCutscene : MonoBehaviour
         //Move camera
         float cameraPosition = 0f;
         dolly.CameraPosition = 0f;
+        _ShadowEvent.Post(gameObject);
         Tweener tweener = DOTween.To(() => cameraPosition, z => cameraPosition = z, 1f, _DollyDuration).SetEase(Ease.InOutSine).OnUpdate(() => dolly.CameraPosition = cameraPosition);
         yield return new WaitForSeconds(1f);
 
@@ -63,6 +68,7 @@ public class RevealCutscene : MonoBehaviour
         float amplitude = 0f;
         noise.AmplitudeGain = 0f;
         Sequence seq = DOTween.Sequence();
+        _ShakeEvent.Post(gameObject);
         seq.SetEase(Ease.InOutSine).OnUpdate(() => noise.AmplitudeGain = amplitude);
         seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 1f, _ShakeDuration / 2f));
         seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 0f, _ShakeDuration / 2f));

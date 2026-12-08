@@ -15,6 +15,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	282115962	Transition_MainLoop			\Music Events\Lvl1 Events\Transition_MainLoop	
 	528465658	Play_IntroLoop			\Music Events\Lvl1 Events\Play_IntroLoop	
 	540993415	Start_Music			\Music Events\Start_Music	
+	756753011	Cutscene_Rumble			\SFX Events\CutsceneEvents\Reveal\Cutscene_Rumble	
 	913957623	Play_Falling			\SFX Events\Player Events\Play_Falling	
 	1095520635	Footstep_Material_Stone			\SFX Events\Player Events\Footstep Events\Footstep_Material_Stone	
 	1154567065	Play_UI_Button_Scroll			\SFX Events\UI Events\Play_UI_Button_Scroll	
@@ -40,6 +41,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2497241621	Play_BrickVO_Random_04			\VO Events\BrickDialogue\Random Events\Play_BrickVO_Random_04	
 	2497241623	Play_BrickVO_Random_06			\VO Events\BrickDialogue\Random Events\Play_BrickVO_Random_06	
 	2547633870	Play_Door			\SFX Events\Play_Door	
+	2588601491	Cutscene_Shadows			\SFX Events\CutsceneEvents\Reveal\Cutscene_Shadows	
 	2599784423	Brick_Reverse			\SFX Events\Brick Events\Brick_Reverse	
 	2809561105	Amb_Switch_Inside			\AMB Events\Amb_Switch_Inside	
 	2899613385	Brick_TriggerSpot			\SFX Events\Brick Events\Brick_TriggerSpot	
@@ -148,8 +150,10 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	3739513706	RTPC_ShadowDistance			\RTPCs\RTPC_ShadowDistance	
 
 Effect plug-ins	ID	Name	Type				Notes
+	118882704	Pitch Shifter (Custom)	Wwise Pitch Shifter			
 	241596426	Parametric EQ (Custom)	Wwise Parametric EQ			
 	760867944	Parametric EQ (Custom)	Wwise Parametric EQ			
+	816176774	Parametric EQ (Custom)	Wwise Parametric EQ			
 
 Source plug-ins	ID	Name	Type		Wwise Object Path	Notes
 	100559914	Silence	Wwise Silence		\Containers\SFX\Player SFX\SWC_Footsteps\BLC_Wood\RMC_WoodCreak\Silence2\Silence	
@@ -209,6 +213,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	285117777	sfx_footsteps_creak_003	.cache\98\{98F58B83-CF5D-3173-CD19-E723E7180417}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\BLC_Wood\RMC_WoodCreak\sfx_footsteps_creak_003		58880
 	289064416	sfx_vo_peter_024	.cache\38\{3896180E-A609-FB12-91D3-89A60BD1ECD4}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_024		468300
 	291212988	sfx_vo_marg_010	.cache\C4\{C4B15BAD-9600-9113-3788-1CD22935E6DD}.wem		\Containers\VO\SWC_Margaret\RMC_Margaret\sfx_vo_marg_010		388944
+	292193588	sfx_bigbrickreverse_rumble_001	.cache\77\{77089EBC-1453-ED3E-115F-7FE51B8F618B}.wem		\Containers\SFX\CutsceneAudio\RevealCutscene\Rumble\sfx_bigbrickreverse_rumble_001		480096
 	295676373	sfx_vo_peter_019	.cache\92\{9223213B-3C3C-58AC-3254-9D5680B6CA6C}.wem		\Containers\VO\RMC_Peter\sfx_vo_peter_019		501740
 	299379442	sfx_footsteps_creak_001	.cache\1B\{1BA4E07E-AD17-EBEE-0AF3-550A9394AC63}.wem		\Containers\SFX\Player SFX\SWC_Footsteps\BLC_Wood\RMC_WoodCreak\sfx_footsteps_creak_001		60504
 	317257852	sfx_vo_marg_002	.cache\F9\{F963BDAC-066C-8A82-AC9E-23130A1A870B}.wem		\Containers\VO\SWC_Margaret\RMC_Margaret\sfx_vo_marg_002		411624
