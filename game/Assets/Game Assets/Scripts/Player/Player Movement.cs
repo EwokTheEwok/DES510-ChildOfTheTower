@@ -4,13 +4,15 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     //Public
-    public float _Gravity = 30f;
-    public float _MinSpeed = 1.0f;
-    public float _MaxSpeed = 5.0f;
-    public float _JumpSpeed = 12.0f;
-    public float _MoveAccel = 10.0f;
-    public float _MoveDeaccel = 20.0f;
-    public float _FallingJumpTime = 0.25f;
+    [Header("Player")]
+    [SerializeField] float _Gravity = 30f;
+    [SerializeField] float _WalkSpeed = 3.5f;
+    [SerializeField] float _NormalSpeed = 7.0f;
+    float _Speed = 7.0f;
+    [SerializeField] float _JumpSpeed = 12.0f;
+    [SerializeField] float _MoveAccel = 30.0f;
+    [SerializeField] float _MoveDeaccel = 70.0f;
+    [SerializeField] float _FallingJumpTime = 0.25f;
     float _FallingTimer = 0f;
     bool _HasJumped = false;
 
@@ -28,11 +30,11 @@ public class PlayerMovement : MonoBehaviour
     bool _CanMove = true;
 
     //Animator
-    [Header("Animations Settings")]
+    [Header("Animation")]
+    [SerializeField] float _MinIdleWait = 8.0f;
+    [SerializeField] float _MaxIdleWait = 15.0f;
     public Animator Animator { get => _Animator; }
     Animator _Animator;
-    [SerializeField] float _MinTimeWait = 8.0f;
-    [SerializeField] float _MaxTimeWait = 15.0f;
     readonly float _MinFalldistance = 1.25f;
     float _AirDistance;
     float _RandomMulti;
@@ -84,7 +86,7 @@ public class PlayerMovement : MonoBehaviour
 
             //Horizontral movement
             if (_MoveInput)
-                _Velocity = Vector3.MoveTowards(_Velocity, new Vector3(_WorldMoveDir.x * _MaxSpeed, _Velocity.y, _WorldMoveDir.z * _MaxSpeed), _MoveAccel * deltaTime);
+                _Velocity = Vector3.MoveTowards(_Velocity, new Vector3(_WorldMoveDir.x * _Speed, _Velocity.y, _WorldMoveDir.z * _Speed), _MoveAccel * deltaTime);
             else
                 _Velocity = Vector3.MoveTowards(_Velocity, new Vector3(0f, _Velocity.y, 0f), _MoveDeaccel * deltaTime);
 
@@ -206,7 +208,7 @@ public class PlayerMovement : MonoBehaviour
     void UpdateIdleWaitTime()
     {
         _RandomMulti = Random.Range(0.0f, 1.0f);
-        _GoalWaitTime = _MinTimeWait + ((_MaxTimeWait - _MinTimeWait) * _RandomMulti);
+        _GoalWaitTime = _MinIdleWait + ((_MaxIdleWait - _MinIdleWait) * _RandomMulti);
     }
 
     public void OnPause(bool value)
@@ -269,5 +271,13 @@ public class PlayerMovement : MonoBehaviour
     {
         _Velocity.y = _JumpSpeed;
         _Animator.SetTrigger("Jumping");
+    }
+
+    public void WalkMode(bool walking)
+    {
+        if (walking)
+            _Speed = _WalkSpeed;
+        else
+            _Speed = _NormalSpeed;
     }
 }
