@@ -259,7 +259,7 @@ public class BlockController2 : MonoBehaviour
                     _Block.transform.eulerAngles = new Vector3(0f, nearestNode.transform.eulerAngles.y, 0f);
                     _BlockList.Add(_Block);
                     _PlayerBlockUI.placePanel.SetActive(false);
-                    _PlayerBlockUI.playerPanel.SetActive(true);
+                    _PlayerBlockUI.blockTilePanel.SetActive(true);
                     _Block.SetActive(true);
                     _AxisPlane.SetActive(true);
                     _GuideBlock.SetActive(false);
@@ -401,7 +401,7 @@ public class BlockController2 : MonoBehaviour
 
     public void OnUndoBlock(InputAction.CallbackContext context)
     {
-        if (context.started && _CanPlaceRetrieve)
+        if (context.started)
         {
             if (_Active)
             {
@@ -431,43 +431,47 @@ public class BlockController2 : MonoBehaviour
 
     public void UndoBlock()
     {
-        if (_BlockList.Count > 1)
+        if (_CanPlaceRetrieve)
         {
-            UndoEvent?.Invoke(_Block);
-            _IsMovingBlock = true;
-            Vector3 previousPosition = _BlockList[^2].transform.position;
+            if (_BlockList.Count > 1)
+            {
+                UndoEvent?.Invoke(_Block);
+                _IsMovingBlock = true;
+                Vector3 previousPosition = _BlockList[^2].transform.position;
 
-            float duration;
-            if (_FastRecover)
-                duration = _FastRecoverTime;
+                float duration;
+                if (_FastRecover)
+                    duration = _FastRecoverTime;
+                else
+                    duration = _SlowRecoverTime;
+
+                _TweenObject = _Block.transform.DOMove(previousPosition, duration).SetEase(_BlockEasing).OnComplete(() =>
+                {
+                    _IsMovingBlock = false;
+                    _BlockList.RemoveAt(_BlockList.Count - 1);
+                    Destroy(_Block);
+                    _Block = _BlockList[^1];
+                    _AxisBlockPosition = _Block.transform.position;
+                });
+                _PlayerBlockUI.SetTile(_BlockList.Count - 1, false);
+            }
             else
-                duration = _SlowRecoverTime;
-
-            _TweenObject = _Block.transform.DOMove(previousPosition, duration).SetEase(_BlockEasing).OnComplete(() => {
-                _IsMovingBlock = false;
-                _BlockList.RemoveAt(_BlockList.Count - 1);
+            {
+                _PlaceRetrieveTimer = 0f;
+                _CanPlaceRetrieve = false;
+                UndoAnimationEvent?.Invoke(BlockDirection(), true);
+                _PlayerMovement.CanControl(true);
+                UndoEvent?.Invoke(_Block);
+                _Active = false;
+                _PlayerBlockUI.SetPanelsActive(false);
+                _AxisPlane.SetActive(false);
+                _PlayerCamera.SetOctaMode();
+                _BlockList.RemoveAt(0);
                 Destroy(_Block);
-                _Block = _BlockList[^1];
-                _AxisBlockPosition = _Block.transform.position;
-            });
-            _PlayerBlockUI.SetTile(_BlockList.Count - 1, false);
-        }
-        else
-        {
-            _PlaceRetrieveTimer = 0f;
-            _CanPlaceRetrieve = false;
-            UndoAnimationEvent?.Invoke(BlockDirection(), true);
-            _PlayerMovement.CanControl(true);
-            UndoEvent?.Invoke(_Block);
-            _Active = false;
-            _PlayerBlockUI.SetPanelsActive(false);
-            _AxisPlane.SetActive(false);
-            _PlayerCamera.SetOctaMode();
-            _BlockList.RemoveAt(0);
-            Destroy(_Block);
-            _Block = null;
-            _PlayerCamera.SetBlockMode(false);
-            //_CinemachineCamera.Target.TrackingTarget = transform;
+                _Block = null;
+                _PlayerCamera.SetBlockMode(false);
+                //_CinemachineCamera.Target.TrackingTarget = transform;
+            }
         }
     }
 

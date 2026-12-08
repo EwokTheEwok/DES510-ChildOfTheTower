@@ -38,7 +38,7 @@ public class PlayerBlockUI : MonoBehaviour {
 
     GameObject _UIObject;
 
-    [HideInInspector] public GameObject _BlockTilePanel;
+    [HideInInspector] public GameObject blockTilePanel;
     [HideInInspector] public GameObject playerPanel;
     [HideInInspector] public GameObject crossPanel;
     [HideInInspector] public GameObject arrowPanel;
@@ -59,7 +59,7 @@ public class PlayerBlockUI : MonoBehaviour {
         playerPanel = uiTransform.Find("Player Panel").gameObject;
         recoverPanel = uiTransform.Find("Player Panel/Recover").gameObject;
         recoverPanel.GetComponent<Image>().CrossFadeAlpha(0f, 0f, true);
-        _BlockTilePanel = uiTransform.Find("Player Panel/Block Tile Panel").gameObject;
+        blockTilePanel = uiTransform.Find("Player Panel/Block Tile Panel").gameObject;
 
         blockUIUp = uiTransform.Find("Arrow Panel/Up").gameObject.transform as RectTransform;
         blockUIDown = uiTransform.Find("Arrow Panel/Down").gameObject.transform as RectTransform;
@@ -71,8 +71,8 @@ public class PlayerBlockUI : MonoBehaviour {
         {
             BlockTile tile = new();
             _BlockTileList[i] = tile;
-            tile.empty = Instantiate(_EmptyBlockTilePrefab, _BlockTilePanel.transform);
-            tile.full = Instantiate(_FullBlockTilePrefab, _BlockTilePanel.transform);
+            tile.empty = Instantiate(_EmptyBlockTilePrefab, blockTilePanel.transform);
+            tile.full = Instantiate(_FullBlockTilePrefab, blockTilePanel.transform);
             RectTransform fullTransform = tile.full.transform as RectTransform;
             RectTransform emptyTransform = tile.empty.transform as RectTransform;
             fullTransform.localPosition = new Vector3((i * _TileSize) + (_PixelSpacing * i), 0f, 0f);
@@ -81,8 +81,8 @@ public class PlayerBlockUI : MonoBehaviour {
                 _BlockTileList[i].SetActive(true, false);
         }
 
-        Vector3 localPos = _BlockTilePanel.transform.localPosition;
-        _BlockTilePanel.transform.localPosition = new Vector3(-((_ActiveTileCount - 1f) * _TileSize * 0.5f) - (_PixelSpacing * 0.5f * (_ActiveTileCount - 1f)), localPos.y, localPos.z);
+        Vector3 localPos = blockTilePanel.transform.localPosition;
+        blockTilePanel.transform.localPosition = new Vector3(-((_ActiveTileCount - 1f) * _TileSize * 0.5f) - (_PixelSpacing * 0.5f * (_ActiveTileCount - 1f)), localPos.y, localPos.z);
     }
 
     // Update is called once per frame
@@ -118,8 +118,8 @@ public class PlayerBlockUI : MonoBehaviour {
                 else
                     _BlockTileList[i].SetActive(false, false);
             }
-            Vector3 localPos = _BlockTilePanel.transform.localPosition;
-            _BlockTilePanel.transform.localPosition = new Vector3(-((_ActiveTileCount - 1f) * _TileSize * 0.5f) - (_PixelSpacing * 0.5f * (_ActiveTileCount - 1f)), localPos.y, localPos.z);
+            Vector3 localPos = blockTilePanel.transform.localPosition;
+            blockTilePanel.transform.localPosition = new Vector3(-((_ActiveTileCount - 1f) * _TileSize * 0.5f) - (_PixelSpacing * 0.5f * (_ActiveTileCount - 1f)), localPos.y, localPos.z);
         }
     }
 
@@ -127,7 +127,7 @@ public class PlayerBlockUI : MonoBehaviour {
     {
         crossPanel.SetActive(active);
         arrowPanel.SetActive(active);
-        _BlockTilePanel.SetActive(active);
+        blockTilePanel.SetActive(active);
     }
 
     public void StartFade()
