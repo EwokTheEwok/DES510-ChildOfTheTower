@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{78925537-2F61-4D79-829C-D531D5A2A024}",
     "Language": "SFX",
-    "Hash": "{FF4C65B9-74F0-9E00-3AC4-6B905DA31F0A}",
+    "Hash": "{1629E7F4-408D-39B5-1739-F7470C8F3718}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SB_MusicTest",
     "ShortName": "SB_MusicTest",
     "Path": "SB_MusicTest.bnk",
@@ -1150,6 +1150,14 @@
       "Location": "Memory",
       "ShortName": "sfx_triggerspot_004.wav",
       "CachePath": "40/{40B18C65-164D-109E-10BE-200FE5B08FFB}.wem"
+     },
+     {
+      "Id": "793920209",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "THUMP.wav",
+      "CachePath": "F0/{F07782E2-80C8-DD28-40C8-BD6B174B9FE5}.wem"
      },
      {
       "Id": "797308141",
@@ -7660,6 +7668,69 @@
       ]
      },
      {
+      "Id": "2091048536",
+      "Name": "Cutscene_BrickLand",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Intro\\Cutscene_BrickLand",
+      "GUID": "{25FF2B06-081D-4FBC-A0A1-780A063F4A3B}",
+      "Color": "13",
+      "DurationType": "OneShot",
+      "DurationMin": "2.25062",
+      "DurationMax": "2.25062",
+      "MediaRefs": [
+       {
+        "Id": "793920209"
+       },
+       {
+        "Id": "817585313"
+       },
+       {
+        "Id": "875251321"
+       }
+      ]
+     },
+     {
+      "Id": "2359885264",
+      "Name": "Cutscene_Jump",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Intro\\Cutscene_Jump",
+      "GUID": "{C603113A-8BB4-4D41-BAA5-CC0BE48913A3}",
+      "Color": "13",
+      "DurationType": "OneShot",
+      "DurationMin": "0.20991372",
+      "DurationMax": "0.21112971",
+      "MediaRefs": [
+       {
+        "Id": "678363493"
+       }
+      ]
+     },
+     {
+      "Id": "3940881840",
+      "Name": "Cutscene_Retrieve",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Intro\\Cutscene_Retrieve",
+      "GUID": "{B5497566-5EF5-4EB8-A773-52A18C71A4E4}",
+      "Color": "13",
+      "DurationType": "OneShot",
+      "DurationMin": "0.9200417",
+      "DurationMax": "0.9200417",
+      "MediaRefs": [
+       {
+        "Id": "95717730"
+       },
+       {
+        "Id": "485851107"
+       },
+       {
+        "Id": "541945125"
+       },
+       {
+        "Id": "730654876"
+       },
+       {
+        "Id": "1009954480"
+       }
+      ]
+     },
+     {
       "Id": "73867103",
       "Name": "Footstep_Material_Block",
       "ObjectPath": "\\Events\\SFX Events\\Player Events\\Footstep Events\\Footstep_Material_Block",
@@ -11602,6 +11673,6 @@
     ]
    }
   ],
-  "FileHash": "{0E8585AA-CC42-BE05-EF66-B36CE889A179}"
+  "FileHash": "{9BFBFA75-B3CF-3C09-61EB-490386CB621F}"
  }
 }

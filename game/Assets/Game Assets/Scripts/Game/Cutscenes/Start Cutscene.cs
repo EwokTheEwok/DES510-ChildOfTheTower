@@ -27,6 +27,11 @@ public class StartCutscene : MonoBehaviour
     [SerializeField] GameObject _FallEndPosition;
     [SerializeField] float _DropDuration = 0.2f;
 
+    [Header("Audio Events")]
+    [SerializeField] AK.Wwise.Event _PlayerJump;
+    [SerializeField] AK.Wwise.Event _GrabBrick;
+    [SerializeField] AK.Wwise.Event _BrickFall;
+
     IEnumerator _IntroCoroutine;
 
     public void Activate()
@@ -97,11 +102,13 @@ public class StartCutscene : MonoBehaviour
             yield return null;
         }
         animator.SetBool("isWalking", false);
+        _BrickFall.Post(gameObject);
         animator.SetFloat("inputX", Mathf.Round(0));
         animator.SetFloat("inputY", Mathf.Round(0));
         //////////////////////////////////
 
         playerMovement.ManualJump();
+        _PlayerJump.Post(gameObject);
         yield return new WaitForSeconds(2f);
 
         animator.SetBool("isWalking", true);
@@ -132,6 +139,7 @@ public class StartCutscene : MonoBehaviour
 
         _Block.SetActive(false);
         animator.SetFloat("brickRetrieve", 0);
+        _GrabBrick.Post(gameObject);
         playerMovement.Animator.SetTrigger("Retrieved");
         player.transform.Find("Player Sprites").Find("Block Sprite").GetComponent<SpriteRenderer>().enabled = true;
 
