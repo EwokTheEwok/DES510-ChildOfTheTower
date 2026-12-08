@@ -36,12 +36,19 @@ public class RevealCutscene : MonoBehaviour
 
     void OnPause(bool paused)
     {
+        
         if (_Active && !_Finished)
         {
             if (paused)
+            {
+                DOTween.PauseAll();
                 StopCoroutine(_RevealCoroutine);
+            }
             else
+            {
+                DOTween.PlayAll();
                 StartCoroutine(_RevealCoroutine);
+            }
         }
     }
 
