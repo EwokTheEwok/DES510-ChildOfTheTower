@@ -57,7 +57,7 @@ public class NPCDialogueManager : MonoBehaviour
     public float _LineDelay = 2f;
     public float _EndDelay = 7f;
     public float TypeSpeed = 0.05f;
-    public float SkipSpeed = 0.02f;
+    public float SkipSpeed = 0.015f;
     private IEnumerator _DialogueCoroutine;
     float _Height;
     [SerializeField] float _PeterHeight = 0f;
