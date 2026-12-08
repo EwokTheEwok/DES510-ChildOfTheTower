@@ -1009,6 +1009,31 @@
 										</Action>
 									</ChildrenList>
 								</Event>
+								<Event Name="Cutscene_Music" ID="{3660506F-560A-41CF-B4DF-9996D5887634}">
+									<ChildrenList>
+										<Action Name="" ID="{67D2BB96-8C13-4512-869E-3740DD9E7773}" ShortID="816629962">
+											<PropertyList>
+												<Property Name="Delay" Type="Real64" Value="5"/>
+												<Property Name="FadeInCurve" Type="int16" Value="5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="IntroLoop" ID="{2A732BE5-97EF-47DE-8262-91A8E1B18E8A}" WorkUnitID="{6C3C909C-86D2-4B3E-93D4-FD4C2DADD8D7}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{7415FE54-AA80-4F1E-9665-0D66BE060059}" ShortID="494023440">
+											<PropertyList>
+												<Property Name="Delay" Type="Real64" Value="4.03"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="mx_lvl1_transition_150bpm_001" ID="{54A7512C-2D03-4399-9EBB-3B260EAEED34}" WorkUnitID="{6C3C909C-86D2-4B3E-93D4-FD4C2DADD8D7}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
 							</ChildrenList>
 						</Folder>
 					</ChildrenList>
