@@ -7,6 +7,7 @@ using System.Collections;
 public class RevealCutscene : MonoBehaviour
 {
     bool _Active = false;
+    bool _Finished = false;
 
     [Header("Black Screen")]
     [SerializeField] float _FadeDuration = 1f;
@@ -30,6 +31,17 @@ public class RevealCutscene : MonoBehaviour
             _Active = true;
             _RevealCoroutine = PlayCutscene();
             StartCoroutine(_RevealCoroutine);
+        }
+    }
+
+    void OnPause(bool paused)
+    {
+        if (_Active && !_Finished)
+        {
+            if (paused)
+                StopCoroutine(_RevealCoroutine);
+            else
+                StartCoroutine(_RevealCoroutine);
         }
     }
 
@@ -95,6 +107,7 @@ public class RevealCutscene : MonoBehaviour
     {
         _BlackScreen.gameObject.SetActive(true);
         _BlackScreen.CrossFadeAlpha(0f, 0f, true);
+        GameManager.Instance.PauseEvent.AddListener(OnPause);
     }
 
     void Update()

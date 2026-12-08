@@ -7,6 +7,7 @@ using System.Collections;
 public class StartCutscene : MonoBehaviour
 {
     bool _Active = false;
+    bool _Finished = false;
 
     [Header("Black Screen")]
     [SerializeField] float _FadeDuration = 1f;
@@ -35,6 +36,7 @@ public class StartCutscene : MonoBehaviour
 
     IEnumerator _IntroCoroutine;
 
+
     public void Activate()
     {
         if (!_Active)
@@ -43,6 +45,17 @@ public class StartCutscene : MonoBehaviour
             _IntroCoroutine = PlayCutscene();
             StartCoroutine(_IntroCoroutine);
             _IntroMusic.Post(gameObject);
+        }
+    }
+
+    void OnPause(bool paused)
+    {
+        if (_Active && !_Finished)
+        {
+            if (paused)
+                StopCoroutine(_IntroCoroutine);
+            else
+                StartCoroutine(_IntroCoroutine);
         }
     }
 
@@ -153,16 +166,20 @@ public class StartCutscene : MonoBehaviour
         yield return new WaitForSeconds(_FadeDuration);
         playerMovement.CanMove(true);
         player.GetComponent<PlayerMovement>().CanControl(true);
+
+        _Finished = true;
     }
 
     private void Start()
     {
         _BlackScreen.gameObject.SetActive(true);
         _BlackScreen.CrossFadeAlpha(0f, 0f, true);
+        GameManager.Instance.PauseEvent.AddListener(OnPause);
     }
 
     void Update()
     {
         
     }
+
 }
