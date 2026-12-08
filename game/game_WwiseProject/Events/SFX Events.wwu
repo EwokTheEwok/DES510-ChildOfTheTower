@@ -958,6 +958,61 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
+				<Folder Name="CutsceneEvents" ID="{654D3D4B-9F29-40EF-AC1E-5DE211C8A305}" ShortID="1073609256">
+					<ChildrenList>
+						<Folder Name="Intro" ID="{D93CDA6A-A69E-44C5-8523-A1CBDBE69FED}" ShortID="654743539">
+							<ChildrenList>
+								<Event Name="Cutscene_Jump" ID="{C603113A-8BB4-4D41-BAA5-CC0BE48913A3}">
+									<ChildrenList>
+										<Action Name="" ID="{A9D2BAE2-2837-404F-81CD-5E1BB1E0DA1F}" ShortID="186310675">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Jump" ID="{29E48569-00AC-4FE9-8FA5-7A0CB42AA99C}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_Retrieve" ID="{B5497566-5EF5-4EB8-A773-52A18C71A4E4}">
+									<ChildrenList>
+										<Action Name="" ID="{436DB3E5-FB6B-448E-87D5-BD3FB89F4CD3}" ShortID="361125211">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="RMC_BrickReverse" ID="{20140E43-0C49-4B13-A819-C9FE6C5C979F}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_BrickLand" ID="{25FF2B06-081D-4FBC-A0A1-780A063F4A3B}">
+									<ChildrenList>
+										<Action Name="" ID="{732191C8-44AE-4D51-85CC-4D99EBD9ADA2}" ShortID="363493820">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BrickLand" ID="{B6050C1B-20E5-4074-9C0E-875C6A538735}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{D03D3762-84B1-43E1-91DD-8804913B2ABD}" ShortID="521390279">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BrickLand_Sand" ID="{740D5064-3B7A-4FD7-A01D-BF64175253D1}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{87EFF220-559C-4924-AEC5-6DA0275D98D8}" ShortID="921198284">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BrickThump" ID="{587C129C-BA9F-4503-8160-BBB4F6A7072A}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+							</ChildrenList>
+						</Folder>
+					</ChildrenList>
+				</Folder>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
