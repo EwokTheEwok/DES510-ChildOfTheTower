@@ -114,6 +114,7 @@ public class GameManager : MonoBehaviour
         }
 
         _Player = Instantiate(_PlayerPrefab);
+        _Player.name = "PLAYER";
         _CharaController = _Player.GetComponent<CharacterController>();
         _CharaController.enabled = false;
         Physics.Raycast(_Spawn.transform.position, Vector3.down, out RaycastHit hitinfo, 50f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);

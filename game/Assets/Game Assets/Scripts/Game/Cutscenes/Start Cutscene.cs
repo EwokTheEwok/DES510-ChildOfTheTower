@@ -53,7 +53,6 @@ public class StartCutscene : MonoBehaviour
 
         //Swap to camera
         _CinemachineCamera.gameObject.SetActive(true);
-        _BlackScreen.CrossFadeAlpha(0f, _FadeDuration, true);
 
         //Teleport player to start waypoint
         playerMovement.Teleport(_Waypoint0.transform.position);

@@ -141,7 +141,7 @@ public class PlayerMovement : MonoBehaviour
     {
         _MoveDir = context.ReadValue<Vector2>();
 
-        if (_Playing && _CanControl)
+        if (_Playing && _CanMove)
         {
             _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
             _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
@@ -239,6 +239,12 @@ public class PlayerMovement : MonoBehaviour
     public void CanMove(bool value)
     {
         _CanMove = value;
+        if (!value)
+        {
+            _Animator.SetBool("isWalking", false);
+            _Animator.SetFloat("inputX", Mathf.Round(0));
+            _Animator.SetFloat("inputY", Mathf.Round(0));
+        }
     }
 
     public void ResetAnimationTriggers()
