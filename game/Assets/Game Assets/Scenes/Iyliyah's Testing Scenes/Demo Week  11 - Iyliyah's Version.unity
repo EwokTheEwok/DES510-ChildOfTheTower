@@ -160,6 +160,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 626718062}
     m_Modifications:
+    - target: {fileID: 7137752842547265661, guid: 1cff6b915e3147b44b79da960aa71a4c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8249696220706054994, guid: 1cff6b915e3147b44b79da960aa71a4c, type: 3}
       propertyPath: m_Name
       value: UI Testing
@@ -392,9 +396,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e512da2454f0a06419fff0d5fb276c96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovingObjects
-  targetPosition: {fileID: 1663676254}
-  moveSpeed: 0
-  rotateSpeed: 90
+  _TargetTransform: {fileID: 0}
+  _MoveDuration: 2
+  _RotationDuration: 2
+  _MoveType: 0
 --- !u!64 &66003290
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1985,57 +1990,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 366cd8de0634c814bbe02dca33dfa70e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BrickTrigger
-  onBrickDetected:
+  TriggerEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1847411751}
-        m_TargetAssemblyTypeName: MovingObjects, Assembly-CSharp
-        m_MethodName: MoveBrick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 1
-      - m_Target: {fileID: 1847411749}
-        m_TargetAssemblyTypeName: MovingObjects, Assembly-CSharp
-        m_MethodName: MoveBrick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 587582880}
-        m_TargetAssemblyTypeName: CheckpointAudio, Assembly-CSharp
-        m_MethodName: TriggerSpot
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 587582875}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 587582880}
-        m_TargetAssemblyTypeName: CheckpointAudio, Assembly-CSharp
-        m_MethodName: PostDoorOpenEvent
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1596728792}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
+  _EventType: 0
 --- !u!54 &587582878
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2096,26 +2054,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e10b07720f70de429ed53fe559e911a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointAudio
-  CheckpointEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
   DoorOpenEvent:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: adedccb05fd3fbb41af4ed94dc37ee3d, type: 2}
-  FallInShadowsEvent:
+  TriggerNodeEvent:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
-  RespawnEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
-  TriggerSpotEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: e98da34e6a089fe43b3eca477c00649e, type: 2}
 --- !u!1 &626718061
 GameObject:
   m_ObjectHideFlags: 0
@@ -3768,6 +3714,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7091992019417949387, guid: 41f2c8f1480873644ae1d7f054474b05, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9166f6ca4ae758d4da6be2ede4c7d8c1, type: 2}
     - target: {fileID: 7126324849357625243, guid: 41f2c8f1480873644ae1d7f054474b05, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -4529,9 +4479,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e512da2454f0a06419fff0d5fb276c96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovingObjects
-  targetPosition: {fileID: 1663676254}
-  moveSpeed: 0
-  rotateSpeed: 90
+  _TargetTransform: {fileID: 0}
+  _MoveDuration: 2
+  _RotationDuration: 2
+  _MoveType: 0
 --- !u!64 &1596728795
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6135,53 +6086,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e10b07720f70de429ed53fe559e911a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointAudio
-  CheckpointEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
   DoorOpenEvent:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: adedccb05fd3fbb41af4ed94dc37ee3d, type: 2}
-  FallInShadowsEvent:
+  TriggerNodeEvent:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 0}
-  RespawnEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
-  TriggerSpotEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: e98da34e6a089fe43b3eca477c00649e, type: 2}
---- !u!114 &1847411749 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4324097517326199708, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
-  m_PrefabInstance: {fileID: 1847411744}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e512da2454f0a06419fff0d5fb276c96, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingObjects
 --- !u!198 &1847411750 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 1477262027710728291, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
   m_PrefabInstance: {fileID: 1847411744}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1847411751 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8222266555110378047, guid: 049a804ea82a61947b816c867d945a0a, type: 3}
-  m_PrefabInstance: {fileID: 1847411744}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1847411747}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e512da2454f0a06419fff0d5fb276c96, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingObjects
 --- !u!1 &1891284235
 GameObject:
   m_ObjectHideFlags: 0
