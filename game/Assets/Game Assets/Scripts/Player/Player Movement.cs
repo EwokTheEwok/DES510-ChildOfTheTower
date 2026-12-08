@@ -96,8 +96,6 @@ public class PlayerMovement : MonoBehaviour
             HandleAnimation();
         }
 
-
-
         if (!_CharControl.isGrounded)
         {
             _FallingTimer += deltaTime;
@@ -128,6 +126,9 @@ public class PlayerMovement : MonoBehaviour
     {
         if (_CanMove)
         {
+            _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
+            _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
+
             if (_WorldMoveDir.magnitude > 0f)
             {
                 _Animator.SetBool("isWalking", true);
@@ -142,12 +143,6 @@ public class PlayerMovement : MonoBehaviour
     public void OnMove(InputAction.CallbackContext context)
     {
         _MoveDir = context.ReadValue<Vector2>();
-
-        if (_Playing && _CanMove)
-        {
-            _Animator.SetFloat("inputX", Mathf.Round(_MoveDir.x));
-            _Animator.SetFloat("inputY", Mathf.Round(_MoveDir.y));
-        }
 
         if (_MoveDir.magnitude > 0.0f)
             _MoveInput = true;

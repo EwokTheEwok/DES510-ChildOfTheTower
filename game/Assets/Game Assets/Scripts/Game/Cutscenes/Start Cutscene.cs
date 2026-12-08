@@ -53,7 +53,7 @@ public class StartCutscene : MonoBehaviour
         if (_Active && !_Finished)
         {
             if (paused)
-                StopCoroutine(_IntroCoroutine);
+                StopAllCoroutines();
             else
                 StartCoroutine(_IntroCoroutine);
         }
@@ -84,72 +84,22 @@ public class StartCutscene : MonoBehaviour
 
         ///////////////////////////
         //Walk to block
-        animator.SetBool("isWalking", true);
-        animator.SetFloat("inputX", Mathf.Round(1));
-        animator.SetFloat("inputY", Mathf.Round(0));
-
-        while (true)
-        {
-            Vector3 newPosition = Vector3.MoveTowards(player.transform.position, _Waypoint1.transform.position, _WalkSpeed * Time.deltaTime);
-            Vector3 displacement = newPosition - player.transform.position;
-            displacement.y = -1f;
-            charControl.Move(displacement);
-
-            if (Vector3.Distance(player.transform.position, _Waypoint1.transform.position) < 2.5f)
-                break;
-
-            yield return null;
-        }
+        yield return StartCoroutine(ManualWalk(animator, charControl, player.transform, _Waypoint1.transform.position, 1));
 
         //Drop block
         _Block.transform.DOMove(_FallEndPosition.transform.position, _DropDuration);
 
-        while (true)
-        {
-            Vector3 newPosition = Vector3.MoveTowards(player.transform.position, _Waypoint2.transform.position, _WalkSpeed * Time.deltaTime);
-            Vector3 displacement = newPosition - player.transform.position;
-            displacement.y = -1f;
-            charControl.Move(displacement);
+        yield return StartCoroutine(ManualWalk(animator, charControl, player.transform, _Waypoint2.transform.position, 2));
 
-            if (Vector3.Distance(player.transform.position, _Waypoint2.transform.position) < 2.5f)
-                break;
-
-            yield return null;
-        }
-        animator.SetBool("isWalking", false);
         _BrickFall.Post(gameObject);
-        animator.SetFloat("inputX", Mathf.Round(0));
-        animator.SetFloat("inputY", Mathf.Round(0));
         //////////////////////////////////
 
         playerMovement.ManualJump();
         _PlayerJump.Post(gameObject);
         yield return new WaitForSeconds(2f);
 
-        animator.SetBool("isWalking", true);
-        animator.SetFloat("inputX", Mathf.Round(1));
-        animator.SetFloat("inputY", Mathf.Round(0));
-
-        float currentWalkSpeed = 0f;
-        while (true)
-        {
-            if (currentWalkSpeed <= _WalkSpeed)
-                currentWalkSpeed += _WalkSpeed / 100f;
-
-            Vector3 newPosition = Vector3.MoveTowards(player.transform.position, _Waypoint3.transform.position, currentWalkSpeed * Time.deltaTime);
-            Vector3 displacement = newPosition - player.transform.position;
-            displacement.y = -1f;
-            charControl.Move(displacement);
-
-            if (Vector3.Distance(player.transform.position, _Waypoint3.transform.position) < 2.5f)
-                break;
-
-            yield return null;
-        }
-
-        animator.SetBool("isWalking", false);
-        animator.SetFloat("inputX", Mathf.Round(0));
-        animator.SetFloat("inputY", Mathf.Round(0));
+        yield return StartCoroutine(ManualWalk(animator, charControl, player.transform, _Waypoint3.transform.position, 3));
+        
         yield return new WaitForSeconds(0.5f);
 
         _Block.SetActive(false);
@@ -168,6 +118,40 @@ public class StartCutscene : MonoBehaviour
         player.GetComponent<PlayerMovement>().CanControl(true);
 
         _Finished = true;
+    }
+
+    IEnumerator ManualWalk(Animator _animator, CharacterController _char, Transform _playerTransform, Vector3 _target, int index)
+    {
+        if (index == 1 || index == 3)
+        {
+            _animator.SetBool("isWalking", true);
+            _animator.SetFloat("inputX", Mathf.Round(1));
+            _animator.SetFloat("inputY", Mathf.Round(0));
+        }
+
+        float currentWalkSpeed = index == 3 ? 0f : _WalkSpeed;
+        while (true)
+        {
+            if (index == 3 && currentWalkSpeed <= _WalkSpeed)
+                currentWalkSpeed += _WalkSpeed / 100f;
+
+            Vector3 playerPos = _playerTransform.position;
+            Vector3 newPosition = Vector3.MoveTowards(playerPos, _target, currentWalkSpeed * Time.deltaTime);
+            Vector3 displacement = newPosition - playerPos;
+            displacement.y = -1f;
+            _char.Move(displacement);
+            if (Vector3.Distance(playerPos, _target) < 2.5f)
+                break;
+
+            yield return null;
+        }
+
+        if (index == 2 || index == 3)
+        {
+            _animator.SetBool("isWalking", false);
+            _animator.SetFloat("inputX", Mathf.Round(0));
+            _animator.SetFloat("inputY", Mathf.Round(0));
+        }
     }
 
     private void Start()

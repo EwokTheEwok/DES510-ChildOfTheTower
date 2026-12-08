@@ -33,6 +33,7 @@ public class PlayerCamera : MonoBehaviour
 
     bool _InsideTower = false;
     bool _BlockTargetActive = false;
+    bool _RotateOutside = false;
     GameObject _Player = null;
 
     Tweener _Tween;
@@ -74,7 +75,11 @@ public class PlayerCamera : MonoBehaviour
 
             if (!_IsCameraRotating)
             {   
-                if (_CameraMoveDir != 0f)
+                if (_RotateOutside)
+                {
+                    TweenCameraTarget();
+                }
+                else if (_CameraMoveDir != 0f)
                 {
                     if (!_RotationMode)
                         TweenCamera(_CameraMoveDir * _RotationDegreesOcta);
@@ -160,18 +165,14 @@ public class PlayerCamera : MonoBehaviour
         _RotationMode = false;
     }
 
-    float NearestEnd()
-    {
-        float differenceAngle = _CameraRotationY - _BlockRotationY;
-        float nearestAngle = Mathf.Round((differenceAngle / 90f) + 0.01f) * 90f;
-        return nearestAngle + _BlockRotationY;
-    }
-
     void TweenNearest()
     {
         _IsCameraRotating = true;
-        float endRotation = NearestEnd();
         _TweenRotation = _CCamera.transform.eulerAngles.y;
+        float differenceAngle = _CameraRotationY - _BlockRotationY;
+        float roundedDifferenceAngle = Mathf.Round((differenceAngle / 90f) + 0.01f) * 90f;
+        float nearestAngle = _BlockRotationY + roundedDifferenceAngle;
+        float endRotation = _TweenRotation + Mathf.DeltaAngle(_TweenRotation, nearestAngle);
         _Tween = DOTween.To(
             () => _TweenRotation,
             lambaRotation => {
@@ -196,24 +197,27 @@ public class PlayerCamera : MonoBehaviour
             _CamRotationDuration).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
     }
 
+    public void RotateOutside()
+    {
+        if (!_RotateOutside)
+            _RotateOutside = true;
+    }
     
-    public void TweenCameraTarget(Vector3 towerPosition)
+    public void TweenCameraTarget()
     {
         _IsCameraRotating = true;
 
-        Vector3 directionA = _Player.transform.position - towerPosition;
+        Vector3 directionA = _Player.transform.position - GameManager.Instance.TowerPivot;
         float playerTowerRotation = Mathf.Atan2(directionA.x, directionA.z) * Mathf.Rad2Deg + 180f;
-        float playerCameraRotation = _CCamera.transform.eulerAngles.y;
-        float deltaAngle = Mathf.DeltaAngle(playerCameraRotation, playerTowerRotation);
+        _TweenRotation = _CCamera.transform.eulerAngles.y;
+        float deltaAngle = Mathf.DeltaAngle(_TweenRotation, playerTowerRotation);
         float endRotation = _TweenRotation + deltaAngle;
+        float deltaSegmentCount = Mathf.Abs(Mathf.Round(deltaAngle / 45f));
+
         if (_RotationMode)
             endRotation = Mathf.Round(endRotation / 90f) * 90f;
         else
             endRotation = Mathf.Round(endRotation / 45f) * 45f;
-
-        float deltaSegmentCount = Mathf.Abs(Mathf.Round(deltaAngle / 45f));
-        //Debug.Log(deltaAngle + " " + deltaSegmentCount);
-
 
         DOTween.To(
             () => _TweenRotation,
@@ -222,7 +226,7 @@ public class PlayerCamera : MonoBehaviour
                 _CCamera.transform.eulerAngles = new Vector3(_CCamera.transform.eulerAngles.x, _TweenRotation, _CCamera.transform.eulerAngles.z);
             },
             endRotation,
-            _AutoRotationDuration * deltaSegmentCount).SetEase(_Ease).OnComplete(() => _IsCameraRotating = false);
+            _AutoRotationDuration * deltaSegmentCount).SetEase(_Ease).OnComplete(() => { _IsCameraRotating = false; _RotateOutside = false; });
     }
     
 

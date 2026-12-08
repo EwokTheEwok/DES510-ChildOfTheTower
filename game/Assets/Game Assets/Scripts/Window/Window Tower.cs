@@ -80,7 +80,7 @@ public class Tower : MonoBehaviour
             _TweenObject.Complete();
             _TweenObject = DOTween.To(() => _TransitionValue, x => _TransitionValue = x, 1f, _TweenDuration).SetEase(Ease.InOutSine);
 
-            GameManager.Instance.PlayerCamera.TweenCameraTarget(_Tower.transform.position);
+            GameManager.Instance.PlayerCamera.RotateOutside();
         }
     }
 } 
