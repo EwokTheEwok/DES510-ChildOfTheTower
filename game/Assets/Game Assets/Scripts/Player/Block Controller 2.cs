@@ -123,17 +123,21 @@ public class BlockController2 : MonoBehaviour
                 if (!_InputUndo)
                 {
                     _PlayerBlockUI.arrowPanel.SetActive(canControl);
+                    _PlayerBlockUI.circlePanel.SetActive(canControl);
+                    _PlayerBlockUI.shiftPanel.SetActive(canControl && !_InputSwapAxis);
                     _PlayerBlockUI.crossPanel.SetActive(!canControl);
-                    
                 }
                 else
                 {
                     _PlayerBlockUI.arrowPanel.SetActive(false);
+                    _PlayerBlockUI.shiftPanel.SetActive(false);
+                    _PlayerBlockUI.circlePanel.SetActive(false);
                     _PlayerBlockUI.crossPanel.SetActive(true);
                     
                 }
                 _AxisPlane.SetActive(!_InputUndo && canControl);
                 _PlayerBlockUI.crossPanel.transform.position = _Camera.WorldToScreenPoint(_Block.transform.position);
+                _PlayerBlockUI.basicPanel.transform.position = _Camera.WorldToScreenPoint(_Block.transform.position);
 
                 DisplayBubble();
                 UpdateControls(_Block.transform);
