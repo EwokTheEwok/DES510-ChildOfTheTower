@@ -127,7 +127,7 @@ public class PlayerBlockUI : MonoBehaviour {
     {
         crossPanel.SetActive(active);
         arrowPanel.SetActive(active);
-        playerPanel.SetActive(active);
+        _BlockTilePanel.SetActive(active);
     }
 
     public void StartFade()
