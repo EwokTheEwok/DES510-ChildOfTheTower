@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 
 public enum GameEventTypes
 {
+    Block,
     Fall,
     Checkpoint,
     Restart,
@@ -75,6 +76,9 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public UnityEvent<GameEventTypes> GameEvent = new();
     [HideInInspector] public UnityEvent<bool> PauseEvent = new();
 
+    //Flags
+    bool _BlockStart = false;
+
     IEnumerator _RestartCoroutine;
 
     private bool _Raining = false;
@@ -117,10 +121,12 @@ public class GameManager : MonoBehaviour
         _Player.name = "PLAYER";
         _CharaController = _Player.GetComponent<CharacterController>();
         _CharaController.enabled = false;
+
         Physics.Raycast(_Spawn.transform.position, Vector3.down, out RaycastHit hitinfo, 50f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         Vector3 newPosition = hitinfo.point;
         newPosition.y += _CharaController.height / 1.95f;
         _Player.transform.position = newPosition;
+
         _CharaController.enabled = true;
     }
     void Start()
@@ -195,7 +201,12 @@ public class GameManager : MonoBehaviour
         if (_CurrentCheckpoint != null)
             playerRestartPosition = _CurrentCheckpoint.GetComponent<Checkpoint>().RestartPosition();
         else
-            playerRestartPosition = _Spawn.transform.position;
+        {
+            Physics.Raycast(_Spawn.transform.position, Vector3.down, out RaycastHit hitinfo, 50f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            Vector3 newPosition = hitinfo.point;
+            newPosition.y += _CharaController.height / 1.95f;
+            playerRestartPosition = newPosition;
+        }
 
         Vector3 shadowRestartPosition = new (0.0f, playerRestartPosition.y + _ResetDistance, 0.0f);
         if (_ShadowInitialPosition.y > shadowRestartPosition.y)
@@ -259,5 +270,19 @@ public class GameManager : MonoBehaviour
     public float ShadowOceanDistance()
     {
         return _Player.transform.position.y - _ShadowOcean.transform.position.y;
+    }
+
+    public void InitialBlockStart()
+    {
+        if (!_BlockStart)
+        {
+            _BlockStart = true;
+            GameEvent?.Invoke(GameEventTypes.Block);
+        }
+    }
+
+    public bool InitialBlockCheck()
+    {
+        return _BlockStart;
     }
 }

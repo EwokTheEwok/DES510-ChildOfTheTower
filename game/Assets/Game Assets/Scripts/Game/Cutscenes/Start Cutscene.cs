@@ -118,6 +118,7 @@ public class StartCutscene : MonoBehaviour
         player.GetComponent<PlayerMovement>().CanControl(true);
 
         _Finished = true;
+        GameManager.Instance.InitialBlockStart();
     }
 
     IEnumerator ManualWalk(Animator _animator, CharacterController _char, Transform _playerTransform, Vector3 _target, int index)
