@@ -77,6 +77,7 @@ public class StartCutscene : MonoBehaviour
         //Teleport player to start waypoint
         playerMovement.Teleport(_Waypoint0.transform.position);
         playerMovement.CanMove(false);
+        playerMovement.CanControl(false);
 
         //Unfade
         _BlackScreen.CrossFadeAlpha(0f, _FadeDuration, true);
@@ -115,7 +116,7 @@ public class StartCutscene : MonoBehaviour
         _BlackScreen.CrossFadeAlpha(0f, _FadeDuration, true);
         yield return new WaitForSeconds(_FadeDuration);
         playerMovement.CanMove(true);
-        player.GetComponent<PlayerMovement>().CanControl(true);
+        playerMovement.CanControl(true);
 
         _Finished = true;
         GameManager.Instance.InitialBlockStart();

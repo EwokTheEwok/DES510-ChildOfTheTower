@@ -285,4 +285,11 @@ public class GameManager : MonoBehaviour
     {
         return _BlockStart;
     }
+
+    public void LightOcean()
+    {
+        Renderer oceanRenderer = _ShadowOcean.GetComponent<Renderer>();
+        oceanRenderer.material.color = Color.white;
+        _ShadowOcean.transform.position = _ShadowInitialPosition;
+    }
 }
