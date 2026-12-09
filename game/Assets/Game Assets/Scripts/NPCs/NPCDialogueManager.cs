@@ -206,12 +206,12 @@ public class NPCDialogueManager : MonoBehaviour
 
                     if (Input.GetKey(KeyCode.Return))
                     {
-                        Debug.Log("skipping");
+                        //Debug.Log("skipping");
                         yield return new WaitForSeconds(SkipSpeed);
                     }
                     else
                     {
-                        Debug.Log("skipping?");
+                        //Debug.Log("skipping?");
                         yield return new WaitForSeconds(TypeSpeed);
                     }
                 }
