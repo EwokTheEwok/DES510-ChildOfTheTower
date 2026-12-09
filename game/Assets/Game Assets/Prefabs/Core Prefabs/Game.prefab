@@ -64,86 +64,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6627068362093165407}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1920205118397734901
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3368910262048762959}
-  - component: {fileID: 866492010313619430}
-  - component: {fileID: 6029596449364133864}
-  - component: {fileID: 8671720255476842858}
-  m_Layer: 12
-  m_Name: Tower Collider
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3368910262048762959
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920205118397734901}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.50000006, y: 0.49999997, z: -0.50000006, w: 0.49999997}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.014959999, y: 0.014959999, z: 2.54908}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6627068362093165407}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &866492010313619430
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920205118397734901}
-  m_Mesh: {fileID: -629719859055844128, guid: ce4650362e9a17d448025b7b172cf948, type: 3}
---- !u!64 &6029596449364133864
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920205118397734901}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -629719859055844128, guid: ce4650362e9a17d448025b7b172cf948, type: 3}
---- !u!114 &8671720255476842858
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920205118397734901}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 914a56988097320499ec87a6594fbe04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WindowTower
-  _SmoothTime: 0.5
-  InsideEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &2053270882228459285
 GameObject:
   m_ObjectHideFlags: 0
@@ -5004,8 +4924,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2499161996501571985}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.5, y: -6.1099997, z: 109.509995}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.1079426, y: 206.49, z: 15.343033}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5036,13 +4956,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3784680445263632115}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.61908, y: 3.60444, z: -62.50184}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9133054246787956018}
-  - {fileID: 3368910262048762959}
+  - {fileID: 3610845116118528322}
   - {fileID: 2241738864520829318}
   - {fileID: 5866192688523606825}
   - {fileID: 7064950753605095052}
@@ -5062,7 +4982,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   _CheckpointTag: Checkpoint
   _Spawn: {fileID: 2499161996501571985}
-  _TowerCollider: {fileID: 1920205118397734901}
+  _TowerCollider: {fileID: 7493472272314505436}
   _ShadowOcean: {fileID: 3833904350821634884}
   _MinSpeed: 0.25
   _MaxSpeed: 10
@@ -5073,7 +4993,8 @@ MonoBehaviour:
   _RainEmitter: {fileID: 2053270882228459285}
   _PlayerPrefab: {fileID: 2435213661175931643, guid: e77693b96149e814e8c9caf86a739198, type: 3}
   _Blocks: {fileID: 1415352229759562689}
-  _UI: {fileID: 0}
+  _UIName: UI
+  _SoundName: Sound
   GameEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -5293,3 +5214,84 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -629719859055844128, guid: ce4650362e9a17d448025b7b172cf948, type: 3}
+--- !u!1 &7493472272314505436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3610845116118528322}
+  - component: {fileID: 1409868823202167791}
+  - component: {fileID: 4824724611782319237}
+  - component: {fileID: 4988549829443222376}
+  m_Layer: 12
+  m_Name: Tower Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3610845116118528322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7493472272314505436}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -19.2396, z: 0}
+  m_LocalScale: {x: 0.99, y: 4.792715, z: 0.99}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6627068362093165407}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1409868823202167791
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7493472272314505436}
+  m_Mesh: {fileID: -8293202290215099423, guid: 08ccee88fc8e16b43bf821130268451e, type: 3}
+--- !u!64 &4824724611782319237
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7493472272314505436}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8293202290215099423, guid: 08ccee88fc8e16b43bf821130268451e, type: 3}
+--- !u!114 &4988549829443222376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7493472272314505436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 914a56988097320499ec87a6594fbe04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WindowTower
+  _SmoothTime: 0.5
+  _PlayerTowerRotation: 0
+  InsideEvent:
+    m_PersistentCalls:
+      m_Calls: []
