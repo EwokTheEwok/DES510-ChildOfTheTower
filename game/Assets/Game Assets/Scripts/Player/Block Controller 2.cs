@@ -673,4 +673,12 @@ public class BlockController2 : MonoBehaviour
         _BlockLimit = _limit;
         _PlayerBlockUI.SetLimit(_limit);
     }
+
+    public Vector3 ActiveBlockPosition()
+    {
+        if (_Active)
+            return _Block.transform.position;
+        else
+            return Vector3.zero;
+    }
 }

@@ -25,11 +25,12 @@ public class BrickDialogue : MonoBehaviour
 
     [HideInInspector] public UnityEvent<GameObject, BlockDialogueType> BlockDialogueEvent = new();
 
+    bool _CanTalk = true;
     private bool _IsRandomTalking = false;
     private bool _IsTargetedTalking = false;
     private bool _IsRestartTalking = false;
     private bool _IsInsideTargetedCollider = false;
-    private bool _NearNPC;
+    //private bool _NearNPC;
 
     [Header("Brick Box Parameters")]
     public bool _BlockActive;
@@ -51,7 +52,7 @@ public class BrickDialogue : MonoBehaviour
     {
         GameManager.Instance.Player.GetComponentInChildren<PlayerDialogueTrigger>().BlockDialogueEvent.AddListener(TargetedActivate);
         GameManager.Instance.Player.GetComponentInChildren<PlayerDialogueTrigger>().NPCDialogueEvent.AddListener(NPCActivated);
-        GameManager.Instance.GameEvent.AddListener(OnRestart);
+        GameManager.Instance.GameEvent.AddListener(OnGameEvent);
 
         _BlockController = GameManager.Instance.Player.GetComponent<BlockController2>();
         _BlockSpriteRenderer = GameManager.Instance.Player.transform.Find("Player Sprites").Find("Block Sprite").GetComponent<SpriteRenderer>();
@@ -66,9 +67,11 @@ public class BrickDialogue : MonoBehaviour
 
     private void Update()
     {
-        _DialogueTransform.position = Camera.main.WorldToScreenPoint(_PlayerTransform.position + new Vector3(0, _Height, 0));
-
-        DisplayBrickSprite();
+        _BlockActive = _BlockController.IsBlockActive();
+        if (_BlockActive)
+            _DialogueTransform.position = Camera.main.WorldToScreenPoint(_BlockController.ActiveBlockPosition() + new Vector3(0, _Height, 0));
+        else
+            _DialogueTransform.position = Camera.main.WorldToScreenPoint(_PlayerTransform.position + new Vector3(0, _Height, 0));
     }
 
     void LoadDialogue()
@@ -116,48 +119,36 @@ public class BrickDialogue : MonoBehaviour
         }
     }
 
-    private void DisplayBrickSprite()
-    {
-
-        _BlockActive = _BlockController.IsBlockActive();
-
-        if (_BlockActive == true || !_BlockSpriteRenderer.enabled)
-        {
-            StopTalking();
-        }
-        else if (_BlockActive == false && !_IsRandomTalking && !_IsTargetedTalking && !_IsRestartTalking && !_NearNPC)
-        {
-            _RandomDialogueCoroutine = RandomDialogue();
-            StartCoroutine(_RandomDialogueCoroutine);
-        }
-    }
 
     private IEnumerator RandomDialogue()
     {
         _IsRandomTalking = true;
-        _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 25.0f);
-        yield return new WaitForSeconds(_BetweenLineDelay);
-
-        while (true)
+        while (_IsRandomTalking)
         {
-
-            _BrickContainer.SetActive(true);
-            _BrickText.text = "";
-
-            int lineIndex = UnityEngine.Random.Range(0, _RandomDialogue.Count);
-            BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Random);
-
-            foreach (char c in _RandomDialogue[lineIndex])
+            if (_CanTalk)
             {
-                _BrickText.text += c;
-                yield return new WaitForSeconds(_TypeSpeed);
+                _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 25.0f);
+                yield return new WaitForSeconds(_BetweenLineDelay);
+
+                _BrickContainer.SetActive(true);
+                _BrickText.text = "";
+
+                int lineIndex = UnityEngine.Random.Range(0, _RandomDialogue.Count);
+                BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Random);
+
+                foreach (char c in _RandomDialogue[lineIndex])
+                {
+                    _BrickText.text += c;
+                    yield return new WaitForSeconds(_TypeSpeed);
+                }
+
+                yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
+
+                _BrickContainer.SetActive(false);
+                _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 25.0f);
+                yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
             }
-
-            yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
-
-            _BrickContainer.SetActive(false);
-            _BetweenLineDelay = UnityEngine.Random.Range(10.0f, 25.0f);
-            yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
+            yield return null;
         }
     }
 
@@ -174,24 +165,29 @@ public class BrickDialogue : MonoBehaviour
 
         while (_IsInsideTargetedCollider)
         {
-            _BrickContainer.SetActive(true);
-            _BrickText.text = "";
-
-            foreach (char c in _TargetedDialogue[index])
+            if (_CanTalk)
             {
-                _BrickText.text += c;
-                yield return new WaitForSeconds(_TypeSpeed);
+                _BrickContainer.SetActive(true);
+                _BrickText.text = "";
+
+                foreach (char c in _TargetedDialogue[index])
+                {
+                    _BrickText.text += c;
+                    yield return new WaitForSeconds(_TypeSpeed);
+                }
+
+                yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
+
+                _BrickContainer.SetActive(false);
+                _BetweenLineDelay = UnityEngine.Random.Range(5.0f, 10.0f);
+                yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
             }
-
-            yield return new WaitForSeconds(Mathf.Abs(_DisplayDelay));
-
-            _BrickContainer.SetActive(false);
-            _BetweenLineDelay = UnityEngine.Random.Range(5.0f, 10.0f);
-            yield return new WaitForSeconds(Mathf.Abs(_BetweenLineDelay));
+            yield return null;
         }
 
-        Debug.Log("blah");
         _IsTargetedTalking = false;
+        _RandomDialogueCoroutine = RandomDialogue();
+        StartCoroutine(_RandomDialogueCoroutine);
     }
 
     private IEnumerator RestartDialogue(int index)
@@ -212,9 +208,11 @@ public class BrickDialogue : MonoBehaviour
         _BrickContainer.SetActive(false);
 
         _IsRestartTalking = false;
+        _RandomDialogueCoroutine = RandomDialogue();
+        StartCoroutine(_RandomDialogueCoroutine);
     }
 
-    private void StopTalking()
+    private void ForceStopTalking()
     {
         if (_RandomDialogueCoroutine != null)
             StopCoroutine(_RandomDialogueCoroutine);
@@ -238,13 +236,13 @@ public class BrickDialogue : MonoBehaviour
             if (_CurrentDialogueIndex != _index)
             {
                 _CurrentDialogueIndex = _index;
-                StopTalking();
+                ForceStopTalking();
             }
 
 
             if (!_IsTargetedTalking)
             {
-                StopTalking();
+                ForceStopTalking();
                 switch (_index)
                 {
                     case 0:
@@ -273,9 +271,10 @@ public class BrickDialogue : MonoBehaviour
 
     void NPCActivated(GameObject _obj, bool _enter, int _index)
     {
-        _NearNPC = _enter;
         if (_enter)
-            StopTalking();
+            _CanTalk = false;//ForceStopTalking();
+        else
+            _CanTalk = true;
     }
 
     /*
@@ -321,13 +320,22 @@ public class BrickDialogue : MonoBehaviour
     }
     */
 
-    private void OnRestart(GameEventTypes _type)
+    private void OnGameEvent(GameEventTypes _type)
     {
         if (_type == GameEventTypes.Restart)
         {
-            StopTalking();
-            _RestartBrickCoroutine = RestartDialogue(UnityEngine.Random.Range(4, 7));
-            StartCoroutine(_RestartBrickCoroutine);
+            ForceStopTalking();
+            if (GameManager.Instance.InitialBlockCheck())
+            {
+                _RestartBrickCoroutine = RestartDialogue(UnityEngine.Random.Range(4, 7));
+                StartCoroutine(_RestartBrickCoroutine);
+            }
+        }
+        else if (_type == GameEventTypes.Block)
+        {
+            _CanTalk = true;
+            _RandomDialogueCoroutine = RandomDialogue();
+            StartCoroutine(_RandomDialogueCoroutine);
         }
     }
 }
