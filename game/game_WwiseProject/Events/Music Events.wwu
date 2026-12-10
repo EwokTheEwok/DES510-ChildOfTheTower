@@ -216,14 +216,17 @@
 				</Event>
 				<Event Name="StopAll_EndofLevel" ID="{4E2D03AD-3D45-4D8A-8D4D-551C4EF057FD}">
 					<ChildrenList>
-						<Action Name="" ID="{E0CC1ADE-EDC7-46FF-A5CB-F4AED95ABAEA}" ShortID="409484359">
+						<Action Name="" ID="{B164157A-0E87-4905-907E-D54E5ECA01AC}" ShortID="465799638">
 							<PropertyList>
-								<Property Name="ActionType" Type="int16" Value="3"/>
-								<Property Name="FadeOutCurve" Type="int16" Value="5"/>
+								<Property Name="ActionType" Type="int16" Value="2"/>
 								<Property Name="FadeTime" Type="Real64" Value="5"/>
 								<Property Name="Scope" Type="int16" Value="1"/>
 							</PropertyList>
-							<ReferenceList/>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Music" ID="{02E380AC-3A1C-4EF2-8D9F-075879842A3F}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+								</Reference>
+							</ReferenceList>
 						</Action>
 					</ChildrenList>
 				</Event>

@@ -4915,6 +4915,190 @@
 								</RandomSequenceContainer>
 							</ChildrenList>
 						</PropertyContainer>
+						<PropertyContainer Name="EndingCutscene" ID="{C3B785EF-8A18-483E-A735-8AF73DB784B3}" ShortID="601400780">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{384F03D1-5CD6-4CBA-86BA-F4EA2C94A23D}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Cutscene Audio" ID="{2713B246-2302-4761-A201-FC4A7FF01824}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<RandomSequenceContainer Name="Rumble" ID="{317E7F55-7E92-41E4-8094-4548BD1654DF}" ShortID="1048100561">
+									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="RandomOrSequence" Type="int16" Value="0"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>8</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{384F03D1-5CD6-4CBA-86BA-F4EA2C94A23D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Reverb Aux Busses" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="sfx_bigbrickreverse_rumble_001" ID="{1D78EDCF-F340-4407-959E-DEDA6DDAC918}" ShortID="1064508799">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{384F03D1-5CD6-4CBA-86BA-F4EA2C94A23D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Reverb Aux Busses" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sfx_bigbrickreverse_rumble_001" ID="{CBC33C8C-FB6F-4DEF-A75F-B8CFD3FB76B6}">
+													<Language>SFX</Language>
+													<AudioFile>sfx_bigbrickreverse_rumble_001.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="292193588"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sfx_bigbrickreverse_rumble_001" ID="{CBC33C8C-FB6F-4DEF-A75F-B8CFD3FB76B6}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<EffectSlot Name="" ID="{C917C391-9149-4EC4-9192-79B28B61E7FC}" ShortID="335326327">
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Parametric EQ (Custom)" ID="{4C7174CE-B521-4AD2-91CA-583852A12473}" ShortID="769716353" PluginName="Wwise Parametric EQ" CompanyID="0" PluginID="105" PluginType="3">
+																<PropertyList>
+																	<Property Name="FilterTypeBand3" Type="int32" Value="0"/>
+																	<Property Name="FilterTypeBand4" Type="int32" Value="1"/>
+																	<Property Name="FrequencyBand1" Type="Real32" Value="189.5072"/>
+																	<Property Name="FrequencyBand2" Type="Real32" Value="522.4579"/>
+																	<Property Name="FrequencyBand3" Type="Real32" Value="3280.376"/>
+																	<Property Name="FrequencyBand4" Type="Real32" Value="30.62925"/>
+																	<Property Name="GainBand1" Type="Real32" Value="13.53846"/>
+																	<Property Name="GainBand2" Type="Real32" Value="3.538461"/>
+																	<Property Name="GainBand3" Type="Real32" Value="-13.69231"/>
+																	<Property Name="NumBands" Type="int32" Value="4"/>
+																	<Property Name="OnOffBand3" Type="bool" Value="True"/>
+																	<Property Name="OnOffBand4" Type="bool" Value="True"/>
+																	<Property Name="RolloffRateBand4" Type="int32" Value="36"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+											<EffectSlot Name="" ID="{EBA9E3A4-8172-4EEB-A2ED-0C9AA3E04AD1}" ShortID="6656506">
+												<ReferenceList>
+													<Reference Name="Effect">
+														<Custom>
+															<Effect Name="Pitch Shifter (Custom)" ID="{4B8D4977-E2A8-48DC-8381-58A42212E0F1}" ShortID="918052908" PluginName="Wwise Pitch Shifter" CompanyID="0" PluginID="136" PluginType="3">
+																<PropertyList>
+																	<Property Name="Pitch" Type="Real32" Value="-500"/>
+																	<Property Name="ProcessLFE" Type="bool" Value="True"/>
+																</PropertyList>
+															</Effect>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</EffectSlot>
+										</ObjectList>
+										<ObjectList Name="Playlist">
+											<PluginInnerObject Name="" ID="{2A2F2D3D-C945-46C5-800B-99EA1C77C43B}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+												<ReferenceList>
+													<Reference Name="PlaylistObject">
+														<ObjectRef Name="sfx_bigbrickreverse_rumble_001" ID="{1D78EDCF-F340-4407-959E-DEDA6DDAC918}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+													</Reference>
+												</ReferenceList>
+											</PluginInnerObject>
+										</ObjectList>
+									</ObjectLists>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="BrickPlace" ID="{FA3420BB-F78C-47ED-9486-BBF6F4DC71F9}" ShortID="776583246">
+									<PropertyList>
+										<Property Name="3DPosition" Type="int16" Value="1"/>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+										<Property Name="RandomOrSequence" Type="int16" Value="0"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{384F03D1-5CD6-4CBA-86BA-F4EA2C94A23D}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Reverb Aux Busses" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="sfx_brickplace_001_002" ID="{FA3F1431-86E8-410B-AC0C-9EBFE1E3623F}" ShortID="396644082">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>2</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{384F03D1-5CD6-4CBA-86BA-F4EA2C94A23D}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Cutscene Audio" ID="{2713B246-2302-4761-A201-FC4A7FF01824}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sfx_brickplace_001_002" ID="{C2119C31-D773-4983-B578-510250808934}">
+													<Language>SFX</Language>
+													<AudioFile>sfx_brickplace_001_002.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="817585313"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sfx_brickplace_001_002" ID="{C2119C31-D773-4983-B578-510250808934}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<PositioningInfo>
+										<Position Name="" ID="{7A2F5F21-927D-4E2A-B27C-1E2BC3183AE4}">
+											<ChildrenList>
+												<Path2D Name="BrickPlace_Path" ID="{07921066-6A8C-47EB-B3ED-86135428934A}">
+													<PointList>
+														<Point>
+															<XPos>4.56853</XPos>
+															<YPos>16.10169</YPos>
+															<Flags>12</Flags>
+															<Time>0</Time>
+														</Point>
+													</PointList>
+												</Path2D>
+											</ChildrenList>
+										</Position>
+									</PositioningInfo>
+									<ObjectLists>
+										<ObjectList Name="Playlist">
+											<PluginInnerObject Name="" ID="{924ECBC6-FE48-4448-B47D-4AA1337B0C5D}" PluginName="PlaylistSlot" CompanyID="0" PluginID="86">
+												<ReferenceList>
+													<Reference Name="PlaylistObject">
+														<ObjectRef Name="sfx_brickplace_001_002" ID="{FA3F1431-86E8-410B-AC0C-9EBFE1E3623F}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+													</Reference>
+												</ReferenceList>
+											</PluginInnerObject>
+										</ObjectList>
+									</ObjectLists>
+								</RandomSequenceContainer>
+							</ChildrenList>
+						</PropertyContainer>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

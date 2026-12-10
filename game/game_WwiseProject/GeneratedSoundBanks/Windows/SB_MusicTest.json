@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{78925537-2F61-4D79-829C-D531D5A2A024}",
     "Language": "SFX",
-    "Hash": "{A46A3977-04DA-B3D1-8E59-052BE6D4FA86}",
+    "Hash": "{36DB7E1E-BDB3-AD6C-8C27-BDE64597A561}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SB_MusicTest",
     "ShortName": "SB_MusicTest",
     "Path": "SB_MusicTest.bnk",
@@ -1644,6 +1644,14 @@
        "LibId": "6881283"
       },
       {
+       "Id": "769716353",
+       "Name": "Parametric EQ (Custom)",
+       "ObjectPath": "\\Containers\\SFX\\CutsceneAudio\\EndingCutscene\\Rumble\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
+       "GUID": "{4C7174CE-B521-4AD2-91CA-583852A12473}",
+       "LibName": "Wwise Parametric EQ",
+       "LibId": "6881283"
+      },
+      {
        "Id": "816176774",
        "Name": "Parametric EQ (Custom)",
        "ObjectPath": "\\Containers\\SFX\\CutsceneAudio\\RevealCutscene\\Rumble\\[Effect Slot [0]: (Parametric EQ)]\\Parametric EQ (Custom)",
@@ -1659,6 +1667,14 @@
        "Color": "13",
        "LibName": "Wwise Silence",
        "LibId": "6619138"
+      },
+      {
+       "Id": "918052908",
+       "Name": "Pitch Shifter (Custom)",
+       "ObjectPath": "\\Containers\\SFX\\CutsceneAudio\\EndingCutscene\\Rumble\\[Effect Slot [1]: (Pitch Shifter)]\\Pitch Shifter (Custom)",
+       "GUID": "{4B8D4977-E2A8-48DC-8381-58A42212E0F1}",
+       "LibName": "Wwise Pitch Shifter",
+       "LibId": "8912899"
       }
      ]
     },
@@ -7713,6 +7729,197 @@
       ]
      },
      {
+      "Id": "649172896",
+      "Name": "Cutscene_Ending_BlockGlow",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Ending\\Cutscene_Ending_BlockGlow",
+      "GUID": "{0681402B-8834-4262-9C8F-8D31EC0C3C5B}",
+      "Color": "13",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     },
+     {
+      "Id": "1215452248",
+      "Name": "Cutscene_Ending_BlockPlace",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Ending\\Cutscene_Ending_BlockPlace",
+      "GUID": "{14EF5970-7660-488A-8B75-2CD37FF70643}",
+      "Color": "13",
+      "DurationType": "OneShot",
+      "DurationMin": "1",
+      "DurationMax": "1",
+      "MediaRefs": [
+       {
+        "Id": "817585313"
+       }
+      ]
+     },
+     {
+      "Id": "826884227",
+      "Name": "Cutscene_Ending_MusicStart",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Ending\\Cutscene_Ending_MusicStart",
+      "GUID": "{E5B5C61D-09AC-4FB2-8BD4-52B3942B84EF}",
+      "Color": "13",
+      "DurationType": "Infinite",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331490",
+         "GUID": "{863C7175-F5DA-4DC0-B5C4-53BC5F074DDB}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "797308141"
+         }
+        ],
+        "Children": [
+         {
+          "SwitchValue": {
+           "GroupType": "State",
+           "GroupId": "4257138351",
+           "Id": "1125500713",
+           "GUID": "{9505323B-7767-41A2-A7C4-50A4C81FBE95}"
+          },
+          "MediaRefs": [
+           {
+            "Id": "220746774"
+           }
+          ]
+         },
+         {
+          "SwitchValue": {
+           "GroupType": "State",
+           "GroupId": "4257138351",
+           "Id": "1257464028",
+           "GUID": "{44EEFD56-F979-4D14-B3FC-6410C4CA368A}"
+          },
+          "MediaRefs": [
+           {
+            "Id": "51018325"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331489",
+         "GUID": "{9FC27A63-68FE-47C0-BA0E-77310CA275B5}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "554800566"
+         },
+         {
+          "Id": "892562092"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "3705726509",
+         "GUID": "{A01550EB-2FD7-4CEB-A4B2-319EECF206DA}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "999715590"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331488",
+         "GUID": "{E3F8CBF0-7A13-49BF-B957-A8DDC7832151}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "778946377"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "2782712965",
+         "Id": "141331495",
+         "GUID": "{616BC274-61E1-4F64-8776-A9C822D71FF7}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "737221386"
+         }
+        ]
+       }
+      ],
+      "ActionSetState": [
+       {
+        "GroupId": "2782712965",
+        "Id": "141331490",
+        "Name": "Lvl1",
+        "ObjectPath": "\\States\\Default Work Unit\\Level\\Lvl1",
+        "GUID": "{863C7175-F5DA-4DC0-B5C4-53BC5F074DDB}"
+       },
+       {
+        "GroupId": "4257138351",
+        "Id": "1125500713",
+        "Name": "Intro",
+        "ObjectPath": "\\States\\Default Work Unit\\MusicState_Level1\\Intro",
+        "GUID": "{9505323B-7767-41A2-A7C4-50A4C81FBE95}"
+       }
+      ]
+     },
+     {
+      "Id": "3729126684",
+      "Name": "Cutscene_Ending_MusicTransition",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Ending\\Cutscene_Ending_MusicTransition",
+      "GUID": "{121DC913-6B60-4344-BC4C-A9E3EAF2F703}",
+      "Color": "13",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0",
+      "ActionSetState": [
+       {
+        "GroupId": "4257138351",
+        "Id": "1257464028",
+        "Name": "MainLoop",
+        "ObjectPath": "\\States\\Default Work Unit\\MusicState_Level1\\MainLoop",
+        "GUID": "{44EEFD56-F979-4D14-B3FC-6410C4CA368A}"
+       }
+      ]
+     },
+     {
+      "Id": "1649635455",
+      "Name": "Cutscene_Ending_Rumble",
+      "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Ending\\Cutscene_Ending_Rumble",
+      "GUID": "{A393D70C-A1A6-47CC-809D-9EB54639A3B5}",
+      "Color": "13",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "292193588"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "769716353"
+        },
+        {
+         "Id": "918052908"
+        }
+       ]
+      }
+     },
+     {
       "Id": "2359885264",
       "Name": "Cutscene_Jump",
       "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Intro\\Cutscene_Jump",
@@ -11875,6 +12082,6 @@
     ]
    }
   ],
-  "FileHash": "{9A28F04A-3E6A-4F4E-D466-C1A4944A0684}"
+  "FileHash": "{5C49D676-7A22-5A89-6099-A9A64668E543}"
  }
 }
