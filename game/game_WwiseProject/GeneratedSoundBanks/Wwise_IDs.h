@@ -88,6 +88,7 @@ namespace AK
         static const AkUniqueID PLAY_MARGARET_RANDOM = 4077510075U;
         static const AkUniqueID PLAY_PETER = 3201150064U;
         static const AkUniqueID PLAY_PETER_IDLE = 3365647529U;
+        static const AkUniqueID PLAY_SHADOWRUMBLE = 3757528289U;
         static const AkUniqueID PLAY_SHADOWS = 3234418437U;
         static const AkUniqueID PLAY_THOMAS = 3273402534U;
         static const AkUniqueID PLAY_THOMAS_IDLE = 3493479751U;
