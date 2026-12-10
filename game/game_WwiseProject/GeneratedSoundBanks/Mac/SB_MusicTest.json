@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{78925537-2F61-4D79-829C-D531D5A2A024}",
     "Language": "SFX",
-    "Hash": "{36DB7E1E-BDB3-AD6C-8C27-BDE64597A561}",
+    "Hash": "{43A706B6-4716-D5A2-BFA1-6A5D43B4EE24}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\SB_MusicTest",
     "ShortName": "SB_MusicTest",
     "Path": "SB_MusicTest.bnk",
@@ -1206,6 +1206,14 @@
       "Location": "Memory",
       "ShortName": "sfx_vo_brick_targeted_001.wav",
       "CachePath": "B3/{B3F2CA45-193B-328E-2B99-5BA0354A5B0C}.wem"
+     },
+     {
+      "Id": "821432311",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "sfx_brickglow_001.wav",
+      "CachePath": "CA/{CAEA765D-ABAB-2D18-C33C-9D1983A894BE}.wem"
      },
      {
       "Id": "823717908",
@@ -7734,10 +7742,14 @@
       "ObjectPath": "\\Events\\SFX Events\\CutsceneEvents\\Ending\\Cutscene_Ending_BlockGlow",
       "GUID": "{0681402B-8834-4262-9C8F-8D31EC0C3C5B}",
       "Color": "13",
-      "MaxAttenuation": "0",
       "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMin": "21.386667",
+      "DurationMax": "21.386667",
+      "MediaRefs": [
+       {
+        "Id": "821432311"
+       }
+      ]
      },
      {
       "Id": "1215452248",
@@ -12082,6 +12094,6 @@
     ]
    }
   ],
-  "FileHash": "{A3279DF8-1B0F-FAA2-3B57-D5A49B5C4C04}"
+  "FileHash": "{FF8681E6-8B22-1518-D618-6BBD1FE22958}"
  }
 }

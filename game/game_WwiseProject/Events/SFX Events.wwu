@@ -1254,7 +1254,17 @@
 										</Action>
 									</ChildrenList>
 								</Event>
-								<Event Name="Cutscene_Ending_BlockGlow" ID="{0681402B-8834-4262-9C8F-8D31EC0C3C5B}"/>
+								<Event Name="Cutscene_Ending_BlockGlow" ID="{0681402B-8834-4262-9C8F-8D31EC0C3C5B}">
+									<ChildrenList>
+										<Action Name="" ID="{2AD9D138-4A8F-4029-8F48-7D83FB7245E1}" ShortID="832658632">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BrickGlow" ID="{55192A3E-D4D8-478D-BDB3-B694E7831E47}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
 							</ChildrenList>
 						</Folder>
 					</ChildrenList>
