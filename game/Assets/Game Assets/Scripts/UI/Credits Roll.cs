@@ -7,7 +7,6 @@ public class CreditsRoll : MonoBehaviour
     public SceneFade sceneFade;
 
     [SerializeField] private float SceneFadeDuration;
-    [SerializeField] private TMP_Text TheEnd;
     [SerializeField] private TMP_Text ThankYou;
     [SerializeField] private GameObject Credits;
     [SerializeField] private GameObject FinalScreen;
@@ -21,12 +20,6 @@ public class CreditsRoll : MonoBehaviour
     private IEnumerator credits()
     {
         yield return new WaitForSeconds(3);
-        yield return sceneFade.FadeOutCoroutine(SceneFadeDuration);
-        TheEnd.gameObject.SetActive(false);
-        ThankYou.gameObject.SetActive(true);
-        yield return sceneFade.FadeInCoroutine(SceneFadeDuration);
-
-        yield return new WaitForSeconds(2);
         yield return sceneFade.FadeOutCoroutine(SceneFadeDuration);
         ThankYou.gameObject.SetActive(false);
         Credits.SetActive(true);
