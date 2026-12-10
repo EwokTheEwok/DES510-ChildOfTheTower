@@ -18,7 +18,7 @@ public class Tower : MonoBehaviour
 
     bool _Active = false;
 
-    [SerializeField] float _PlayerTowerRotation = 0f;
+    //[SerializeField] float _PlayerTowerRotation = 0f;
 
     [Header("Events")]
     [HideInInspector] public UnityEvent<bool> InsideEvent = new();

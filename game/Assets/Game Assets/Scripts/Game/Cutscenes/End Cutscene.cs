@@ -1,14 +1,14 @@
 using DG.Tweening;
 using System.Collections;
 using Unity.Cinemachine;
-using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class EndCutscene : MonoBehaviour
 {
     bool _Active = false;
-    bool _Finished = false;
+    bool _CanPlaceBlock = false;
 
     [Header("Scene Switch")]
     [SerializeField] private SceneSwitch sceneSwitch;
@@ -29,10 +29,10 @@ public class EndCutscene : MonoBehaviour
     [SerializeField] GameObject _Waypoint0;
     [SerializeField] GameObject _Waypoint1;
 
-    [Header("Block")]
+    [Header("Extra")]
     [SerializeField] GameObject _Block;
-
-    [Header("Aspire")]
+    [SerializeField] GameObject _Stars;
+    [SerializeField] GameObject _Place;
     [SerializeField] GameObject _AspireTitle;
 
     [Header("Audio")]
@@ -57,19 +57,10 @@ public class EndCutscene : MonoBehaviour
         }
     }
 
-    void OnPause(bool paused)
-    {
-        if (_Active && !_Finished)
-        {
-            if (paused)
-                StopAllCoroutines();
-            else
-                StartCoroutine(_EndCoroutine);
-        }
-    }
-
     private IEnumerator PlayCutscene()
     {
+        GameManager.Instance.CanPause = false;
+        GameManager.Instance.Ending = true;
         GameObject player = GameManager.Instance.Player;
         PlayerMovement playerMovement = player.GetComponent<PlayerMovement>();
         CharacterController charControl = player.GetComponent<CharacterController>();
@@ -87,6 +78,7 @@ public class EndCutscene : MonoBehaviour
         //Swap to camera
         _CinemachineCamera1.gameObject.SetActive(true);
         Camera.main.backgroundColor = Color.black;
+        _Stars.SetActive(true);
 
         //Teleport player to start waypoint
         playerMovement.Teleport(_Waypoint0.transform.position);
@@ -101,7 +93,13 @@ public class EndCutscene : MonoBehaviour
         //Walk to pedastal
         yield return StartCoroutine(ManualWalk(animator, charControl, player.transform, _Waypoint1.transform.position));
 
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
+
+        _Place.SetActive(true);
+        _CanPlaceBlock = true;
+        StopAllCoroutines();
+
+        yield return new WaitForSeconds(0.5f);
 
         playerMovement.ManualJump();
         yield return new WaitForSeconds(0.25f);
@@ -150,7 +148,7 @@ public class EndCutscene : MonoBehaviour
         _AspireTitle.SetActive(true);
         Shader.SetGlobalInteger("_Tower_Active_Color", 1);
         Shader.SetGlobalVector("_Tower_Color", new Vector4(1f, 1f, 1f, 1f));
-        //GameManager.Instance.LightOcean();
+        _Stars.SetActive(false);
 
         //Unfade
         _BlackScreen.CrossFadeAlpha(0f, _FadeDuration, true);
@@ -164,8 +162,6 @@ public class EndCutscene : MonoBehaviour
         _BlackScreen.CrossFadeAlpha(1f, _FadeDuration, true);
         yield return new WaitForSeconds(5f);
         sceneSwitch.LoadScene("Ending Scene");
-
-        _Finished = true;
     }
 
     IEnumerator ManualWalk(Animator _animator, CharacterController _char, Transform _playerTransform, Vector3 _target)
@@ -200,16 +196,23 @@ public class EndCutscene : MonoBehaviour
     {
         _BlackScreen.gameObject.SetActive(true);
         _BlackScreen.CrossFadeAlpha(0f, 0f, true);
-        GameManager.Instance.PauseEvent.AddListener(OnPause);
-    }
 
-    void Update()
-    {
-
+        GameObject player = GameManager.Instance.Player;
+        PlayerInput playerInput = player.GetComponent<PlayerInput>();
+        playerInput.actions["PlaceBlock"].started += PlaceFinalBlock;
     }
 
     private void OnDestroy()
     {
         Shader.SetGlobalInteger("_Tower_Active_Color", 0);
+    }
+
+    public void PlaceFinalBlock(InputAction.CallbackContext context)
+    {
+        if (context.started && _CanPlaceBlock)
+        {
+            _Place.SetActive(false);
+            StartCoroutine(_EndCoroutine);
+        }
     }
 }

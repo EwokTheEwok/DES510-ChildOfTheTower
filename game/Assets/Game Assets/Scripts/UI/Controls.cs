@@ -57,11 +57,14 @@ public class Controls : MonoBehaviour
 
     public void PauseGame()
     {
-        GameManager.Instance.Paused = true;
-        PauseMenu.SetActive(false);
-        ControlsMenu.SetActive(true);
-        controlMenuActive = true;
-        _pauseFilterEvent?.Invoke(gameObject);
+        if (GameManager.Instance.CanPause)
+        {
+            GameManager.Instance.Paused = true;
+            PauseMenu.SetActive(false);
+            ControlsMenu.SetActive(true);
+            controlMenuActive = true;
+            _pauseFilterEvent?.Invoke(gameObject);
+        }
     }
 
     public void ResumeGame()

@@ -1,5 +1,7 @@
 using DG.Tweening;
+using System.Collections;
 using Unity.Cinemachine;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -52,8 +54,8 @@ public class PlayerCamera : MonoBehaviour
         else
             _RotationDegreesOcta = 360f / 8f;
 
-        if (_RotationDegreesCube != 0)
-            _RotationDegreesCube = 360f / _RotationDegreesCube;
+        if (_RotationSidesCube != 0)
+            _RotationDegreesCube = 360f / _RotationSidesCube;
         else
             _RotationDegreesCube = 360f / 4f;
 
@@ -239,5 +241,17 @@ public class PlayerCamera : MonoBehaviour
     public void OnCameraMove(InputAction.CallbackContext context)
     {
         _CameraMoveDir = context.ReadValue<float>();
+    }
+
+    public void ShakeCamera()
+    {
+        CinemachineBasicMultiChannelPerlin noise = GetComponent<CinemachineBasicMultiChannelPerlin>();
+
+        float amplitude = 0f;
+        noise.AmplitudeGain = 0f;
+        Sequence seq = DOTween.Sequence();
+        seq.SetEase(Ease.InOutSine).OnUpdate(() => noise.AmplitudeGain = amplitude);
+        seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 1f, 1f));
+        seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 0f, 1f));
     }
 }

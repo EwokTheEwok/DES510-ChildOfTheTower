@@ -1938,6 +1938,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7928861961312955715}
   - component: {fileID: 4525049132164188143}
+  - component: {fileID: 7665231225515596255}
   m_Layer: 5
   m_Name: Controls Menu
   m_TagString: Untagged
@@ -1983,39 +1984,15 @@ MonoBehaviour:
   resumeButton: {fileID: 5133184235502820756}
   _pauseFilterEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
-        m_MethodName: PauseGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   _stopPauseFilterEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
-        m_MethodName: ResumeGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   _uiButtonEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
+      - m_Target: {fileID: 7665231225515596255}
+        m_TargetAssemblyTypeName: ButtonAudio, Assembly-CSharp
         m_MethodName: UIButtonEvent
         m_Mode: 1
         m_Arguments:
@@ -2029,8 +2006,8 @@ MonoBehaviour:
   _uiScrollEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
+      - m_Target: {fileID: 7665231225515596255}
+        m_TargetAssemblyTypeName: ButtonAudio, Assembly-CSharp
         m_MethodName: UIScrollingEvent
         m_Mode: 1
         m_Arguments:
@@ -2041,6 +2018,26 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7665231225515596255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943365534824110353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9ae37cb337fb784f99d34c96db20688, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudio
+  UIClickButtonEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: c073a91e6eab4a14aaed6b97b2d3e0b3, type: 2}
+  UIScrollEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 6846ae92bbbc8ae45a40cc13c5aa7f06, type: 2}
 --- !u!1 &2124521416963667730
 GameObject:
   m_ObjectHideFlags: 0
@@ -4570,6 +4567,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6731820099396499295}
   - component: {fileID: 2168053000465365314}
+  - component: {fileID: 2272427857202421418}
   m_Layer: 5
   m_Name: Pause Menu
   m_TagString: Untagged
@@ -4615,39 +4613,15 @@ MonoBehaviour:
   controlResumeButton: {fileID: 5133184235502820756}
   _pauseFilterEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
-        m_MethodName: PauseGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   _stopPauseFilterEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
-        m_MethodName: ResumeGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   _uiButtonEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
+      - m_Target: {fileID: 2272427857202421418}
+        m_TargetAssemblyTypeName: ButtonAudio, Assembly-CSharp
         m_MethodName: UIButtonEvent
         m_Mode: 1
         m_Arguments:
@@ -4661,8 +4635,8 @@ MonoBehaviour:
   _uiScrollEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: AudioStateManager, Assembly-CSharp
+      - m_Target: {fileID: 2272427857202421418}
+        m_TargetAssemblyTypeName: ButtonAudio, Assembly-CSharp
         m_MethodName: UIScrollingEvent
         m_Mode: 1
         m_Arguments:
@@ -4673,6 +4647,26 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2272427857202421418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5416750193548979594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9ae37cb337fb784f99d34c96db20688, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonAudio
+  UIClickButtonEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: c073a91e6eab4a14aaed6b97b2d3e0b3, type: 2}
+  UIScrollEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 6846ae92bbbc8ae45a40cc13c5aa7f06, type: 2}
 --- !u!1 &5531134258906638810
 GameObject:
   m_ObjectHideFlags: 0

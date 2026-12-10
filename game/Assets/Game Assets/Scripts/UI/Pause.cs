@@ -60,9 +60,12 @@ public class Pause : MonoBehaviour
 
     public void PauseGame()
     {
-        GameManager.Instance.Paused = true;
-        PauseMenu.SetActive(true);
-        _pauseFilterEvent?.Invoke(gameObject);
+        if (GameManager.Instance.CanPause)
+        {
+            GameManager.Instance.Paused = true;
+            PauseMenu.SetActive(true);
+            _pauseFilterEvent?.Invoke(gameObject);
+        }
     }
 
     public void Controls()

@@ -5,7 +5,8 @@ using UnityEngine.Events;
 public enum ShadowFlag
 {
     Default,
-    Start,
+    StartSuppressed,
+    StartShake,
     Stop
 }
 

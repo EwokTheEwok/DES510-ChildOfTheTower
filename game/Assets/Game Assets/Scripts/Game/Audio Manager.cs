@@ -44,6 +44,7 @@ public class AudioManager : MonoBehaviour
     [Header("Checkpoints")]
     [SerializeField] AK.Wwise.Event _Checkpoint;
     [SerializeField] AK.Wwise.Event _Restart;
+    [SerializeField] AK.Wwise.Event _Shake;
 
     [Header("Block Dialogue")]
     [SerializeField] AK.Wwise.Event[] _RandomBlock;
@@ -188,6 +189,9 @@ public class AudioManager : MonoBehaviour
                 break;
             case GameEventTypes.Restart:
                 _Restart.Post(_Player);
+                break;
+            case GameEventTypes.Shake:
+                _Shake.Post(gameObject);
                 break;
             case GameEventTypes.RainStart:
                 _Rain.Post(_Player);

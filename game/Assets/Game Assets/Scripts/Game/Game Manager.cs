@@ -12,6 +12,7 @@ public enum GameEventTypes
     Fall,
     Checkpoint,
     Restart,
+    Shake,
     RainStart,
     RainStop
 }
@@ -84,6 +85,11 @@ public class GameManager : MonoBehaviour
 
     //Flags
     bool _BlockStart = false;
+
+    public bool CanPause { get => _CanPause; set => _CanPause = value; }
+    bool _CanPause = true;
+    public bool Ending { get => _Ending; set => _Ending = value; }
+    bool _Ending = false;
 
     IEnumerator _RestartCoroutine;
 
@@ -158,9 +164,12 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _PlayerTowerHeight = Mathf.InverseLerp(0f, _HeightObject.transform.position.y, _Player.transform.position.y);
-        Color skyColor = Color.Lerp(_StartColor, _EndColor, _PlayerTowerHeight);
-        Camera.main.backgroundColor = skyColor;
+        if (!_Ending)
+        {
+            _PlayerTowerHeight = Mathf.InverseLerp(0f, _HeightObject.transform.position.y, _Player.transform.position.y);
+            Color skyColor = Color.Lerp(_StartColor, _EndColor, _PlayerTowerHeight);
+            Camera.main.backgroundColor = skyColor;
+        }
 
         float distanceFromPlayer = _Player.transform.position.y - _ShadowOcean.transform.position.y;
 
@@ -242,7 +251,11 @@ public class GameManager : MonoBehaviour
     {
         switch (data.ShadowFlag)
         {
-            case ShadowFlag.Start:
+            case ShadowFlag.StartSuppressed:
+                _Moving = true;
+                break;
+            case ShadowFlag.StartShake:
+                _PlayerCCamera.gameObject.GetComponent<PlayerCamera>().ShakeCamera();
                 _Moving = true;
                 break;
             case ShadowFlag.Stop:
@@ -294,12 +307,5 @@ public class GameManager : MonoBehaviour
     public bool InitialBlockCheck()
     {
         return _BlockStart;
-    }
-
-    public void LightOcean()
-    {
-        Renderer oceanRenderer = _ShadowOcean.GetComponent<Renderer>();
-        oceanRenderer.material.color = Color.white;
-        _ShadowOcean.transform.position = _ShadowInitialPosition;
     }
 }
