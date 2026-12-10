@@ -188,10 +188,24 @@ public class PlayerMovement : MonoBehaviour
 
             if (_TotalWaitTime > _GoalWaitTime)
             {
-                ResetAnimationTriggers();
-                _Animator.SetTrigger("Play Idle 2");
-                _TotalWaitTime = 0f;
-                UpdateIdleWaitTime();
+                int idleNum = Random.Range(1, 3);
+
+                if (idleNum == 1)
+                {
+                    ResetAnimationTriggers();
+                    _Animator.SetTrigger("Play Idle 2");
+                    _TotalWaitTime = 0f;
+                    UpdateIdleWaitTime();
+
+                } else if (idleNum == 2){
+
+                    ResetAnimationTriggers();
+                    _Animator.SetTrigger("Play Idle 3");
+                    _TotalWaitTime = 0f;
+                    UpdateIdleWaitTime();
+
+                }
+
             }
         }
         else
