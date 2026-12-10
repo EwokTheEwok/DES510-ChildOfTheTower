@@ -4925,7 +4925,7 @@ Transform:
   m_GameObject: {fileID: 2499161996501571985}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.1079426, y: 206.49, z: 15.343033}
+  m_LocalPosition: {x: 11.217214, y: -7.55, z: 93.35599}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4963,6 +4963,7 @@ Transform:
   m_Children:
   - {fileID: 9133054246787956018}
   - {fileID: 3610845116118528322}
+  - {fileID: 6367559560778293765}
   - {fileID: 2241738864520829318}
   - {fileID: 5866192688523606825}
   - {fileID: 7064950753605095052}
@@ -4983,6 +4984,9 @@ MonoBehaviour:
   _CheckpointTag: Checkpoint
   _Spawn: {fileID: 2499161996501571985}
   _TowerCollider: {fileID: 7493472272314505436}
+  _HeightObject: {fileID: 7168528654217997436}
+  _StartColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  _EndColor: {r: 0, g: 0, b: 0, a: 1}
   _ShadowOcean: {fileID: 3833904350821634884}
   _MinSpeed: 0.25
   _MaxSpeed: 10
@@ -5214,6 +5218,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -629719859055844128, guid: ce4650362e9a17d448025b7b172cf948, type: 3}
+--- !u!1 &7168528654217997436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6367559560778293765}
+  m_Layer: 0
+  m_Name: Height
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6367559560778293765
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7168528654217997436}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 364.13486, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6627068362093165407}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7493472272314505436
 GameObject:
   m_ObjectHideFlags: 0
@@ -5243,7 +5278,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -19.2396, z: 0}
-  m_LocalScale: {x: 0.99, y: 4.792715, z: 0.99}
+  m_LocalScale: {x: 0.99, y: 5.47, z: 0.99}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6627068362093165407}
