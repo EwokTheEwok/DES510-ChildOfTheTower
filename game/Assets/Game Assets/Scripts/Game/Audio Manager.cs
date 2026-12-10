@@ -177,6 +177,7 @@ public class AudioManager : MonoBehaviour
 
     void PlayEventAudio(GameEventTypes _type)
     {
+        //Debug.Log(_type);
         switch (_type)
         {
             case GameEventTypes.Fall:

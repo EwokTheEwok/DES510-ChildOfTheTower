@@ -42,6 +42,7 @@ public class PlayerCamera : MonoBehaviour
     GameObject _Player = null;
 
     Tweener _Tween;
+    CinemachineBasicMultiChannelPerlin _Noise;
 
     void Start()
     {
@@ -172,7 +173,7 @@ public class PlayerCamera : MonoBehaviour
 
     void TweenNearest()
     {
-        Debug.Log("Nearest");
+        //Debug.Log("Nearest");
         _IsCameraRotating = true;
         _TweenRotation = _CCamera.transform.eulerAngles.y;
         float differenceAngle = _TweenRotation - _BlockRotationY;
@@ -191,7 +192,7 @@ public class PlayerCamera : MonoBehaviour
 
     void TweenCamera(float degrees)
     {
-        Debug.Log("Tween");
+        //Debug.Log("Tween");
         _IsCameraRotating = true;
         _TweenRotation = _CCamera.transform.eulerAngles.y;
         float endRotation = _TweenRotation + degrees;
@@ -212,7 +213,7 @@ public class PlayerCamera : MonoBehaviour
     
     public void TweenCameraTarget()
     {
-        Debug.Log("Target");
+        //Debug.Log("Target");
         _IsCameraRotating = true;
 
         Vector3 directionA = _Player.transform.position - GameManager.Instance.TowerPivot;
@@ -245,12 +246,12 @@ public class PlayerCamera : MonoBehaviour
 
     public void ShakeCamera()
     {
-        CinemachineBasicMultiChannelPerlin noise = GetComponent<CinemachineBasicMultiChannelPerlin>();
+        _Noise = GetComponent<CinemachineBasicMultiChannelPerlin>();
 
         float amplitude = 0f;
-        noise.AmplitudeGain = 0f;
+        _Noise.AmplitudeGain = 0f;
         Sequence seq = DOTween.Sequence();
-        seq.SetEase(Ease.InOutSine).OnUpdate(() => noise.AmplitudeGain = amplitude);
+        seq.SetEase(Ease.InOutSine).OnUpdate(() => _Noise.AmplitudeGain = amplitude);
         seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 1f, 1f));
         seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 0f, 1f));
     }

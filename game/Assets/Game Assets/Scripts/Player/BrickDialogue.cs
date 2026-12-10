@@ -30,6 +30,7 @@ public class BrickDialogue : MonoBehaviour
     private bool _IsTargetedTalking = false;
     private bool _IsRestartTalking = false;
     private bool _IsInsideTargetedCollider = false;
+    bool _EndTalking = false;
     //private bool _NearNPC;
 
     [Header("Brick Box Parameters")]
@@ -72,6 +73,12 @@ public class BrickDialogue : MonoBehaviour
             _DialogueTransform.position = Camera.main.WorldToScreenPoint(_BlockController.ActiveBlockPosition() + new Vector3(0, _Height, 0));
         else
             _DialogueTransform.position = Camera.main.WorldToScreenPoint(_PlayerTransform.position + new Vector3(0, _Height, 0));
+
+        if (!_EndTalking && GameManager.Instance.Ending)
+        {
+            _EndTalking = true;
+            ForceStopTalking();
+        }
     }
 
     void LoadDialogue()

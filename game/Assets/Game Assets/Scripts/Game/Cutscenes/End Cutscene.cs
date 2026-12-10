@@ -34,6 +34,7 @@ public class EndCutscene : MonoBehaviour
     [SerializeField] GameObject _Stars;
     [SerializeField] GameObject _Place;
     [SerializeField] GameObject _AspireTitle;
+    [SerializeField] GameObject _HiddenNPC;
 
     [Header("Audio")]
     [SerializeField] AK.Wwise.Event _ShakeEvent;
@@ -71,6 +72,7 @@ public class EndCutscene : MonoBehaviour
         Renderer blockRenderer = _Block.GetComponent<Renderer>();
         blockRenderer.material.color = Color.black;
 
+
         //Fade to black
         _BlackScreen.CrossFadeAlpha(1f, _FadeDuration, true);
         yield return new WaitForSeconds(_FadeDuration + 0.5f);
@@ -78,6 +80,7 @@ public class EndCutscene : MonoBehaviour
         //Swap to camera
         _CinemachineCamera1.gameObject.SetActive(true);
         Camera.main.backgroundColor = Color.black;
+        _HiddenNPC.SetActive(true);
         _Stars.SetActive(true);
 
         //Teleport player to start waypoint
@@ -148,7 +151,9 @@ public class EndCutscene : MonoBehaviour
         _AspireTitle.SetActive(true);
         Shader.SetGlobalInteger("_Tower_Active_Color", 1);
         Shader.SetGlobalVector("_Tower_Color", new Vector4(1f, 1f, 1f, 1f));
+        Shader.SetGlobalInteger("_Window_Active", 0);
         _Stars.SetActive(false);
+        GameManager.Instance.ResetShadowOcean();
 
         //Unfade
         _BlackScreen.CrossFadeAlpha(0f, _FadeDuration, true);

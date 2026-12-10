@@ -256,6 +256,7 @@ public class GameManager : MonoBehaviour
                 break;
             case ShadowFlag.StartShake:
                 _PlayerCCamera.gameObject.GetComponent<PlayerCamera>().ShakeCamera();
+                GameEvent?.Invoke(GameEventTypes.Shake);
                 _Moving = true;
                 break;
             case ShadowFlag.Stop:
@@ -307,5 +308,10 @@ public class GameManager : MonoBehaviour
     public bool InitialBlockCheck()
     {
         return _BlockStart;
+    }
+
+    public void ResetShadowOcean()
+    {
+        _ShadowOcean.transform.position = _ShadowInitialPosition;
     }
 }
