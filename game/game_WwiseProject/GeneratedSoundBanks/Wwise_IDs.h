@@ -42,6 +42,11 @@ namespace AK
         static const AkUniqueID BRICK_TRIGGERSPOT = 2899613385U;
         static const AkUniqueID BRICKMODE_START = 2475923824U;
         static const AkUniqueID CUTSCENE_BRICKLAND = 2091048536U;
+        static const AkUniqueID CUTSCENE_ENDING_BLOCKGLOW = 649172896U;
+        static const AkUniqueID CUTSCENE_ENDING_BLOCKPLACE = 1215452248U;
+        static const AkUniqueID CUTSCENE_ENDING_MUSICSTART = 826884227U;
+        static const AkUniqueID CUTSCENE_ENDING_MUSICTRANSITION = 3729126684U;
+        static const AkUniqueID CUTSCENE_ENDING_RUMBLE = 1649635455U;
         static const AkUniqueID CUTSCENE_JUMP = 2359885264U;
         static const AkUniqueID CUTSCENE_MUSIC = 2225448037U;
         static const AkUniqueID CUTSCENE_RETRIEVE = 3940881840U;

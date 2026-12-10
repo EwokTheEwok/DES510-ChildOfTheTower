@@ -37,7 +37,12 @@ public class EndCutscene : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] AK.Wwise.Event _ShakeEvent;
+    [SerializeField] AK.Wwise.Event _BlockEvent;
+    [SerializeField] AK.Wwise.Event _BlockFadeEvent;
 
+    [SerializeField] AK.Wwise.Event _StartMusicEvent;
+    [SerializeField] AK.Wwise.Event _TransitionMusicEvent;
+ 
 
 
     IEnumerator _EndCoroutine;
@@ -104,6 +109,7 @@ public class EndCutscene : MonoBehaviour
         animator.SetTrigger("Placing");
         player.transform.Find("Player Sprites").Find("Block Sprite").GetComponent<SpriteRenderer>().enabled = false;
         _Block.SetActive(true);
+        _BlockEvent.Post(_Block);
         yield return new WaitForSeconds(2.5f);
 
         //Shake camera
@@ -118,6 +124,9 @@ public class EndCutscene : MonoBehaviour
         seq.Append(DOTween.To(() => amplitude, x => amplitude = x, 0f, _ShakeDuration / 2f));
 
         yield return new WaitForSeconds(_ShakeDuration + 2.5f);
+       
+        _StartMusicEvent.Post(gameObject);
+        _BlockFadeEvent.Post(gameObject);
 
         DOTween.To(() => colorValue, x => colorValue = x, 1f, _ColourDuration * 2f).SetEase(Ease.InOutSine).OnUpdate(() =>
         {
@@ -127,6 +136,9 @@ public class EndCutscene : MonoBehaviour
         yield return new WaitForSeconds(_ColourDuration + 2f);
 
         Camera.main.DOColor(new Color(1, 0.79f, 0.85f), _ColourDuration);   //Color(1, 0.79f, 0.85f)
+
+        _TransitionMusicEvent.Post(gameObject);
+
         yield return new WaitForSeconds(_ColourDuration + 5f);
 
         //Fade to black

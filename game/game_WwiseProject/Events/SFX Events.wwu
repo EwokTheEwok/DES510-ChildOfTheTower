@@ -1155,6 +1155,108 @@
 								</Event>
 							</ChildrenList>
 						</Folder>
+						<Folder Name="Ending" ID="{5386B743-332E-4BF9-9E40-8BD37034B2AD}" ShortID="106332745">
+							<ChildrenList>
+								<Event Name="Cutscene_Ending_Rumble" ID="{A393D70C-A1A6-47CC-809D-9EB54639A3B5}">
+									<ChildrenList>
+										<Action Name="" ID="{AE19D1BD-D9BB-47A6-8AC3-9B01AB5A55B2}" ShortID="327851859">
+											<PropertyList>
+												<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Rumble" ID="{317E7F55-7E92-41E4-8094-4548BD1654DF}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{49D510C1-6665-48D4-8620-93E4C45DC3BA}" ShortID="151038148">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="Delay" Type="Real64" Value="3.5"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
+												<Property Name="Scope" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Rumble" ID="{317E7F55-7E92-41E4-8094-4548BD1654DF}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_Ending_BlockPlace" ID="{14EF5970-7660-488A-8B75-2CD37FF70643}">
+									<ChildrenList>
+										<Action Name="" ID="{EA4CDCC5-75C0-4E32-85C4-A318354660CF}" ShortID="855964955">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="BrickPlace" ID="{FA3420BB-F78C-47ED-9486-BBF6F4DC71F9}" WorkUnitID="{C502D811-6269-42B0-80CC-FD5B75FF0583}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_Ending_MusicStart" ID="{E5B5C61D-09AC-4FB2-8BD4-52B3942B84EF}">
+									<ChildrenList>
+										<Action Name="" ID="{567335C8-7AAC-4001-9B89-34416FEA895D}" ShortID="859289595">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="22"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Intro" ID="{9505323B-7767-41A2-A7C4-50A4C81FBE95}" WorkUnitID="{595D8B45-8386-48E6-A777-B36127D6A1DB}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{A3EE05CA-039C-4134-B0BE-3230FE658CDF}" ShortID="430687173">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="22"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Lvl1" ID="{863C7175-F5DA-4DC0-B5C4-53BC5F074DDB}" WorkUnitID="{595D8B45-8386-48E6-A777-B36127D6A1DB}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{A4B2BB3B-557C-4FE1-BE78-45EBA6FFD0A3}" ShortID="39754249">
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="MSW_Master" ID="{BA9BC550-36F4-480B-8895-4D0BD3267772}" WorkUnitID="{6C3C909C-86D2-4B3E-93D4-FD4C2DADD8D7}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_Ending_MusicTransition" ID="{121DC913-6B60-4344-BC4C-A9E3EAF2F703}">
+									<ChildrenList>
+										<Action Name="" ID="{92B4A11E-5D48-44A4-835E-6E4FF547CC7B}" ShortID="464214983">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="22"/>
+												<Property Name="Delay" Type="Real64" Value="14.4"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="MainLoop" ID="{44EEFD56-F979-4D14-B3FC-6410C4CA368A}" WorkUnitID="{595D8B45-8386-48E6-A777-B36127D6A1DB}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+										<Action Name="" ID="{23E1C40D-A576-4863-AA70-13A467DAA750}" ShortID="112618403">
+											<PropertyList>
+												<Property Name="ActionType" Type="int16" Value="2"/>
+												<Property Name="Delay" Type="Real64" Value="14.4"/>
+												<Property Name="FadeTime" Type="Real64" Value="1"/>
+												<Property Name="Scope" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Target">
+													<ObjectRef Name="Ambience" ID="{7DEAD1D9-A9C5-4B87-9802-76B50CABE0C9}" WorkUnitID="{B37BDA2B-9BEF-4146-B88F-E9EBF743126F}"/>
+												</Reference>
+											</ReferenceList>
+										</Action>
+									</ChildrenList>
+								</Event>
+								<Event Name="Cutscene_Ending_BlockGlow" ID="{0681402B-8834-4262-9C8F-8D31EC0C3C5B}"/>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>
