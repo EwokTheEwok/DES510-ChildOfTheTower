@@ -38,6 +38,12 @@ public class GameManager : MonoBehaviour
     [Header("Tower")]
     [SerializeField] GameObject _TowerCollider = null;
 
+    [Header("Height & Sky")]
+    [SerializeField] GameObject _HeightObject;
+    [SerializeField] Color _StartColor;
+    [SerializeField] Color _EndColor;
+    float _PlayerTowerHeight = 0f;
+
     [Header("Shadow Ocean")]
     [SerializeField] GameObject _ShadowOcean = null;
     [SerializeField] float _MinSpeed = 0.5f;
@@ -152,6 +158,10 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        _PlayerTowerHeight = Mathf.InverseLerp(0f, _HeightObject.transform.position.y, _Player.transform.position.y);
+        Color skyColor = Color.Lerp(_StartColor, _EndColor, _PlayerTowerHeight);
+        Camera.main.backgroundColor = skyColor;
+
         float distanceFromPlayer = _Player.transform.position.y - _ShadowOcean.transform.position.y;
 
         if (_Moving && !_Paused)
