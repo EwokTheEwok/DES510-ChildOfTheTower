@@ -83,4 +83,9 @@ public class Tower : MonoBehaviour
             GameManager.Instance.PlayerCamera.RotateOutside();
         }
     }
+
+    private void OnDestroy()
+    {
+        Shader.SetGlobalInteger("_Tower_Active", 0);
+    }
 } 

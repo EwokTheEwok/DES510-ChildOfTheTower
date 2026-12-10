@@ -44,4 +44,9 @@ public class WindowScript : MonoBehaviour
         Shader.SetGlobalFloat("_Window_Size", _WindowSize);
         Shader.SetGlobalFloat("_Window_Fade", _WindowFade);
     }
+
+    private void OnDestroy()
+    {
+        Shader.SetGlobalInteger("_Window_Active", 0);
+    }
 } 
