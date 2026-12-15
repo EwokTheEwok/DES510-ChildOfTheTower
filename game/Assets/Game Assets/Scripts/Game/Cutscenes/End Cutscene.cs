@@ -82,6 +82,7 @@ public class EndCutscene : MonoBehaviour
         Camera.main.backgroundColor = Color.black;
         _HiddenNPC.SetActive(true);
         _Stars.SetActive(true);
+        Shader.SetGlobalInteger("_Window_Active", 0);
 
         //Teleport player to start waypoint
         playerMovement.Teleport(_Waypoint0.transform.position);

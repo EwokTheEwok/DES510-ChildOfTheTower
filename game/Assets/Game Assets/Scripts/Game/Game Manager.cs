@@ -241,6 +241,7 @@ public class GameManager : MonoBehaviour
         _CharaController.detectCollisions = true;
         _PlayerActionMap.Enable();
         PlayerCamera.ResetTarget();
+        PlayerCamera.RotateOutside();
         GameEvent?.Invoke(GameEventTypes.Restart);
         _PlayerDied = false;
 

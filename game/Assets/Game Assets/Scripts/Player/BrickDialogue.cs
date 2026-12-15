@@ -7,7 +7,7 @@ using UnityEngine.Events;
 
 public class BrickDialogue : MonoBehaviour
 {
-    [SerializeField] UnityEngine.TextAsset _DialogueTextFile;
+    //[SerializeField] UnityEngine.TextAsset _DialogueTextFile;
     List<string> _RandomDialogue = new();
     List<string> _TargetedDialogue = new();
 
@@ -163,17 +163,17 @@ public class BrickDialogue : MonoBehaviour
     {
         _IsTargetedTalking = true;
 
-        _BrickContainer.SetActive(true);
-        _BrickText.text = "";
-
-        int index = UnityEngine.Random.Range(MinIndex, MaxIndex);
-
-        BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Targeted);
-
         while (_IsInsideTargetedCollider)
         {
             if (_CanTalk)
             {
+                _BrickContainer.SetActive(true);
+                _BrickText.text = "";
+
+                int index = UnityEngine.Random.Range(MinIndex, MaxIndex);
+
+                BlockDialogueEvent?.Invoke(_BrickContainer, BlockDialogueType.Targeted);
+
                 _BrickContainer.SetActive(true);
                 _BrickText.text = "";
 
